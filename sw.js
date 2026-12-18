@@ -1,5 +1,5 @@
 /* ClickCodeCrack service worker — app-shell cache + offline fallback. */
-const CACHE = 'clickcodecrack-v2';
+const CACHE = 'clickcodecrack-v3';
 const SHELL = [
   '/',
   '/index.html',

@@ -922,10 +922,10 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: '0px 0px -40px 0px' });
     els.forEach(function (el) { io.observe(el); });
     // Safety: nothing may stay blank if observer misbehaves.
-    setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, 2600);
+    setTimeout(function () { els.forEach(function (el) { el.classList.add('in'); }); }, location.hash ? 350 : 1800);
   }
   function initCounters() {
     var counters = $$('.counter');
