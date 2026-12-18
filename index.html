@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClickCodeCrack — Coding Courses, DSA, Placement Prep & GATE | Click Karo. Code Karo. Crack Karo.</title>
+<meta name="description" content="ClickCodeCrack: beginner-friendly live and self-paced coding courses — DSA, full-stack development, AI & data science, GATE, cloud & DevOps and placement preparation. Daily LogicLagao challenge, simple English, real projects.">
+<meta name="keywords" content="coding courses, DSA course, placement preparation, GATE CS, full stack development, data science course, DevOps course, ClickCodeCrack">
+<meta name="author" content="ClickCodeCrack">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="geo.region" content="IN">
+<meta property="og:locale" content="en_IN">
+<meta name="theme-color" content="#0b7a43">
+<link rel="canonical" href="https://clickcodecrack.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ClickCodeCrack">
+<meta property="og:title" content="ClickCodeCrack — Click Karo. Code Karo. Crack Karo.">
+<meta property="og:description" content="Live and self-paced coding courses in simple English: DSA, Development, AI & Data Science, GATE, Cloud & DevOps, Placement Prep.">
+<meta property="og:url" content="https://clickcodecrack.vercel.app/">
+<meta property="og:image" content="https://clickcodecrack.vercel.app/public/icons/icon-512.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClickCodeCrack — Click Karo. Code Karo. Crack Karo.">
+<meta name="twitter:description" content="Beginner-friendly coding courses with real projects, mentors and a daily LogicLagao challenge.">
+<meta name="twitter:image" content="https://clickcodecrack.vercel.app/public/icons/icon-512.png">
+<link rel="icon" href="/public/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/public/icons/apple-touch-icon.png">
+<link rel="manifest" href="/public/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ClickCodeCrack">
+<link rel="stylesheet" href="/css/styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EducationalOrganization","name":"ClickCodeCrack","slogan":"Click Karo. Code Karo. Crack Karo.","url":"https://clickcodecrack.vercel.app/","logo":"https://clickcodecrack.vercel.app/public/icons/icon-512.png","description":"Live and self-paced coding courses: DSA, development, AI and data science, GATE, cloud and DevOps, placement preparation."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"ClickCodeCrack","alternateName":"Click Code Crack","url":"https://clickcodecrack.vercel.app/","inLanguage":"en-IN","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://clickcodecrack.vercel.app/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+</script>
+<script>
+/* Set theme before first paint to avoid flash */
+(function(){try{var t=localStorage.getItem('ccc_theme');if(t==='dark'||(!t&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to Content</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="ClickCodeCrack Home">
+      <img class="brand-logo" src="/public/logo.svg" alt="ClickCodeCrack Logo" width="42" height="42">
+      <span class="brand-text">Click<em>Code</em>Crack</span>
+    </a>
+    <nav class="main-nav" aria-label="Main Navigation">
+      <a href="#courses">Courses</a>
+      <a href="#categories">Categories</a>
+      <a href="#logiclagao">LogicLagao</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="headerSearchBtn" type="button" aria-label="Search Courses" title="Search Courses">🔍</button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle Dark Mode" title="Dark Mode">🌙</button>
+      <button class="btn btn-ghost btn-install" id="installBtn" type="button">📲 Install App</button>
+      <span id="authArea">
+        <button class="btn btn-outline" id="loginBtn" type="button">Login</button>
+        <button class="btn btn-primary" id="registerBtn" type="button">Register</button>
+      </span>
+      <div class="profile-wrap" id="profileWrap" hidden>
+        <button class="avatar-btn" id="avatarBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open Profile Menu">
+          <span class="avatar" id="avatarInitial">U</span>
+        </button>
+        <div class="profile-menu" id="profileMenu" role="menu" hidden>
+          <div class="profile-head">
+            <strong id="profileName">Student</strong>
+            <small id="profileEmail">student@example.com</small>
+          </div>
+          <button type="button" data-menu="dashboard">📚 My Dashboard</button>
+          <button type="button" data-menu="wishlist">❤️ My Wishlist</button>
+          <button type="button" data-menu="logic">🧠 LogicLagao Streak</button>
+          <button type="button" data-menu="install">📲 Install App</button>
+          <button type="button" data-menu="logout">🚪 Logout</button>
+        </div>
+      </div>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer" hidden>
+    <nav aria-label="Mobile Navigation">
+      <a href="#courses">📚 Courses</a>
+      <a href="#categories">🗂️ Categories</a>
+      <a href="#logiclagao">🧠 LogicLagao Daily Challenge</a>
+      <a href="#testimonials">💬 Testimonials</a>
+      <a href="#faq">❓ FAQ</a>
+      <a href="#dashboard" id="drawerDashboard" hidden>🎓 My Dashboard</a>
+      <button type="button" id="drawerInstall">📲 Install App on Phone</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <p class="hero-badge">🚀 Live + Self-Paced Courses · Beginner Friendly</p>
+      <h1>Click Karo.<br><span class="grad-text">Code Karo.</span><br>Crack Karo.</h1>
+      <p class="hero-sub">DSA, Development, AI, GATE, Cloud aur Placement Prep — sab kuch ek jagah, simple English me, real projects ke saath. Zero se job-ready tak ka clear raasta.</p>
+      <form class="hero-search" id="heroSearchForm" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="heroSearchInput" placeholder="Search courses — try “DSA”, “React”, “GATE”…" aria-label="Search Courses" autocomplete="off">
+        <button class="btn btn-primary" type="submit">Search</button>
+      </form>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#courses">Explore Courses</a>
+        <a class="btn btn-ghost-light btn-lg" href="#logiclagao">🧠 Today's LogicLagao</a>
+      </div>
+      <dl class="hero-stats">
+        <div><dt><span class="counter" data-target="18">0</span>+</dt><dd>Expert Courses</dd></div>
+        <div><dt><span class="counter" data-target="250">0</span>K+</dt><dd>Learners Interested</dd></div>
+        <div><dt><span class="counter" data-target="4.8" data-decimals="1">0</span>★</dt><dd>Average Rating</dd></div>
+        <div><dt><span class="counter" data-target="1200">0</span>+</dt><dd>Practice Questions</dd></div>
+      </dl>
+    </div>
+    <div class="hero-card reveal" aria-hidden="true">
+      <div class="code-window">
+        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-file">crack_it.js</span></div>
+        <pre class="code-body"><code><span class="tk-k">function</span> <span class="tk-f">crackInterview</span>(you) {
+  you.<span class="tk-f">learn</span>(<span class="tk-s">'DSA'</span>);
+  you.<span class="tk-f">build</span>(<span class="tk-s">'Real Projects'</span>);
+  you.<span class="tk-f">practice</span>(<span class="tk-s">'LogicLagao Daily'</span>);
+  <span class="tk-k">return</span> <span class="tk-s">'Dream Job 🎉'</span>;
+}</code></pre>
+        <div class="code-run"><span class="run-dot"></span> Output: <strong>Dream Job 🎉</strong></div>
+      </div>
+      <div class="float-chip chip-1">🎯 Placement Ready</div>
+      <div class="float-chip chip-2">🧠 LogicLagao Streak 🔥</div>
+      <div class="float-chip chip-3">🏆 Certificate Included</div>
+    </div>
+  </div>
+  <div class="marquee" aria-label="Skills You Will Learn">
+    <div class="marquee-track" id="skillsMarquee"></div>
+  </div>
+</section>
+
+<!-- ============ CATEGORY STRIP ============ -->
+<section class="section section-tight" id="categories">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Course Categories</h2>
+      <p>Apna goal choose karo — har category me live aur self-paced dono options hain.</p>
+    </div>
+    <div class="category-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ============ POPULAR NOW ============ -->
+<section class="section section-alt" id="popular">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>🔥 Popular Now</h2>
+      <p>Students ke sabse zyada pasandeeda courses — seats live batches me limited hain.</p>
+    </div>
+    <div class="course-grid" id="popularGrid"></div>
+  </div>
+</section>
+
+<!-- ============ ALL COURSES + FILTERS ============ -->
+<section class="section" id="courses">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Explore All Courses</h2>
+      <p>Category, level aur type se filter karo. Search bhi live kaam karta hai.</p>
+    </div>
+    <div class="filter-bar reveal" role="region" aria-label="Course Filters">
+      <label class="filter-search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="filterSearch" placeholder="Search courses…" aria-label="Search Courses" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="filterCategory" aria-label="Filter by Category">
+          <option value="all">All Categories</option>
+        </select>
+      </label>
+      <label>Level
+        <select id="filterLevel" aria-label="Filter by Level">
+          <option value="all">All Levels</option>
+          <option>Beginner</option>
+          <option>Beginner to Advanced</option>
+          <option>Intermediate</option>
+        </select>
+      </label>
+      <label>Type
+        <select id="filterType" aria-label="Filter by Type">
+          <option value="all">Live + Self-Paced</option>
+          <option>Live</option>
+          <option>Self-Paced</option>
+        </select>
+      </label>
+      <label>Sort By
+        <select id="filterSort" aria-label="Sort Courses">
+          <option value="popular">Most Popular</option>
+          <option value="rating">Highest Rated</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </label>
+      <button class="btn btn-outline" id="filterReset" type="button">Reset</button>
+    </div>
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+    <div class="course-grid" id="allCoursesGrid"></div>
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-icon">🔍</p>
+      <h3>No Courses Found</h3>
+      <p>Is search ke liye koi course nahi mila. Kuch aur try karo ya filters reset karo.</p>
+      <button class="btn btn-primary" id="emptyReset" type="button">Reset Filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIVE COURSES ============ -->
+<section class="section section-alt" id="live">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>🔴 Live Courses</h2>
+      <p>Mentor ke saath live classes, doubt sessions aur batch community.</p>
+    </div>
+    <div class="course-grid" id="liveGrid"></div>
+  </div>
+</section>
+
+<!-- ============ LOGICLAGAO ============ -->
+<section class="section logic-section" id="logiclagao">
+  <div class="container logic-inner">
+    <div class="logic-copy reveal">
+      <p class="hero-badge badge-dark">🧠 Daily Brain Workout</p>
+      <h2>LogicLagao Daily Challenge</h2>
+      <p>Roz ek fresh DSA / logic question. Option choose karo, turant explanation dekho, aur apni streak banao. Sirf 2 minute — lekin roz.</p>
+      <ul class="logic-points">
+        <li>✅ Real interview-style questions</li>
+        <li>✅ Instant feedback with full explanation</li>
+        <li>✅ Daily streak jo habit banata hai</li>
+      </ul>
+      <div class="streak-box">
+        <span class="streak-fire">🔥</span>
+        <div><strong id="streakCount">0 Day Streak</strong><small id="streakHint">Aaj ka question solve karke streak start karo</small></div>
+      </div>
+    </div>
+    <div class="logic-card reveal" id="logicCard">
+      <div class="logic-card-head">
+        <span class="logic-topic" id="logicTopic">DSA</span>
+        <span class="logic-timer" id="logicTimer" aria-label="Time Remaining">⏱ 60s</span>
+      </div>
+      <p class="logic-date" id="logicDate"></p>
+      <h3 class="logic-question" id="logicQuestion">Loading today's question…</h3>
+      <div class="logic-options" id="logicOptions" role="group" aria-label="Answer Options"></div>
+      <div class="logic-feedback" id="logicFeedback" hidden></div>
+      <div class="logic-actions">
+        <button class="btn btn-outline" id="logicHintBtn" type="button">💡 Show Hint</button>
+        <button class="btn btn-primary" id="logicNextBtn" type="button" hidden>Practice Another Question</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SELF-PACED ============ -->
+<section class="section" id="self-paced">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>🎬 Self-Paced Courses</h2>
+      <p>Apni speed se seekho — recorded lessons, lifetime access, kabhi bhi, kahin bhi.</p>
+    </div>
+    <div class="course-grid" id="selfPacedGrid"></div>
+  </div>
+</section>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="section section-alt" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Why Choose ClickCodeCrack?</h2>
+      <p>Simple language, real projects aur mentor support — bina confusion ke.</p>
+    </div>
+    <div class="why-grid">
+      <article class="why-card reveal"><span class="why-icon">🗣️</span><h3>Simple English, Zero Fear</h3><p>Har concept daily-life example se start hota hai. Mushkil bhasha nahi — bilkul naya student bhi samajh jayega.</p></article>
+      <article class="why-card reveal"><span class="why-icon">🛠️</span><h3>Real Projects, Real Portfolio</h3><p>Sirf theory nahi. Har course me projects banao jo resume aur interviews me dikhane ke kaam aayein.</p></article>
+      <article class="why-card reveal"><span class="why-icon">👨‍🏫</span><h3>Mentor Support</h3><p>Live doubt sessions aur mentor feedback, taaki tum kabhi ek topic par atke na raho.</p></article>
+      <article class="why-card reveal"><span class="why-icon">🧠</span><h3>Daily LogicLagao</h3><p>Roz ek logic question se problem-solving ki habit banti hai — interviews ke liye sabse badi taakat.</p></article>
+      <article class="why-card reveal"><span class="why-icon">🏆</span><h3>Verifiable Certificate</h3><p>Course complete karne par certificate milega jo resume aur LinkedIn par add kar sakte ho.</p></article>
+      <article class="why-card reveal"><span class="why-icon">📱</span><h3>Phone Par App Jaisa</h3><p>Website ko phone me app ki tarah install karo. Mobile, tablet, computer — har screen par smooth.</p></article>
+    </div>
+    <div class="section-head reveal mentors-head">
+      <h2>Meet Your Mentors</h2>
+      <p>Industry experience wale mentors jo mushkil cheezein asaan banana jaante hain.</p>
+    </div>
+    <div class="mentor-grid" id="mentorGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>💬 Student Stories</h2>
+      <p>Hamare learners ke experiences — sample stories jo real student journeys ko dikhati hain.</p>
+    </div>
+    <div class="testimonial-shell reveal">
+      <button class="carousel-btn" id="testiPrev" type="button" aria-label="Previous Testimonial">‹</button>
+      <div class="testimonial-viewport">
+        <div class="testimonial-track" id="testimonialTrack"></div>
+      </div>
+      <button class="carousel-btn" id="testiNext" type="button" aria-label="Next Testimonial">›</button>
+    </div>
+    <div class="carousel-dots" id="testimonialDots" aria-label="Testimonial Navigation"></div>
+  </div>
+</section>
+
+<!-- ============ DASHBOARD ============ -->
+<section class="section section-alt" id="dashboard" hidden>
+  <div class="container">
+    <div class="section-head reveal in">
+      <h2>🎓 My Dashboard</h2>
+      <p id="dashboardWelcome">Welcome back!</p>
+    </div>
+    <div class="dash-stats" id="dashStats"></div>
+    <h3 class="dash-subtitle">My Enrolled Courses</h3>
+    <div class="dash-grid" id="dashEnrolled"></div>
+    <h3 class="dash-subtitle">My Wishlist</h3>
+    <div class="course-grid" id="dashWishlist"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container narrow">
+    <div class="section-head reveal">
+      <h2>❓ Frequently Asked Questions</h2>
+      <p>Jo sawal har student poochta hai — unke seedhe jawab.</p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER / CTA ============ -->
+<section class="section cta-section">
+  <div class="container cta-inner reveal">
+    <h2>Free Learning Tips, Har Hafte 📬</h2>
+    <p>Ek chhota sa email — coding tips, LogicLagao highlights aur naye course updates. Spam bilkul nahi.</p>
+    <form class="newsletter-form" id="newsletterForm" novalidate>
+      <label class="sr-only" for="newsletterEmail">Email Address</label>
+      <input type="email" id="newsletterEmail" placeholder="Your email address" autocomplete="email">
+      <button class="btn btn-primary" type="submit">Subscribe Free</button>
+    </form>
+    <p class="form-error" id="newsletterError" role="alert" hidden></p>
+    <div class="cta-install">
+      <button class="btn btn-ghost-light" id="installBtnCta" type="button">📲 Install ClickCodeCrack App</button>
+      <span>Phone ki home screen se ek tap me khulega</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#home">
+        <img class="brand-logo" src="/public/logo.svg" alt="ClickCodeCrack Logo" width="42" height="42">
+        <span class="brand-text">Click<em>Code</em>Crack</span>
+      </a>
+      <p>Click Karo. Code Karo. Crack Karo.<br>Beginner-friendly coding courses in simple English, with real projects and mentors.</p>
+      <button class="btn btn-outline btn-footer-install" id="installBtnFooter" type="button">📲 Install App</button>
+    </div>
+    <nav aria-label="Courses Footer">
+      <h3>Courses</h3>
+      <a href="#popular">Popular Now</a>
+      <a href="#live">Live Courses</a>
+      <a href="#self-paced">Self-Paced Courses</a>
+      <a href="#categories">All Categories</a>
+    </nav>
+    <nav aria-label="Learn Footer">
+      <h3>Learn</h3>
+      <a href="#logiclagao">LogicLagao Daily Challenge</a>
+      <a href="#why">Why Choose Us</a>
+      <a href="#testimonials">Student Stories</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div>
+      <h3>Contact</h3>
+      <p>📧 support@clickcodecrack.example</p>
+      <p>🕙 Mon–Sat, 10 AM – 7 PM IST</p>
+      <p>📍 Online · Made in India 🇮🇳</p>
+      <p class="footer-note" id="modeNote">Demo mode: your data is saved on this device.</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© <span id="year"></span> ClickCodeCrack. All rights reserved.</span>
+      <span>Made with ❤️ for learners · Click Karo. Code Karo. Crack Karo.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile bottom navigation -->
+<nav class="bottom-nav" aria-label="Mobile Bottom Navigation">
+  <a href="#home" data-bottom="home"><span>🏠</span>Home</a>
+  <a href="#courses" data-bottom="courses"><span>📚</span>Courses</a>
+  <a href="#logiclagao" data-bottom="logic"><span>🧠</span>LogicLagao</a>
+  <a href="#dashboard" data-bottom="dashboard" id="bottomDashboard"><span>🎓</span>Dashboard</a>
+  <button type="button" id="bottomInstall"><span>📲</span>Install</button>
+</nav>
+
+<button class="back-to-top" id="backToTop" type="button" aria-label="Back to Top" hidden>↑</button>
+
+<!-- ============ COURSE DETAIL MODAL ============ -->
+<div class="modal-overlay" id="courseModal" hidden>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="courseModalTitle">
+    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
+    <div id="courseModalBody"></div>
+  </div>
+</div>
+
+<!-- ============ AUTH MODAL ============ -->
+<div class="modal-overlay" id="authModal" hidden>
+  <div class="modal modal-auth" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" type="button" data-close aria-label="Close">✕</button>
+    <div class="auth-brand">
+      <img src="/public/logo.svg" alt="" width="54" height="54">
+      <h2 id="authTitle">Welcome Back</h2>
+      <p id="authSubtitle">Login karke apni learning continue karo.</p>
+    </div>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" id="tabLogin" class="auth-tab active" role="tab" aria-selected="true">Login</button>
+      <button type="button" id="tabRegister" class="auth-tab" role="tab" aria-selected="false">Register</button>
+    </div>
+    <form id="authForm" novalidate>
+      <label id="nameField" hidden>Full Name
+        <input type="text" id="authName" placeholder="e.g. Rajender Mohan Verma" autocomplete="name">
+      </label>
+      <label>Email Address
+        <input type="email" id="authEmail" placeholder="you@example.com" autocomplete="email" required>
+      </label>
+      <label>Password
+        <span class="password-wrap">
+          <input type="password" id="authPassword" placeholder="Minimum 6 characters" autocomplete="current-password" required>
+          <button type="button" id="togglePassword" aria-label="Show or Hide Password">👁️</button>
+        </span>
+      </label>
+      <p class="form-error" id="authError" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" id="authSubmit" type="submit">Login</button>
+      <p class="auth-note" id="authNote">Demo mode: account isi device par save hota hai.</p>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:16px;text-align:center;font-family:sans-serif">
+    ClickCodeCrack courses dekhne ke liye JavaScript on karo. / Please enable JavaScript to explore ClickCodeCrack courses.
+  </div>
+</noscript>
+
+<script src="/js/data.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

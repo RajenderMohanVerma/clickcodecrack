@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "description": "ClickCodeCrack \u2014 Click Karo. Code Karo. Crack Karo. Beginner-friendly live and self-paced coding courses with a daily LogicLagao challenge (PWA).",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "clickcodecrack",
+  "private": true,
+  "scripts": {
+    "dev": "node dev-server.js",
+    "icons": "node scripts/generate-icons.js",
+    "start": "node dev-server.js",
+    "build": "node scripts/generate-icons.js"
+  },
+  "version": "1.0.0"
+}
