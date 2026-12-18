@@ -1586,8 +1586,7 @@ window.CCC_TUTORIALS = [
     });
     $$('#catalogGrid [data-catalog-target]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var el = document.getElementById(btn.dataset.catalogTarget);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        location.hash = '#' + btn.dataset.catalogTarget;
       });
     });
   }

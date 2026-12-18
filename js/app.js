@@ -91,52 +91,19 @@
   }
 
   function renderSections() {
-    renderGrid($('#popularGrid'), DATA.courses.filter(function (c) { return c.popular; }).slice(0, 8));
-    renderGrid($('#liveGrid'), DATA.courses.filter(function (c) { return c.type === 'Live'; }).slice(0, 8));
-    renderGrid($('#selfPacedGrid'), DATA.courses.filter(function (c) { return c.type === 'Self-Paced'; }));
-    renderAllCourses();
     renderWishlistGrid();
-  }
-
-  function filteredCourses() {
-    var f = state.filters;
-    var list = DATA.courses.filter(function (c) {
-      if (f.cat !== 'all' && c.cat !== f.cat) return false;
-      if (f.level !== 'all' && c.level !== f.level) return false;
-      if (f.type !== 'all' && c.type !== f.type) return false;
-      if (f.q) {
-        var hay = (c.title + ' ' + catById[c.cat].name + ' ' + c.desc + ' ' + c.learn.join(' ')).toLowerCase();
-        if (hay.indexOf(f.q.toLowerCase()) === -1) return false;
-      }
-      return true;
-    });
-    if (f.sort === 'lessons') list.sort(function (x, y) { return y.lessons - x.lessons; });
-    else if (f.sort === 'duration') list.sort(function (x, y) { return parseInt(x.duration, 10) - parseInt(y.duration, 10); });
-    return list;
-  }
-
-  function renderAllCourses() {
-    var list = filteredCourses();
-    renderGrid($('#allCoursesGrid'), list);
-    $('#emptyState').hidden = list.length > 0;
-    $('#resultCount').textContent = list.length + (list.length === 1 ? ' course' : ' courses') + ' found' +
-      (state.filters.cat !== 'all' ? ' in ' + catById[state.filters.cat].name : '');
   }
 
   /* ---------------- Categories / marquee / FAQ ---------------- */
   function renderCategories() {
     $('#categoryGrid').innerHTML = DATA.categories.map(function (cat) {
-      var count = DATA.courses.filter(function (c) { return c.cat === cat.id; }).length;
       return '<button type="button" class="category-card" data-category="' + cat.id + '" style="--hue:' + cat.hue + '" ' +
-        'aria-label="Browse ' + esc(cat.name) + ' Courses">' +
+        'aria-label="Open ' + esc(cat.name) + ' Tutorials">' +
         '<span class="category-icon">' + cat.icon + '</span><h3>' + esc(cat.name) + '</h3>' +
-        '<p>' + esc(cat.tagline) + '</p><span class="category-count">' + count + ' Courses</span></button>';
+        '<p>' + esc(cat.tagline) + '</p><span class="category-count">Open Tutorials →</span></button>';
     }).join('');
-    var sel = $('#filterCategory');
-    DATA.categories.forEach(function (cat) {
-      var opt = document.createElement('option');
-      opt.value = cat.id; opt.textContent = cat.name;
-      sel.appendChild(opt);
+    $$('#categoryGrid [data-category]').forEach(function (btn) {
+      btn.addEventListener('click', function () { setCategoryFilter(btn.dataset.category); });
     });
   }
 
@@ -263,7 +230,7 @@
     if (!grid) return;
     var list = state.wishlist.map(function (id) { return courseById[id]; }).filter(Boolean);
     grid.innerHTML = list.length ? list.map(courseCard).join('')
-      : '<div class="dash-empty">❤️ Wishlist khaali hai.<br><a class="btn btn-primary" href="#courses">Courses Explore Karo</a></div>';
+      : '<div class="dash-empty">❤️ Wishlist khaali hai.<br><a class="btn btn-primary" href="#/tutorials">Tutorials Explore Karo</a></div>';
   }
 
   /* ---------------- Auth (demo + server) ---------------- */
@@ -503,7 +470,7 @@
     var grid = $('#dashEnrolled');
     if (!enrolledIds.length) {
       grid.innerHTML = '<div class="dash-empty">📚 Abhi koi course enroll nahi kiya.<br>' +
-        '<a class="btn btn-primary" href="#courses">Pehla Course Choose Karo</a></div>';
+        '<a class="btn btn-primary" href="#/tutorials">Pehla Tutorial Choose Karo</a></div>';
     } else {
       grid.innerHTML = enrolledIds.map(function (id) {
         var c = courseById[id];
@@ -644,29 +611,29 @@
     if (state.user) renderDashboard();
   }
 
-  /* ---------------- Filters & search ---------------- */
-  function applyFiltersFromUI(scroll) {
-    state.filters.q = $('#filterSearch').value.trim();
-    state.filters.cat = $('#filterCategory').value;
-    state.filters.level = $('#filterLevel').value;
-    state.filters.type = $('#filterType').value;
-    state.filters.sort = $('#filterSort').value;
-    renderAllCourses();
-    if (scroll) $('#courses').scrollIntoView({ behavior: 'smooth' });
-  }
-  function resetFilters() {
-    $('#filterSearch').value = '';
-    $('#heroSearchInput').value = '';
-    $('#filterCategory').value = 'all';
-    $('#filterLevel').value = 'all';
-    $('#filterType').value = 'all';
-    $('#filterSort').value = 'popular';
-    applyFiltersFromUI(false);
-  }
+  /* ---------------- Category & tutorial search routing ---------------- */
+  var CATEGORY_DOMAIN = { placement: 'dsa', dsa: 'dsa', ai: 'data-science', gate: 'gate', dev: 'react', cloud: 'aws' };
   function setCategoryFilter(catId) {
-    $('#filterCategory').value = catId;
-    applyFiltersFromUI(true);
-    toast(catById[catId].icon + ' ' + catById[catId].name + ' courses dikha rahe hain.');
+    var domain = CATEGORY_DOMAIN[catId] || 'html';
+    location.hash = '#/domain/' + domain;
+    toast(catById[catId].icon + ' ' + catById[catId].name + ' tutorials khul rahe hain.');
+  }
+  function searchTutorials(query) {
+    var q = (query || '').trim().toLowerCase();
+    var domains = (window.CCC_TUTORIALS_UI && window.CCC_TUTORIALS_UI.data) || [];
+    var match = domains.filter(function (d) {
+      return d.id === q || d.name.toLowerCase() === q;
+    })[0];
+    if (match) { location.hash = '#/domain/' + match.id; return; }
+    location.hash = '#/tutorials';
+    setTimeout(function () {
+      var input = document.getElementById('catalogFilter');
+      if (input) {
+        input.value = query || '';
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+        input.focus();
+      }
+    }, 80);
   }
 
   /* ---------------- Global click delegation ---------------- */
@@ -709,7 +676,8 @@
       header.classList.toggle('scrolled', window.scrollY > 12);
       backTop.hidden = window.scrollY < 600;
       // Bottom nav active state
-      var sections = [['home', '#home'], ['courses', '#courses'], ['logic', '#logiclagao'], ['dashboard', '#dashboard']];
+      var sections = [['home', '#home'], ['logic', '#logiclagao'], ['dashboard', '#dashboard']];
+      if (/^#\/(tutorials|domain)/.test(location.hash)) current = 'tutorials';
       var current = 'home';
       sections.forEach(function (s) {
         var el = $(s[1]);
@@ -735,10 +703,7 @@
       });
     });
 
-    $('#headerSearchBtn').addEventListener('click', function () {
-      $('#courses').scrollIntoView({ behavior: 'smooth' });
-      setTimeout(function () { $('#filterSearch').focus(); }, 550);
-    });
+    $('#headerSearchBtn').addEventListener('click', function () { searchTutorials(''); });
 
     var themeBtn = $('#themeToggle');
     function syncThemeIcon() {
@@ -908,20 +873,8 @@
   function initForms() {
     $('#heroSearchForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      $('#filterSearch').value = $('#heroSearchInput').value;
-      applyFiltersFromUI(true);
+      searchTutorials($('#heroSearchInput').value);
     });
-    var debounce = null;
-    $('#filterSearch').addEventListener('input', function () {
-      clearTimeout(debounce);
-      debounce = setTimeout(function () { applyFiltersFromUI(false); }, 180);
-    });
-    ['filterCategory', 'filterLevel', 'filterType', 'filterSort'].forEach(function (id) {
-      document.getElementById(id).addEventListener('change', function () { applyFiltersFromUI(false); });
-    });
-    $('#filterReset').addEventListener('click', resetFilters);
-    $('#emptyReset').addEventListener('click', resetFilters);
-
     $('#newsletterForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var email = $('#newsletterEmail').value.trim().toLowerCase();
@@ -955,15 +908,8 @@
   }
 
   /* ---------------- Boot ---------------- */
-  function skeletonGrids() {
-    ['popularGrid', 'allCoursesGrid', 'liveGrid', 'selfPacedGrid'].forEach(function (id) {
-      var el = document.getElementById(id);
-      if (el) el.innerHTML = '<div class="skeleton"></div>'.repeat(4);
-    });
-  }
   function init() {
     $('#year').textContent = new Date().getFullYear();
-    skeletonGrids();
     renderCategories();
     renderMarquee();
     renderFaqs();

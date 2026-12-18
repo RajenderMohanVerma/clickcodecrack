@@ -184,8 +184,8 @@
   var FAQS = [
     { q: 'I am a complete beginner. Where should I start?',
       a: 'Start with a Beginner level course in your goal category. If your goal is a job, the Placement Sprint gives you a full order. If you want to build websites, start with Frontend Pro or the MERN course. Every course page clearly shows its level, so you will never feel lost.' },
-    { q: 'What is the difference between Live and Self-Paced courses?',
-      a: 'Live courses follow a fixed study order with regular practice tasks, so you learn with a routine. Self-Paced courses let you go module by module at your own speed, anytime. Both include projects, practice questions and progress tracking in your dashboard.' },
+    { q: 'How do the tutorials and notes work?',
+      a: 'Open All Tutorials, pick a domain, and follow its module-wise syllabus topic by topic. Every topic has simple English notes, an example, an exercise and an interview question, and you can mark topics as read to track progress.' },
     { q: 'Is ClickCodeCrack really free?',
       a: 'Yes. The code playground, all ready templates, the LogicLagao daily challenge and course enrollment are free. There are no premium plans and no payment is asked anywhere on this site.' },
     { q: 'How does the LogicLagao Daily Challenge work?',

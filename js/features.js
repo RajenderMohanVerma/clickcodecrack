@@ -302,16 +302,16 @@
     else if (kind === 'route') { location.hash = '#/' + value; }
     else if (kind === 'template') { pgLoadTemplate(value, true); scrollToId('playground'); }
     else if (kind === 'scroll') { scrollToId(value); }
-    else if (kind === 'search') {
-      var input = $('#filterSearch'); var cat = $('#filterCategory');
-      if (cat) { cat.value = 'all'; cat.dispatchEvent(new Event('change', { bubbles: true })); }
-      if (input) { input.value = value; input.dispatchEvent(new Event('input', { bubbles: true })); }
-      scrollToId('courses'); toast('🔍 ' + value + ' ke free courses dikha raha hoon');
-    } else if (kind === 'filter') {
-      var sel = $('#filterCategory'); var search = $('#filterSearch');
-      if (search) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); }
-      if (sel) { sel.value = value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
-      scrollToId('courses');
+    else if (kind === 'search' || kind === 'filter') {
+      var map = { placement: 'dsa', gate: 'gate', dsa: 'dsa' };
+      if (kind === 'filter' && map[value]) { location.hash = '#/domain/' + map[value]; }
+      else {
+        location.hash = '#/tutorials';
+        setTimeout(function () {
+          var input = $('#catalogFilter');
+          if (input) { input.value = value; input.dispatchEvent(new Event('input', { bubbles: true })); }
+        }, 80);
+      }
     } else if (kind === 'install') {
       var btn = $('#installBtn') || $('#bottomInstall');
       if (btn) btn.click();
