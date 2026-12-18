@@ -1436,3 +1436,27 @@ body[data-view="catalog"] .catalog-section,body[data-view="domain"] .tutorials-s
 .lang-subnav-track{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lang-subnav-track::-webkit-scrollbar{display:none}
 .lang-subnav-track button{white-space:nowrap;flex:0 0 auto}
+
+/* Header auth state: #authArea is display:flex, which overrides the
+   UA [hidden] rule — logged-in users still saw Login/Sign Up. Force it. */
+#authArea[hidden],#profileWrap[hidden]{display:none!important}
+.header-actions{flex-shrink:1;min-width:0}
+.profile-wrap{flex:0 0 auto}
+.avatar-btn{display:inline-flex}
+@media (max-width:680px){
+  .header-inner{gap:5px}
+  .site-header .brand{font-size:.95rem;gap:6px;min-width:0}
+  .site-header .brand-logo{width:32px;height:32px;flex:0 0 32px}
+  .header-actions{gap:2px}
+  .header-actions .icon-btn{width:38px;height:38px;flex:0 0 38px}
+  .avatar{width:38px;height:38px;font-size:.95rem}
+  #registerBtn{padding:7px 13px;font-size:.86rem;min-height:38px}
+}
+@media (max-width:400px){
+  .container{width:calc(100% - 20px)}
+  .site-header .brand{font-size:.88rem;letter-spacing:-.03em}
+  .site-header .brand-logo{width:30px;height:30px;flex-basis:30px}
+  .header-actions .icon-btn{width:36px;height:36px;flex-basis:36px}
+  .avatar{width:36px;height:36px}
+  #registerBtn{padding:7px 11px;font-size:.82rem}
+}
