@@ -1351,32 +1351,14 @@ window.CCC_TUTORIALS = [
   function domain() { return DATA[state.domain]; }
   function topic() { return domain().topics[state.topic]; }
 
-  function renderDomains() {
-    var wrap = $('#tutorialDomains'); if (!wrap) return;
-    wrap.innerHTML = DATA.slice(0, 10).map(function (d, i) {
-      var done = readCount(d), total = d.topics.length;
-      var pct = total ? Math.round(done * 100 / total) : 0;
-      return '<button type="button" class="tutorial-domain-card' + (i === state.domain ? ' active' : '') +
-        '" data-domain="' + esc(d.id) + '" aria-pressed="' + (i === state.domain) + '" style="--domain:' + esc(d.color) + '">' +
-        '<span class="tutorial-domain-icon" aria-hidden="true">' + esc(d.icon) + '</span>' +
-        '<strong>' + esc(d.name) + '</strong>' +
-        '<small>' + total + ' topics · ' + done + ' read</small>' +
-        '<span class="tutorial-mini-progress"><span style="width:' + pct + '%"></span></span></button>';
-    }).join('');
-    $$('#tutorialDomains [data-domain]').forEach(function (btn) {
-      btn.addEventListener('click', function () { openDomain(btn.dataset.domain, 0, false); });
-    });
-  }
-
   function matches() {
     var q = state.query.trim().toLowerCase();
     if (!q) return null;
-    var out = [];
-    DATA.forEach(function (d, di) {
-      d.topics.forEach(function (t, ti) {
-        var hay = (d.name + ' ' + (t.moduleTitle || '') + ' ' + t.title + ' ' + t.definition + ' ' + t.points.join(' ') + ' ' + (t.exercise || '')).toLowerCase();
-        if (hay.indexOf(q) > -1) out.push({ di: di, ti: ti });
-      });
+    var d = domain(), out = [];
+    d.topics.forEach(function (t, ti) {
+      var hay = ((t.moduleTitle || '') + ' ' + t.title + ' ' + t.definition + ' ' +
+        t.points.join(' ') + ' ' + (t.exercise || '')).toLowerCase();
+      if (hay.indexOf(q) > -1) out.push({ di: state.domain, ti: ti });
     });
     return out.slice(0, 80);
   }
@@ -1387,17 +1369,17 @@ window.CCC_TUTORIALS = [
     var list = $('#tutorialTopicList'); if (!list) return;
     var found = matches();
     if (found) {
-      if (title) title.textContent = 'Search Results';
-      if (desc) desc.textContent = found.length + ' topic' + (found.length === 1 ? '' : 's') + ' mile “' + state.query.trim() + '” ke liye.';
+      if (title) title.textContent = d.name + ' Search Results';
+      if (desc) desc.textContent = found.length + ' ' + d.name + ' topic' + (found.length === 1 ? '' : 's') + ' found for “' + state.query.trim() + '”.';
       list.innerHTML = found.length ? found.map(function (m) {
         var md = DATA[m.di], mt = md.topics[m.ti];
         var active = m.di === state.domain && m.ti === state.topic;
         return '<button type="button" class="tutorial-topic-btn' + (active ? ' active' : '') +
           '" data-open-domain="' + esc(md.id) + '" data-open-topic="' + m.ti + '">' +
           '<span class="tutorial-topic-num">' + esc(md.icon) + '</span>' +
-          '<span class="tutorial-topic-name">' + esc(mt.title) + '<small>' + esc(md.name) + '</small></span>' +
+          '<span class="tutorial-topic-name">' + esc(mt.title) + (mt.moduleTitle ? '<small>' + esc(mt.moduleTitle) + '</small>' : '') + '</span>' +
           (readSet[key(md, mt)] ? '<span class="tutorial-read-check" aria-label="Read">✓</span>' : '') + '</button>';
-      }).join('') : '<p class="tutorial-empty">Koi topic nahi mila. Dusra word try karo — jaise “loop”, “join”, “tree”.</p>';
+      }).join('') : '<p class="tutorial-empty">No ' + esc(d.name) + ' topic found for “' + esc(state.query.trim()) + '”. Try another word.</p>';
     } else {
       if (title) title.textContent = d.name + ' Syllabus';
       if (desc) desc.textContent = d.desc;
@@ -1591,7 +1573,7 @@ window.CCC_TUTORIALS = [
     });
   }
 
-  function renderAll() { renderDomains(); renderSyllabus(); renderNotes(); }
+  function renderAll() { renderSyllabus(); renderNotes(); }
   function slugify(title) {
     return String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
@@ -1608,11 +1590,23 @@ window.CCC_TUTORIALS = [
   function selectDomain(id, topicIndex) {
     var di = DATA.findIndex(function (d) { return d.id === id; });
     if (di < 0) return false;
+    if (di !== state.domain) {
+      state.query = '';
+      var searchInput = $('#tutorialSearch');
+      if (searchInput) searchInput.value = '';
+    }
     state.domain = di;
     state.topic = Math.max(0, Math.min(topicIndex || 0, DATA[di].topics.length - 1));
     save(); renderAll();
     var pt = $('#tutorialPageTitle');
     if (pt) pt.textContent = DATA[di].name + ' Tutorial & Notes';
+    var pd = $('#tutorialPageDesc');
+    if (pd) pd.textContent = DATA[di].desc || '';
+    var search = $('#tutorialSearch');
+    if (search) {
+      search.placeholder = 'Search ' + DATA[di].name + ' topics…';
+      search.setAttribute('aria-label', 'Search ' + DATA[di].name + ' Topics');
+    }
     document.title = DATA[di].name + ' Tutorial, Syllabus & Notes — ClickCodeCrack';
     return true;
   }
@@ -1669,7 +1663,7 @@ window.CCC_TUTORIALS = [
     });
   }
   function init() {
-    if (!DATA.length || !$('#tutorialDomains')) return;
+    if (!DATA.length || !$('#tutorialTopicList')) return;
     renderAll();
     renderCatalog('');
     buildStrip();
