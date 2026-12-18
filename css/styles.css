@@ -1012,7 +1012,7 @@ html[data-theme="dark"] .hero-stats{background:#16181F;color:#F2F3F5}
 #editor{background:#fff}
 #how{background:#F1F1F1}
 #why{background:#D9EEE1}
-#testimonials{background:#fff}
+
 #support{background:#F1F1F1}
 #dashboard{background:#D9EEE1}
 #faq{background:#fff}
@@ -1125,3 +1125,47 @@ html[data-theme="dark"] .template-cat{background:#1B2A22;color:#2ED39A}
 @media (max-width:1100px){.footer-grid{grid-template-columns:1fr 1fr 1fr}}
 @media (max-width:680px){.footer-grid{grid-template-columns:1fr 1fr}.lang-topics li{font-size:.82rem}}
 @media (max-width:400px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---------- W3-style dropdown nav + language subnav + honest free ---------- */
+html{scroll-padding-top:calc(var(--header-h) + 58px)}
+.nav-dropdown{position:relative}
+.nav-drop-btn{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:10px 13px;
+  background:none;border:none;border-radius:6px;color:#fff;font-weight:700;font-size:.98rem;
+  cursor:pointer;white-space:nowrap;transition:background .18s}
+.nav-drop-btn:hover,.nav-dropdown.open .nav-drop-btn{background:#04AA6D;color:#fff}
+.nav-drop-btn .caret{font-size:.72rem;transition:transform .2s}
+.nav-dropdown.open .caret{transform:rotate(180deg)}
+.nav-drop-menu{position:absolute;left:0;top:calc(100% + 6px);min-width:250px;max-width:min(320px,90vw);
+  background:#fff;color:#282A35;border-radius:8px;box-shadow:0 18px 44px rgba(0,0,0,.32);
+  padding:8px;z-index:130;animation:pop .2s var(--ease);transform-origin:top left}
+.nav-drop-menu button{display:flex;align-items:center;width:100%;min-height:44px;text-align:left;
+  background:none;border:none;border-radius:6px;padding:10px 14px;font-weight:600;font-size:.95rem;
+  color:#282A35;cursor:pointer;transition:background .15s,color .15s,transform .15s}
+.nav-drop-menu button:hover{background:#D9EEE1;color:#04875A;transform:translateX(3px)}
+html[data-theme="dark"] .nav-drop-menu{background:#22242F;color:#F2F3F5}
+html[data-theme="dark"] .nav-drop-menu button{color:#F2F3F5}
+html[data-theme="dark"] .nav-drop-menu button:hover{background:#1B2A22;color:#2ED39A}
+.lang-subnav{background:#1D1F29;border-top:1px solid rgba(255,255,255,.10);overflow:hidden}
+.lang-subnav-track{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;max-width:1240px;margin-inline:auto;padding:0 8px}
+.lang-subnav-track::-webkit-scrollbar{display:none}
+.lang-subnav button{flex:0 0 auto;min-height:44px;padding:10px 16px;background:none;border:none;
+  color:#E8E9EE;font-weight:700;font-size:.86rem;letter-spacing:.04em;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s}
+.lang-subnav button:hover{background:#04AA6D;color:#fff}
+.free-badge{display:inline-flex;align-items:center;background:#04AA6D;color:#fff;font-weight:900;
+  letter-spacing:.06em;padding:5px 14px;border-radius:999px;font-size:.92rem}
+.free-note{color:var(--muted);font-weight:600;font-size:.86rem}
+.course-price{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.site-footer nav button{display:flex;align-items:center;min-height:44px;background:none;border:none;
+  padding:0;text-align:left;color:#c9d8e2;font-weight:600;font-size:1rem;cursor:pointer;
+  transition:color .18s,transform .18s}
+.site-footer nav button:hover{color:#FFF4A3;transform:translateX(4px)}
+.footer-legal{display:inline-flex;gap:6px;flex-wrap:wrap}
+.footer-legal button{min-height:44px;background:none;border:none;color:#9fb8c8;font-weight:700;
+  cursor:pointer;padding:6px 10px;border-radius:6px;transition:color .15s,background .15s}
+.footer-legal button:hover{color:#fff;background:rgba(255,255,255,.10)}
+.policy-body{color:var(--muted);line-height:1.7;font-weight:600}
+.policy-body ul{padding-left:20px;display:grid;gap:8px}
+.policy-body a{color:#04875A}
+@media (max-width:1240px){.nav-dropdown{display:none}}

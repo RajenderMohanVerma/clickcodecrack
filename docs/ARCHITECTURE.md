@@ -25,7 +25,7 @@ Browser (PWA)
 
 - **Catalog as data, shared everywhere.** `js/data.js` is UMD: the browser uses
   `window.CCC_DATA`, `/api/courses` and `/api/enrollments` `require()` the same file.
-  One source of truth for courses, categories, testimonials, FAQ and the LogicLagao bank.
+  One source of truth for free courses, categories, FAQ and the LogicLagao bank.
 - **Demo-first.** The frontend calls `/api/health` on boot. If `database:false`,
   auth/enroll/progress run on localStorage (SHA-256 hashed passwords, clearly labelled
   demo mode in the UI). If `database:true`, the same UI uses the API with scrypt-hashed

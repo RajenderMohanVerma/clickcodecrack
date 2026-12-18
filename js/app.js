@@ -8,7 +8,6 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var inr = function (n) { return '₹' + Number(n).toLocaleString('en-IN'); };
   var store = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
@@ -54,16 +53,6 @@
     setTimeout(function () { ripple.remove(); }, 600);
   });
 
-  /* ---------------- Stars / formatting ---------------- */
-  function stars(rating) {
-    var full = Math.round(rating);
-    var out = '';
-    for (var i = 1; i <= 5; i++) out += i <= full ? '★' : '☆';
-    return '<span class="stars" aria-hidden="true">' + out + '</span>';
-  }
-  function interestedFmt(n) { return n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k+' : String(n); }
-  function discount(c) { return Math.round((1 - c.price / c.mrp) * 100); }
-
   /* ---------------- Course cards ---------------- */
   function courseCard(c, i) {
     var cat = catById[c.cat];
@@ -78,22 +67,19 @@
           'aria-label="' + (wished ? 'Remove from Wishlist' : 'Add to Wishlist') + ': ' + esc(c.title) + '">' +
           (wished ? '❤️' : '🤍') + '</button></div>' +
         '<span class="thumb-cat">' + cat.icon + ' ' + esc(cat.name) + '</span>' +
-        (c.type === 'Live' && c.seats ? '<span class="seats-badge">⏳ Only ' + c.seats + ' Seats Left</span>' : '') +
       '</div>' +
       '<div class="course-body">' +
         '<h3 class="course-title">' + esc(c.title) + '</h3>' +
-        '<div class="course-meta"><span class="rating">' + c.rating.toFixed(1) + ' ' + stars(c.rating) + '</span>' +
-        '<span>(' + c.reviews.toLocaleString('en-IN') + ' reviews)</span></div>' +
-        '<div class="course-meta"><span>👥 ' + interestedFmt(c.interested) + ' interested</span>' +
-        '<span>🕒 ' + esc(c.duration) + '</span><span>🎬 ' + c.lessons + ' Lessons</span></div>' +
+        '<div class="course-meta"><span>🕒 ' + esc(c.duration) + '</span>' +
+        '<span>🎬 ' + c.lessons + ' Lessons</span><span>🧩 ' + c.modules.length + ' Modules</span></div>' +
         '<span class="course-level">Level: ' + esc(c.level) + '</span>' +
-        '<div class="course-price"><span class="price-now">' + inr(c.price) + '</span>' +
-        '<span class="price-mrp">' + inr(c.mrp) + '</span><span class="price-off">' + discount(c) + '% OFF</span></div>' +
+        '<div class="course-price"><span class="free-badge">FREE</span>' +
+        '<span class="free-note">Free enrollment · No premium plan</span></div>' +
         '<div class="course-actions">' +
           '<button type="button" class="btn btn-outline" data-view="' + c.id + '">View Details</button>' +
           (enrolled
             ? '<button type="button" class="btn btn-primary" data-continue="' + c.id + '">Continue ▶</button>'
-            : '<button type="button" class="btn btn-primary" data-enroll="' + c.id + '">Enroll Now</button>') +
+            : '<button type="button" class="btn btn-primary" data-enroll="' + c.id + '">Enroll Free</button>') +
         '</div>' +
         (enrolled ? '<span class="enrolled-tag">✅ Enrolled — progress saved in Dashboard</span>' : '') +
       '</div></article>';
@@ -119,15 +105,13 @@
       if (f.level !== 'all' && c.level !== f.level) return false;
       if (f.type !== 'all' && c.type !== f.type) return false;
       if (f.q) {
-        var hay = (c.title + ' ' + catById[c.cat].name + ' ' + c.instructor + ' ' + c.desc + ' ' + c.learn.join(' ')).toLowerCase();
+        var hay = (c.title + ' ' + catById[c.cat].name + ' ' + c.desc + ' ' + c.learn.join(' ')).toLowerCase();
         if (hay.indexOf(f.q.toLowerCase()) === -1) return false;
       }
       return true;
     });
-    if (f.sort === 'rating') list.sort(function (a, b) { return b.rating - a.rating; });
-    else if (f.sort === 'price-low') list.sort(function (a, b) { return a.price - b.price; });
-    else if (f.sort === 'price-high') list.sort(function (a, b) { return b.price - a.price; });
-    else list.sort(function (a, b) { return b.interested - a.interested; });
+    if (f.sort === 'lessons') list.sort(function (x, y) { return y.lessons - x.lessons; });
+    else if (f.sort === 'duration') list.sort(function (x, y) { return parseInt(x.duration, 10) - parseInt(y.duration, 10); });
     return list;
   }
 
@@ -139,7 +123,7 @@
       (state.filters.cat !== 'all' ? ' in ' + catById[state.filters.cat].name : '');
   }
 
-  /* ---------------- Categories / marquee / mentors / FAQ / testimonials ---------------- */
+  /* ---------------- Categories / marquee / FAQ ---------------- */
   function renderCategories() {
     $('#categoryGrid').innerHTML = DATA.categories.map(function (cat) {
       var count = DATA.courses.filter(function (c) { return c.cat === cat.id; }).length;
@@ -159,13 +143,6 @@
   function renderMarquee() {
     var items = DATA.skills.map(function (s) { return '<span>' + esc(s) + '</span>'; }).join('');
     $('#skillsMarquee').innerHTML = items + items; // duplicated for seamless loop
-  }
-
-  function renderMentors() {
-    $('#mentorGrid').innerHTML = DATA.mentors.map(function (m) {
-      return '<article class="mentor-card reveal"><div class="mentor-avatar" style="--hue:' + m.hue + '">' + esc(m.initial) + '</div>' +
-        '<h3>' + esc(m.name) + '</h3><p class="mentor-role">' + esc(m.role) + '</p><small>' + esc(m.detail) + '</small></article>';
-    }).join('');
   }
 
   function renderFaqs() {
@@ -191,47 +168,6 @@
         }
       });
     });
-  }
-
-  var testiIndex = 0, testiTimer = null;
-  function renderTestimonials() {
-    $('#testimonialTrack').innerHTML = DATA.testimonials.map(function (t) {
-      var st = '';
-      for (var i = 1; i <= 5; i++) st += i <= t.stars ? '★' : '☆';
-      return '<article class="testimonial-card"><div class="testimonial-stars" aria-label="' + t.stars + ' out of 5 stars">' + st + '</div>' +
-        '<blockquote>“' + esc(t.text) + '”</blockquote>' +
-        '<div class="t-name">' + esc(t.name) + '</div><div class="t-meta">' + esc(t.meta) + '</div>' +
-        '<span class="t-course">📚 ' + esc(t.course) + '</span></article>';
-    }).join('');
-    $('#testimonialDots').innerHTML = DATA.testimonials.map(function (_, i) {
-      return '<button type="button" data-dot="' + i + '" aria-label="Go to Testimonial ' + (i + 1) + '"></button>';
-    }).join('');
-    $$('#testimonialDots button').forEach(function (d) {
-      d.addEventListener('click', function () { goTestimonial(Number(d.dataset.dot)); restartTestiTimer(); });
-    });
-    goTestimonial(0);
-    restartTestiTimer();
-    // Touch swipe
-    var startX = null;
-    var viewport = $('.testimonial-viewport');
-    viewport.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
-    viewport.addEventListener('touchend', function (e) {
-      if (startX === null) return;
-      var dx = e.changedTouches[0].clientX - startX;
-      if (Math.abs(dx) > 45) { goTestimonial(testiIndex + (dx < 0 ? 1 : -1)); restartTestiTimer(); }
-      startX = null;
-    }, { passive: true });
-  }
-  function goTestimonial(i) {
-    var n = DATA.testimonials.length;
-    testiIndex = ((i % n) + n) % n;
-    $('#testimonialTrack').style.transform = 'translateX(-' + testiIndex * 100 + '%)';
-    $$('#testimonialDots button').forEach(function (d, di) { d.classList.toggle('active', di === testiIndex); });
-  }
-  function restartTestiTimer() {
-    clearInterval(testiTimer);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    testiTimer = setInterval(function () { goTestimonial(testiIndex + 1); }, 5000);
   }
 
   /* ---------------- Course detail modal ---------------- */
@@ -270,18 +206,16 @@
     var cat = catById[c.cat];
     var enrolled = !!state.enrolled[c.id];
     var pct = progressPct(c);
-    var initials = c.instructor.split(' ').map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
     $('#courseModalBody').innerHTML =
       '<div class="course-detail-hero" style="--hue:' + cat.hue + '">' +
         '<span class="type-badge' + (c.type === 'Live' ? ' live' : '') + '">' + (c.type === 'Live' ? 'Live Course' : 'Self-Paced Course') + '</span>' +
         '<h2 id="courseModalTitle">' + esc(c.title) + '</h2><p>' + esc(c.desc) + '</p></div>' +
       '<div class="detail-body">' +
         '<div class="detail-meta">' +
-          '<span class="rating">★ ' + c.rating.toFixed(1) + ' (' + c.reviews.toLocaleString('en-IN') + ' reviews)</span>' +
-          '<span>👥 ' + interestedFmt(c.interested) + ' interested</span>' +
           '<span>🕒 ' + esc(c.duration) + '</span><span>🎬 ' + c.lessons + ' Lessons</span>' +
+          '<span>🧩 ' + c.modules.length + ' Modules</span>' +
           '<span>📊 Level: ' + esc(c.level) + '</span>' +
-          (c.type === 'Live' && c.seats ? '<span>⏳ Only ' + c.seats + ' Seats Left</span>' : '<span>♾️ Lifetime Access</span>') +
+          '<span>🎉 Free Enrollment</span>' +
         '</div>' +
         (enrolled ? '<p class="progress-note">✅ You are enrolled · ' + pct + '% complete — Dashboard me lessons complete mark karo.</p>' +
           '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' : '') +
@@ -296,15 +230,16 @@
           }).join('') + '</div>' +
         '<h3>Course Outcomes</h3><ul class="learn-grid">' +
           c.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul>' +
-        '<h3>Your Instructor</h3><div class="instructor-box">' +
-          '<div class="mentor-avatar" style="--hue:' + cat.hue + '">' + esc(initials) + '</div>' +
-          '<div><h4>' + esc(c.instructor) + '</h4><p>' + esc(c.role) + '</p></div></div>' +
+        '<h3>How This Course Works</h3><div class="instructor-box">' +
+          '<div class="mentor-avatar" style="--hue:' + cat.hue + '">' + cat.icon + '</div>' +
+          '<div><h4>' + esc(cat.name) + ' · ' + esc(c.type) + '</h4>' +
+          '<p>Modules ko order me complete karo, har module ke baad practice questions solve karo, aur Dashboard me apna progress mark karo. Enrollment bilkul free hai.</p></div></div>' +
       '</div>' +
-      '<div class="detail-enroll"><div class="course-price"><span class="price-now">' + inr(c.price) + '</span>' +
-        '<span class="price-mrp">' + inr(c.mrp) + '</span><span class="price-off">' + discount(c) + '% OFF</span></div>' +
+      '<div class="detail-enroll"><div class="course-price"><span class="free-badge">FREE</span>' +
+        '<span class="free-note">No payment · No premium plan</span></div>' +
         (enrolled
           ? '<button type="button" class="btn btn-primary btn-lg" data-continue="' + c.id + '">Continue Learning ▶</button>'
-          : '<button type="button" class="btn btn-primary btn-lg" data-enroll="' + c.id + '">Enroll Now — ' + inr(c.price) + '</button>') +
+          : '<button type="button" class="btn btn-primary btn-lg" data-enroll="' + c.id + '">Enroll Free ▶</button>') +
       '</div>';
     openModal('#courseModal');
   }
@@ -979,8 +914,6 @@
     });
     $('#filterReset').addEventListener('click', resetFilters);
     $('#emptyReset').addEventListener('click', resetFilters);
-    $('#testiPrev').addEventListener('click', function () { goTestimonial(testiIndex - 1); restartTestiTimer(); });
-    $('#testiNext').addEventListener('click', function () { goTestimonial(testiIndex + 1); restartTestiTimer(); });
 
     $('#newsletterForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1026,9 +959,7 @@
     skeletonGrids();
     renderCategories();
     renderMarquee();
-    renderMentors();
     renderFaqs();
-    renderTestimonials();
     renderLogic(dailyIndex(), false);
     initHeader();
     initForms();

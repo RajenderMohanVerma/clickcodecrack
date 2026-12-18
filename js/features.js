@@ -1,8 +1,8 @@
-/* ClickCodeCrack — Playground, Pricing, CrackAI, Languages, Templates.
+/* ClickCodeCrack — Playground, CrackAI, Languages, Templates, W3-style Nav.
    Original demo features; everything runs locally in the browser. */
 (function () {
   'use strict';
-  var $ = function (s) { return document.querySelector(s); };
+  var $ = function (s, root) { return (root || document).querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
   function toast(msg) {
@@ -236,44 +236,6 @@
     });
   }
 
-  /* ---------------- Pricing ---------------- */
-  function initPricing() {
-    var monthly = $('#priceMonthly'), annual = $('#priceAnnual');
-    if (!monthly || !annual) return;
-    function setPeriod(period) {
-      var isAnnual = period === 'annual';
-      monthly.classList.toggle('active', !isAnnual);
-      annual.classList.toggle('active', isAnnual);
-      monthly.setAttribute('aria-pressed', String(!isAnnual));
-      annual.setAttribute('aria-pressed', String(isAnnual));
-      $$('.price-amount').forEach(function (el) {
-        el.textContent = isAnnual ? el.dataset.annual : el.dataset.monthly;
-        el.classList.remove('price-pop'); void el.offsetWidth; el.classList.add('price-pop');
-      });
-      $$('.price-period').forEach(function (el) { el.textContent = '/month'; });
-      var note = $('#pricingNote');
-      if (note) note.textContent = isAnnual
-        ? 'Annual billing · Ek saath payment par har mahine 40% bachat · Kabhi bhi cancel karo'
-        : 'Monthly billing · Kabhi bhi cancel karo · Annual plan me har mahine 40% bachat';
-    }
-    monthly.addEventListener('click', function () { setPeriod('monthly'); });
-    annual.addEventListener('click', function () { setPeriod('annual'); });
-    $$('.price-cta').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var plan = btn.dataset.plan;
-        if (plan === 'Free') {
-          scrollToId('playground');
-          toast('🎉 Free plan ready hai — playground me coding start karo!');
-        } else {
-          var reg = $('#registerBtn');
-          scrollToId('courses');
-          toast('💳 ' + plan + ' plan ke liye pehle free account banao, phir course choose karo.');
-          if (reg) setTimeout(function () { reg.click(); }, 700);
-        }
-      });
-    });
-  }
-
   /* ---------------- CrackAI ---------------- */
   var CHIPS = ['HTML kya hai?', 'CSS kaise seekhu?', 'JavaScript samjhao', 'DSA kahan se start karu?', 'Mera code error de raha hai', 'Kaunsa course lu?'];
   function crackAnswer(qRaw) {
@@ -288,8 +250,8 @@
     if (q.indexOf('python') > -1) return 'Python sabse asaan shuruaat hai 🐍 — print(), variables, loops, phir functions. AI aur Data Science ke liye yehi pehli seedhi hai. Courses me "Python" search karke dekho!';
     if (q.indexOf('java') > -1) return 'Java placement interviews ki favourite hai ☕ — OOP concepts (class, object, inheritance) ache se samjho, phir collections aur DSA practice. Java search karke related course dekho.';
     if (q.indexOf('react') > -1) return 'React modern websites banane ki library hai ⚛️ Pehle JavaScript strong karo (functions, arrays, DOM), phir components aur props seekho. Development category me React wale courses milenge.';
-    if (q.indexOf('price') > -1 || q.indexOf('fees') > -1 || q.indexOf('cost') > -1) return 'Playground aur LogicLagao bilkul free hain 🎉 Plus plan ₹499/month aur Pro ₹999/month hai — annual par 40% bachat. Neeche Pricing section me poori detail hai.';
-    if (q.indexOf('certificate') > -1) return 'Haan! 🏆 Course ke saare modules complete karne par verifiable certificate milta hai, jo resume aur LinkedIn par add kar sakte ho.';
+    if (q.indexOf('price') > -1 || q.indexOf('fees') > -1 || q.indexOf('cost') > -1) return 'Sab kuch free hai 🎉 Playground, templates, LogicLagao aur course enrollment — koi premium plan nahi, kahin payment nahi manga jata.';
+    if (q.indexOf('certificate') > -1) return 'Dashboard me tumhara module progress aur streak record hota hai 📊 Wahi tumhari learning ka saboot hai — projects playground me banao aur portfolio me dikhao.';
     if (q.indexOf('job') > -1 || q.indexOf('placement') > -1 || q.indexOf('interview') > -1) return 'Placement ka formula: ek language strong + DSA roz practice + 2-3 real projects + mock interviews 🎯 Placement Prep category se start karo aur LogicLagao streak kabhi mat todo.';
     return 'Achha sawal! 🤔 Main abhi demo tutor hoon, isliye HTML, CSS, JavaScript, Python, Java, React, DSA, errors aur course guidance par best jawab deta hoon. Inme se kuch poochh kar dekho — ya upar wale chips try karo!';
   }
@@ -332,11 +294,107 @@
     });
   }
 
+
+  /* ---------------- W3-style header dropdowns + language subnav ---------------- */
+  function closeDropdowns(except) {
+    $$('.nav-dropdown.open').forEach(function (dd) {
+      if (dd === except) return;
+      dd.classList.remove('open');
+      $('.nav-drop-menu', dd).hidden = true;
+      $('.nav-drop-btn', dd).setAttribute('aria-expanded', 'false');
+    });
+  }
+  function runNavAction(action) {
+    if (!action) return;
+    var parts = action.split(':'); var kind = parts[0]; var value = parts.slice(1).join(':');
+    if (kind === 'template') { pgLoadTemplate(value, true); scrollToId('playground'); }
+    else if (kind === 'scroll') { scrollToId(value); }
+    else if (kind === 'search') {
+      var input = $('#filterSearch'); var cat = $('#filterCategory');
+      if (cat) { cat.value = 'all'; cat.dispatchEvent(new Event('change', { bubbles: true })); }
+      if (input) { input.value = value; input.dispatchEvent(new Event('input', { bubbles: true })); }
+      scrollToId('courses'); toast('🔍 ' + value + ' ke free courses dikha raha hoon');
+    } else if (kind === 'filter') {
+      var sel = $('#filterCategory'); var search = $('#filterSearch');
+      if (search) { search.value = ''; search.dispatchEvent(new Event('input', { bubbles: true })); }
+      if (sel) { sel.value = value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      scrollToId('courses');
+    } else if (kind === 'install') {
+      var btn = $('#installBtn') || $('#bottomInstall');
+      if (btn) btn.click();
+    }
+  }
+  function initNav() {
+    $$('.nav-dropdown').forEach(function (dd) {
+      var btn = $('.nav-drop-btn', dd); var menu = $('.nav-drop-menu', dd);
+      function open() { closeDropdowns(dd); dd.classList.add('open'); menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
+      function close() { dd.classList.remove('open'); menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); }
+      var hoverOpened = false;
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (dd.classList.contains('open') && !hoverOpened) close();
+        else { open(); hoverOpened = false; }
+      });
+      dd.addEventListener('mouseenter', function () {
+        if (window.matchMedia('(hover:hover) and (min-width:1241px)').matches) { open(); hoverOpened = true; }
+      });
+      dd.addEventListener('mouseleave', function () {
+        if (hoverOpened) { close(); hoverOpened = false; }
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.nav-dropdown')) closeDropdowns(null);
+      var item = e.target.closest('[data-nav-action]');
+      if (item) { closeDropdowns(null); runNavAction(item.dataset.navAction); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeDropdowns(null);
+    });
+  }
+
+  /* ---------------- Privacy / Terms modal ---------------- */
+  var POLICIES = {
+    privacy: { title: 'Privacy Policy', body:
+      '<p><strong>ClickCodeCrack</strong> par tumhari privacy simple hai:</p><ul>' +
+      '<li>Playground ka code aur LogicLagao streak tumhare apne device par save hota hai.</li>' +
+      '<li>Demo mode me account aur enrollment bhi isi device par rehte hain; server mode me account securely save hota hai.</li>' +
+      '<li>Hum tumhara data bechte nahi hain aur ads ke liye tracking nahi karte.</li>' +
+      '<li>Koi sawal ho to <a href="mailto:rajendramohan7800@gmail.com">rajendramohan7800@gmail.com</a> par likho.</li></ul>' },
+    terms: { title: 'Terms of Use', body:
+      '<p><strong>ClickCodeCrack</strong> use karne ke simple niyam:</p><ul>' +
+      '<li>Saare courses, playground aur templates free learning ke liye hain.</li>' +
+      '<li>Apna account aur password kisi ke saath share mat karo.</li>' +
+      '<li>Playground me banaya code tumhara apna hai — use kahin bhi use kar sakte ho.</li>' +
+      '<li>Site ka content bina permission copy karke bechna mana hai.</li></ul>' }
+  };
+  function initPolicy() {
+    var modal = $('#policyModal'); if (!modal) return;
+    $$('[data-policy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var p = POLICIES[btn.dataset.policy]; if (!p) return;
+        $('#policyTitle').textContent = p.title;
+        $('#policyBody').innerHTML = p.body;
+        modal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        var close = $('.modal-close', modal); if (close) close.focus();
+      });
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal || e.target.closest('[data-close]')) {
+        modal.hidden = true; document.body.style.overflow = '';
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) { modal.hidden = true; document.body.style.overflow = ''; }
+    });
+  }
+
   function init() {
     initPlayground();
     initTemplates();
     initLanguages();
-    initPricing();
+    initNav();
+    initPolicy();
     initCrackAI();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

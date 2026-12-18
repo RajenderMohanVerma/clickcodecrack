@@ -1,4 +1,4 @@
-// ClickCodeCrack — original course catalog, testimonials, mentors, FAQ and
+// ClickCodeCrack — original free course catalog, FAQ and
 // LogicLagao question bank. All content written for ClickCodeCrack.
 // Works in the browser (window.CCC_DATA) and in Node (module.exports) for /api/courses.
 (function (root) {
@@ -17,9 +17,8 @@
   var COURSES = [
     {
       id: 'placement-sprint', title: 'Placement Sprint: Aptitude, Coding & Interview Prep', cat: 'placement',
-      type: 'Live', level: 'Beginner to Advanced', rating: 4.8, reviews: 2314, interested: 48200,
-      duration: '10 Weeks', lessons: 86, price: 4999, mrp: 9999, seats: 7, popular: true,
-      instructor: 'Ananya Sharma', role: 'Placement Mentor, Ex-Product Company SDE',
+      type: 'Live', level: 'Beginner to Advanced',
+      duration: '10 Weeks', lessons: 86, popular: true,
       desc: 'A complete placement plan in simple language. You will practice aptitude, coding rounds, core CS questions and HR interviews in one clear order, so you always know what to study next.',
       learn: ['Aptitude shortcuts for speed and accuracy', '50 most-asked coding patterns', 'DBMS, OS and CN interview questions', 'HR answers with real examples', 'Weekly mock tests with rank analysis', 'Resume and LinkedIn profile review'],
       modules: ['Aptitude Foundation: Numbers, Percentages & Ratio', 'Coding Patterns: Arrays, Strings & Hashing', 'Core CS Rapid Revision: DBMS, OS, CN, OOP', 'Technical Interview Practice Rounds', 'HR Round, Resume & Final Mock Interviews'],
@@ -27,9 +26,8 @@
     },
     {
       id: 'campus-interview-masterclass', title: 'Campus Interview Masterclass: HR + Technical Rounds', cat: 'placement',
-      type: 'Self-Paced', level: 'Beginner', rating: 4.7, reviews: 1186, interested: 21400,
-      duration: '4 Weeks', lessons: 42, price: 1999, mrp: 3999, popular: false,
-      instructor: 'Rohit Verma', role: 'Career Coach & Interview Trainer',
+      type: 'Self-Paced', level: 'Beginner',
+      duration: '4 Weeks', lessons: 42, popular: false,
       desc: 'Learn what interviewers actually check in campus rounds. Short lessons, sample answers and practice tasks help you speak clearly, even if English is not your first language.',
       learn: ['Tell me about yourself — a simple structure', 'Project explanation in 2 minutes', 'Common HR questions with sample answers', 'Body language and communication basics', 'Technical rapid-fire question practice', 'What to do one day before the interview'],
       modules: ['Interview Basics & First Impression', 'HR Questions with Sample Answers', 'Project & Technical Discussion Practice', 'Mock Interview Tasks & Self Review'],
@@ -37,9 +35,8 @@
     },
     {
       id: 'resume-mock-bootcamp', title: 'Resume, LinkedIn & Mock Interview Bootcamp', cat: 'placement',
-      type: 'Live', level: 'Intermediate', rating: 4.9, reviews: 864, interested: 15800,
-      duration: '3 Weeks', lessons: 28, price: 2999, mrp: 5999, seats: 4, popular: false,
-      instructor: 'Ananya Sharma', role: 'Placement Mentor, Ex-Product Company SDE',
+      type: 'Live', level: 'Intermediate',
+      duration: '3 Weeks', lessons: 28, popular: false,
       desc: 'Turn your resume into a shortlist-ready profile. Live resume reviews, LinkedIn fixes and two full mock interviews with personal feedback.',
       learn: ['ATS-friendly resume format', 'Project bullets that show impact', 'LinkedIn headline and about section', 'GitHub profile that recruiters like', 'Mock interview feedback report', 'Salary and offer discussion basics'],
       modules: ['Resume Audit & ATS Fixes', 'LinkedIn & GitHub Profile Makeover', 'Mock Interview 1: Technical Round', 'Mock Interview 2: HR Round & Feedback'],
@@ -47,9 +44,8 @@
     },
     {
       id: 'dsa-java-complete', title: 'DSA Foundation to Advanced in Java', cat: 'dsa',
-      type: 'Live', level: 'Beginner to Advanced', rating: 4.9, reviews: 5120, interested: 96400,
-      duration: '16 Weeks', lessons: 164, price: 7999, mrp: 14999, seats: 9, popular: true,
-      instructor: 'Vikram Singh', role: 'DSA Mentor, 8+ Years Teaching Experience',
+      type: 'Live', level: 'Beginner to Advanced',
+      duration: '16 Weeks', lessons: 164, popular: true,
       desc: 'Data Structures and Algorithms from zero, in easy English with dry runs for every topic. Each concept is followed by practice questions, so logic becomes a habit, not a fear.',
       learn: ['Arrays, strings and two-pointer technique', 'Linked list, stack and queue from scratch', 'Trees, BST and heap with visual dry runs', 'Graphs: BFS, DFS and shortest path', 'Dynamic programming without confusion', 'Time and space complexity in simple words'],
       modules: ['Java Basics & Complexity Analysis', 'Arrays, Strings, Sorting & Searching', 'Linked List, Stack, Queue & Hashing', 'Trees, Heap & Recursion Mastery', 'Graphs & Dynamic Programming', 'Interview Problem Marathon'],
@@ -57,9 +53,8 @@
     },
     {
       id: 'system-design-beginners', title: 'System Design for Beginners: HLD & LLD Basics', cat: 'dsa',
-      type: 'Live', level: 'Intermediate', rating: 4.8, reviews: 1492, interested: 28700,
-      duration: '8 Weeks', lessons: 64, price: 8999, mrp: 16999, seats: 5, popular: true,
-      instructor: 'Kavita Rao', role: 'Senior Engineer & System Design Mentor',
+      type: 'Live', level: 'Intermediate',
+      duration: '8 Weeks', lessons: 64, popular: true,
       desc: 'System design explained like a story, not a textbook. Learn how big apps handle lakhs of users, with simple diagrams and beginner-friendly examples.',
       learn: ['Client, server and database basics', 'Load balancer and caching in simple words', 'SQL vs NoSQL — when to use which', 'Design a URL shortener step by step', 'Design a chat app and a news feed', 'LLD: classes, objects and design patterns'],
       modules: ['System Design Thinking & Building Blocks', 'Databases, Caching & Load Balancing', 'HLD Practice: URL Shortener & Chat App', 'HLD Practice: Feed, Search & Notifications', 'LLD Basics & Interview Presentation'],
@@ -67,9 +62,8 @@
     },
     {
       id: 'coding-patterns-150', title: '150 Coding Patterns Practice Course', cat: 'dsa',
-      type: 'Self-Paced', level: 'Beginner to Advanced', rating: 4.7, reviews: 2038, interested: 39100,
-      duration: '12 Weeks', lessons: 150, price: 3499, mrp: 6999, popular: false,
-      instructor: 'Vikram Singh', role: 'DSA Mentor, 8+ Years Teaching Experience',
+      type: 'Self-Paced', level: 'Beginner to Advanced',
+      duration: '12 Weeks', lessons: 150, popular: false,
       desc: 'Most interview questions repeat a small set of patterns. This course teaches 25 patterns with 150 hand-picked questions, hints and video explanations.',
       learn: ['Sliding window and two pointers', 'Fast and slow pointers', 'Binary search on answer', 'Backtracking templates', 'DP patterns: knapsack, LCS, grid', 'How to recognise a pattern in 1 minute'],
       modules: ['Array & String Patterns', 'Linked List & Tree Patterns', 'Graph & Backtracking Patterns', 'Dynamic Programming Patterns', 'Mixed Revision & Timed Tests'],
@@ -77,9 +71,8 @@
     },
     {
       id: 'data-science-starter', title: 'Data Science Starter: Python, SQL & Dashboards', cat: 'ai',
-      type: 'Live', level: 'Beginner', rating: 4.8, reviews: 1764, interested: 34600,
-      duration: '12 Weeks', lessons: 118, price: 6999, mrp: 12999, seats: 8, popular: true,
-      instructor: 'Priya Nair', role: 'Data Scientist & Analytics Mentor',
+      type: 'Live', level: 'Beginner',
+      duration: '12 Weeks', lessons: 118, popular: true,
       desc: 'Start data science from zero. Learn Python, clean real data, write SQL queries and build dashboards that you can show in interviews and on LinkedIn.',
       learn: ['Python for data work, step by step', 'Pandas: clean and explore real datasets', 'SQL queries for analysis and interviews', 'Charts that tell a clear story', 'Excel to dashboard workflow', 'Two portfolio-ready data projects'],
       modules: ['Python & Jupyter Setup', 'Pandas & Data Cleaning', 'SQL for Data Analysis', 'Visualisation & Dashboards', 'Capstone: Real Dataset Project'],
@@ -87,9 +80,8 @@
     },
     {
       id: 'ml-simple-steps', title: 'Machine Learning in Simple Steps', cat: 'ai',
-      type: 'Self-Paced', level: 'Intermediate', rating: 4.7, reviews: 1320, interested: 25900,
-      duration: '10 Weeks', lessons: 96, price: 5999, mrp: 11999, popular: false,
-      instructor: 'Priya Nair', role: 'Data Scientist & Analytics Mentor',
+      type: 'Self-Paced', level: 'Intermediate',
+      duration: '10 Weeks', lessons: 96, popular: false,
       desc: 'Machine learning without heavy maths fear. Every algorithm is explained with a daily-life example first, then code, then a small project.',
       learn: ['Regression and classification basics', 'Decision trees and random forest', 'K-means clustering with examples', 'Train-test split and model accuracy', 'Feature engineering basics', 'Deploy a model with a simple web page'],
       modules: ['ML Thinking & Data Preparation', 'Regression & Classification Models', 'Trees, Ensembles & Clustering', 'Model Evaluation & Tuning', 'Mini Project: Prediction App'],
@@ -97,9 +89,8 @@
     },
     {
       id: 'genai-developers', title: 'Generative AI for Developers: Build Smart Apps', cat: 'ai',
-      type: 'Live', level: 'Intermediate', rating: 4.9, reviews: 987, interested: 42300,
-      duration: '6 Weeks', lessons: 58, price: 9999, mrp: 19999, seats: 6, popular: true,
-      instructor: 'Arjun Mehta', role: 'AI Engineer & GenAI Mentor',
+      type: 'Live', level: 'Intermediate',
+      duration: '6 Weeks', lessons: 58, popular: true,
       desc: 'Build real AI features into your apps: chatbots, document question-answering and smart search. Practical projects, clear concepts, no hype.',
       learn: ['How LLMs work, in simple words', 'Prompt engineering that actually works', 'Embeddings and vector search basics', 'Build a chatbot over your own documents', 'AI APIs: cost, limits and safety', 'Deploy a GenAI project end to end'],
       modules: ['LLM Basics & Prompt Engineering', 'Embeddings & Smart Search', 'Chatbot with Your Documents (RAG)', 'AI APIs, Cost & Safety', 'Capstone: Ship a GenAI App'],
@@ -107,9 +98,8 @@
     },
     {
       id: 'gate-cs-complete', title: 'GATE CS Complete Prep: Core Subjects', cat: 'gate',
-      type: 'Live', level: 'Beginner to Advanced', rating: 4.8, reviews: 2210, interested: 31800,
-      duration: '24 Weeks', lessons: 240, price: 8999, mrp: 17999, seats: 11, popular: true,
-      instructor: 'Suresh Kumar', role: 'GATE Mentor, 10+ Years Teaching Experience',
+      type: 'Live', level: 'Beginner to Advanced',
+      duration: '24 Weeks', lessons: 240, popular: true,
       desc: 'All GATE CS core subjects in one plan: DSA, DBMS, OS, CN, TOC, COA and Compiler Design. Concepts first, then previous-year questions for every topic.',
       learn: ['Subject-wise concept classes in order', 'Previous-year questions after each topic', 'Short notes for last-month revision', 'Weekly subject tests with solutions', 'Rank-focused test series', 'Doubt sessions every week'],
       modules: ['Engineering Maths & Aptitude', 'DSA, Algorithms & Programming', 'DBMS, OS & Computer Networks', 'TOC, Compiler Design & COA', 'Full Mock Tests & Revision'],
@@ -117,9 +107,8 @@
     },
     {
       id: 'gate-aptitude-sprint', title: 'GATE Aptitude & Engineering Maths Sprint', cat: 'gate',
-      type: 'Self-Paced', level: 'Beginner', rating: 4.6, reviews: 743, interested: 12400,
-      duration: '6 Weeks', lessons: 66, price: 2499, mrp: 4999, popular: false,
-      instructor: 'Suresh Kumar', role: 'GATE Mentor, 10+ Years Teaching Experience',
+      type: 'Self-Paced', level: 'Beginner',
+      duration: '6 Weeks', lessons: 66, popular: false,
       desc: 'Aptitude and maths carry easy marks in GATE. This sprint course covers every high-weightage topic with shortcuts and timed practice sets.',
       learn: ['Percentages, ratio and speed shortcuts', 'Probability and statistics basics', 'Linear algebra for GATE', 'Calculus important question types', 'Logical reasoning patterns', 'Timed practice sets with solutions'],
       modules: ['Numerical Aptitude Shortcuts', 'Probability & Statistics', 'Linear Algebra & Calculus', 'Reasoning & Timed Practice'],
@@ -127,9 +116,8 @@
     },
     {
       id: 'gate-pyq-lab', title: 'GATE Previous Year Questions Practice Lab', cat: 'gate',
-      type: 'Self-Paced', level: 'Intermediate', rating: 4.7, reviews: 689, interested: 11200,
-      duration: '8 Weeks', lessons: 120, price: 2999, mrp: 5999, popular: false,
-      instructor: 'Suresh Kumar', role: 'GATE Mentor, 10+ Years Teaching Experience',
+      type: 'Self-Paced', level: 'Intermediate',
+      duration: '8 Weeks', lessons: 120, popular: false,
       desc: 'Topic-wise GATE PYQs with step-by-step solutions. See exactly how questions repeat and which concepts the exam loves the most.',
       learn: ['Topic-wise PYQs with full solutions', 'Repeated concept tracking', 'NAT question solving technique', 'Negative marking strategy', 'Subject-wise performance report', 'Last 10 years paper analysis'],
       modules: ['DSA & Algorithms PYQs', 'DBMS & OS PYQs', 'CN, TOC & Compiler PYQs', 'Full Paper Practice & Analysis'],
@@ -137,9 +125,8 @@
     },
     {
       id: 'mern-fullstack', title: 'Full-Stack Web Development with MERN', cat: 'dev',
-      type: 'Live', level: 'Beginner to Advanced', rating: 4.9, reviews: 4318, interested: 78500,
-      duration: '20 Weeks', lessons: 210, price: 11999, mrp: 24999, seats: 10, popular: true,
-      instructor: 'Arjun Mehta', role: 'Full-Stack Developer & AI Engineer',
+      type: 'Live', level: 'Beginner to Advanced',
+      duration: '20 Weeks', lessons: 210, popular: true,
       desc: 'Become a job-ready full-stack developer. HTML to React, Node APIs to MongoDB, with four real projects and deployment on the internet.',
       learn: ['HTML, CSS and responsive design', 'JavaScript deep dive with projects', 'React: components, hooks and routing', 'Node, Express and REST APIs', 'MongoDB and authentication with JWT', 'Deploy full-stack apps on the cloud'],
       modules: ['Web Foundations: HTML, CSS, JavaScript', 'React Frontend Development', 'Node, Express & REST APIs', 'MongoDB, Auth & Security', 'Capstone Projects & Deployment'],
@@ -147,9 +134,8 @@
     },
     {
       id: 'java-spring-boot', title: 'Java Backend with Spring Boot', cat: 'dev',
-      type: 'Live', level: 'Intermediate', rating: 4.8, reviews: 1954, interested: 36700,
-      duration: '14 Weeks', lessons: 132, price: 9999, mrp: 19999, seats: 7, popular: false,
-      instructor: 'Kavita Rao', role: 'Senior Engineer & System Design Mentor',
+      type: 'Live', level: 'Intermediate',
+      duration: '14 Weeks', lessons: 132, popular: false,
       desc: 'Backend development the way companies do it. Core Java, Spring Boot APIs, databases, security and microservices basics with two solid projects.',
       learn: ['Core Java and OOP in depth', 'Spring Boot REST APIs step by step', 'MySQL with JPA and Hibernate', 'Spring Security and JWT login', 'Testing and clean code practices', 'Microservices basics with Docker'],
       modules: ['Core Java & OOP Mastery', 'Spring Boot APIs & Databases', 'Security, JWT & Testing', 'Microservices & Deployment', 'Backend Capstone Project'],
@@ -157,9 +143,8 @@
     },
     {
       id: 'frontend-pro-react', title: 'Frontend Pro: HTML, CSS, JavaScript & React', cat: 'dev',
-      type: 'Self-Paced', level: 'Beginner', rating: 4.7, reviews: 2876, interested: 52900,
-      duration: '12 Weeks', lessons: 144, price: 4499, mrp: 8999, popular: false,
-      instructor: 'Neha Gupta', role: 'Frontend Developer & UI Mentor',
+      type: 'Self-Paced', level: 'Beginner',
+      duration: '12 Weeks', lessons: 144, popular: false,
       desc: 'Frontend from zero to React, with beautiful projects at every step. Mobile-first design, animations and real-world UI patterns included.',
       learn: ['Semantic HTML and modern CSS', 'Flexbox, Grid and responsive layouts', 'JavaScript DOM and API projects', 'React components and hooks', 'Forms, routing and state basics', 'Deploy your portfolio website'],
       modules: ['HTML & CSS Foundations', 'JavaScript for the Browser', 'React Essentials', 'Projects, Portfolio & Deployment'],
@@ -167,9 +152,8 @@
     },
     {
       id: 'devops-starter', title: 'DevOps Starter: Linux, Git, Docker & CI/CD', cat: 'cloud',
-      type: 'Live', level: 'Beginner to Advanced', rating: 4.8, reviews: 1543, interested: 29800,
-      duration: '12 Weeks', lessons: 108, price: 8499, mrp: 16999, seats: 8, popular: true,
-      instructor: 'Rahul Yadav', role: 'DevOps Engineer & Cloud Mentor',
+      type: 'Live', level: 'Beginner to Advanced',
+      duration: '12 Weeks', lessons: 108, popular: true,
       desc: 'DevOps in a clear order: Linux, Git, Docker, CI/CD pipelines and monitoring. Hands-on labs in every class, no theory-only lectures.',
       learn: ['Linux commands for daily DevOps work', 'Git and GitHub team workflow', 'Docker images and containers', 'CI/CD pipeline with GitHub Actions', 'Nginx and server deployment basics', 'Monitoring and log basics'],
       modules: ['Linux & Shell Scripting Basics', 'Git, GitHub & Team Workflow', 'Docker & Container Basics', 'CI/CD Pipelines Hands-On', 'Deployment Project & Monitoring'],
@@ -177,9 +161,8 @@
     },
     {
       id: 'aws-cloud-path', title: 'AWS Cloud Practitioner to Associate Path', cat: 'cloud',
-      type: 'Self-Paced', level: 'Beginner', rating: 4.7, reviews: 1108, interested: 22600,
-      duration: '10 Weeks', lessons: 92, price: 5499, mrp: 10999, popular: false,
-      instructor: 'Rahul Yadav', role: 'DevOps Engineer & Cloud Mentor',
+      type: 'Self-Paced', level: 'Beginner',
+      duration: '10 Weeks', lessons: 92, popular: false,
       desc: 'AWS from the very basics to associate-level concepts. Every service is explained with a simple example and a small hands-on task.',
       learn: ['Cloud basics and AWS global infrastructure', 'EC2, S3 and IAM in simple words', 'VPC networking without confusion', 'Databases on AWS: RDS and DynamoDB', 'Billing, free tier and cost safety', 'Certification exam practice questions'],
       modules: ['Cloud & AWS Foundations', 'Compute, Storage & IAM', 'Networking & Databases on AWS', 'Exam Practice & Revision'],
@@ -187,9 +170,8 @@
     },
     {
       id: 'kubernetes-hands-on', title: 'Kubernetes & Cloud Deployment Hands-On', cat: 'cloud',
-      type: 'Live', level: 'Intermediate', rating: 4.8, reviews: 876, interested: 18400,
-      duration: '8 Weeks', lessons: 72, price: 9499, mrp: 18999, seats: 5, popular: false,
-      instructor: 'Rahul Yadav', role: 'DevOps Engineer & Cloud Mentor',
+      type: 'Live', level: 'Intermediate',
+      duration: '8 Weeks', lessons: 72, popular: false,
       desc: 'Kubernetes taught with real deployments, not slides. Pods, services, scaling and rolling updates — practice everything on a live cluster.',
       learn: ['Pods, deployments and services', 'ConfigMaps, secrets and volumes', 'Scaling and rolling updates', 'Ingress and load balancing basics', 'Helm charts introduction', 'Troubleshooting common cluster issues'],
       modules: ['Kubernetes Core Concepts', 'Deployments, Services & Scaling', 'Storage, Config & Secrets', 'Ingress, Helm & Troubleshooting'],
@@ -197,45 +179,25 @@
     }
   ];
 
-  var TESTIMONIALS = [
-    { name: 'Aman Gupta', meta: 'MCA Student, Delhi', course: 'DSA Foundation to Advanced in Java', stars: 5,
-      text: 'DSA pehle bahut tough lagta tha. Yahan har topic dry run ke saath samjhaya gaya, isliye logic khud banne laga. Ab medium questions bina solution dekhe solve ho jate hain.' },
-    { name: 'Sneha Patel', meta: 'B.Tech Final Year, Pune', course: 'Placement Sprint', stars: 5,
-      text: 'Placement ki taiyaari me sabse badi problem thi — kahan se start karun. Is course ne ek clear order diya: aptitude, coding, core CS, phir HR. Mock tests se confidence bahut badha.' },
-    { name: 'Mohd. Faizan', meta: 'Fresher, Lucknow', course: 'Full-Stack Web Development with MERN', stars: 5,
-      text: 'Main zero se start kiya tha. HTML se lekar deployment tak sab step by step tha aur projects real the. Portfolio ready hai aur interviews me project explain karna easy ho gaya.' },
-    { name: 'Kajal Verma', meta: 'GATE Aspirant, Indore', course: 'GATE CS Complete Prep', stars: 4,
-      text: 'Subject-wise plan aur har topic ke baad PYQs — ye combination best hai. Short notes last month revision ke liye bahut kaam aaye. Doubt sessions bhi regular hote hain.' },
-    { name: 'Deepak Kumar', meta: 'Working Professional, Bengaluru', course: 'DevOps Starter', stars: 5,
-      text: 'Office ke saath seekhna mushkil hota hai, lekin labs hands-on the isliye concepts turant clear hue. Docker aur CI/CD pipeline ab main khud setup kar leta hoon.' },
-    { name: 'Ritu Singh', meta: 'BCA Student, Jaipur', course: 'Data Science Starter', stars: 5,
-      text: 'Python aur SQL bilkul basic se start hua. Dashboard project banane ke baad LinkedIn par share kiya to teachers ne bhi appreciate kiya. Language bahut simple rakhi gayi hai.' }
-  ];
 
-  var MENTORS = [
-    { name: 'Vikram Singh', role: 'DSA Mentor', detail: '8+ Years Teaching · 40,000+ Students Guided', initial: 'VS', hue: 199 },
-    { name: 'Ananya Sharma', role: 'Placement Mentor', detail: 'Ex-Product Company SDE · Interview Trainer', initial: 'AS', hue: 152 },
-    { name: 'Arjun Mehta', role: 'Full-Stack & GenAI Mentor', detail: 'Builds Production Web & AI Apps', initial: 'AM', hue: 262 },
-    { name: 'Priya Nair', role: 'Data Science Mentor', detail: 'Data Scientist · Analytics & ML', initial: 'PN', hue: 330 }
-  ];
 
   var FAQS = [
     { q: 'I am a complete beginner. Where should I start?',
       a: 'Start with a Beginner level course in your goal category. If your goal is a job, the Placement Sprint gives you a full order. If you want to build websites, start with Frontend Pro or the MERN course. Every course page clearly shows its level, so you will never feel lost.' },
     { q: 'What is the difference between Live and Self-Paced courses?',
-      a: 'Live courses have scheduled classes, doubt sessions and a mentor who tracks your batch. Self-Paced courses give you recorded lessons that you can watch anytime, at your own speed. Both include projects, practice questions and a completion certificate.' },
-    { q: 'Will I get a certificate after completing a course?',
-      a: 'Yes. When you finish all modules of a course, you receive a verifiable completion certificate that you can add to your resume and LinkedIn profile.' },
+      a: 'Live courses follow a fixed study order with regular practice tasks, so you learn with a routine. Self-Paced courses let you go module by module at your own speed, anytime. Both include projects, practice questions and progress tracking in your dashboard.' },
+    { q: 'Is ClickCodeCrack really free?',
+      a: 'Yes. The code playground, all ready templates, the LogicLagao daily challenge and course enrollment are free. There are no premium plans and no payment is asked anywhere on this site.' },
     { q: 'How does the LogicLagao Daily Challenge work?',
       a: 'Every day you get one fresh DSA or logic question. Pick an option, see the explanation instantly, and build your daily streak. It takes two minutes and keeps your problem-solving habit alive.' },
     { q: 'Can I learn on my mobile phone?',
       a: 'Yes. ClickCodeCrack is fully mobile-friendly and can be installed on your phone like an app. Tap the Install App button, and the site will open full-screen from your home screen, just like a normal app.' },
     { q: 'Is the code playground really free?',
-      a: 'Yes. The live HTML, CSS and JavaScript playground, all ready templates and the LogicLagao daily challenge are completely free, with no time limit. Paid plans add full courses, certificates, live batches and mentor support.' },
+      a: 'Yes. The live HTML, CSS and JavaScript playground and all ready templates are completely free, with no time limit. Your code auto-saves on your own device.' },
     { q: 'Can schools or teams learn together on ClickCodeCrack?',
-      a: 'Yes. The playground works in any browser with zero installation, so a whole class can start in minutes. For classroom or team pricing, write to rajendramohan7800@gmail.com and we will set up a plan that fits your group.' },
+      a: 'Yes. The playground works in any browser with zero installation, so a whole class can start in minutes. For classroom help, write to rajendramohan7800@gmail.com.' },
     { q: 'What if a course does not suit me?',
-      a: 'Write to us within 7 days of enrollment and our team will help you switch to a better-fit course or process a refund as per our refund policy. No complicated forms, just one email.' }
+      a: 'No problem. Enrollment is free, so you can leave a course anytime and pick a better-fit course from the catalog. Your dashboard progress stays saved on your account.' }
   ];
 
   // LogicLagao Daily Challenge bank — real DSA/logic MCQs with explanations.
@@ -299,8 +261,6 @@
     tagline: 'Click Karo. Code Karo. Crack Karo.',
     categories: CATEGORIES,
     courses: COURSES,
-    testimonials: TESTIMONIALS,
-    mentors: MENTORS,
     faqs: FAQS,
     logicQuestions: LOGIC_QUESTIONS,
     skills: SKILLS

@@ -2,7 +2,7 @@
 
 **Click Karo. Code Karo. Crack Karo.**
 
-Beginner-friendly live and self-paced coding courses — DSA, Development, AI & Data Science, GATE, Cloud & DevOps, and Placement Prep — in simple English, with real projects, mentors, and a daily **LogicLagao** challenge. Installable on phone as an app (PWA).
+Beginner-friendly live and self-paced coding courses — DSA, Development, AI & Data Science, GATE, Cloud & DevOps, and Placement Prep — in simple English, with real projects and a daily **LogicLagao** challenge. Installable on phone as an app (PWA).
 
 > **Live website:** _deploy pending — link will be added here after Vercel hosting (expected: https://clickcodecrack.vercel.app)_
 > **GitHub repository:** _will be added after the first push (repo name: `clickcodecrack`)_
@@ -11,13 +11,13 @@ Beginner-friendly live and self-paced coding courses — DSA, Development, AI & 
 
 - **Course platform home** — animated gradient hero with live search, animated counters, skills marquee
 - **Course Categories** — Placement Prep, DSA & System Design, AI & Data Science, GATE, Development, Cloud & DevOps (mobile: 2 cards per row; tapping a category filters the catalog)
-- **Popular Now, Live Courses, Self-Paced Courses** — course cards with rating, interested count, level, duration, ₹ pricing with discount, seats-left badges on live batches, wishlist hearts
+- **Popular Now, Live Courses, Self-Paced Courses** — free course cards with level, duration, lessons, modules and wishlist hearts — no premium plans, no payment anywhere
 - **Explore All Courses** — live search + filters (category, level, type) + sorting, with a friendly empty state
-- **18 original courses** — each with a full detail view: overview, what you will learn, module-wise curriculum, instructor, outcomes, enroll button
+- **18 original courses** — each with a full detail view: overview, what you will learn, module-wise curriculum, outcomes, free enroll button
 - **Login-gated enrollment** — clicking Enroll while logged out opens login first, then automatically completes enrollment
 - **My Dashboard** — enrolled courses, per-module progress checkboxes, progress bars, wishlist, LogicLagao streak
 - **LogicLagao Daily Challenge** — a fresh DSA/logic MCQ every day (16-question bank), instant feedback with explanation, 60-second timer, hint, daily streak, practice mode
-- **Testimonials carousel** (auto-slide, arrows, dots, swipe), Why Choose Us, mentors, FAQ accordion, newsletter with validation
+- **W3-style navigation** — Tutorials/Exercises/Certificates/Services dropdowns, language sub-navigation strip, footer columns with Privacy/Terms; Why Choose Us, FAQ accordion, newsletter with validation
 - **Dark mode** with saved preference, fully readable contrast
 - **Animations everywhere** — scroll-reveal, hover lifts, button ripple, modal/drawer transitions, marquee, counters, skeleton shimmer; respects `prefers-reduced-motion`; content never stays blank if animation fails
 - **Responsive** — phone (~360–430px), tablet (~768–1024px), desktop (1280px+); touch targets ≥44px; no horizontal scroll
@@ -77,7 +77,7 @@ clickcodecrack/
 ├── index.html              # Single-page site (hero, categories, courses, LogicLagao, …)
 ├── offline.html            # PWA offline fallback page
 ├── css/styles.css          # Design system, animations, responsive breakpoints, dark mode
-├── js/data.js              # Original catalog: 18 courses, testimonials, mentors, FAQ, LogicLagao bank
+├── js/data.js              # Original catalog: 18 free courses, FAQ, LogicLagao bank
 ├── js/app.js               # UI logic: filters, auth, enroll, dashboard, LogicLagao, PWA install
 ├── api/
 │   ├── auth.js             # register / login / logout / me (scrypt + session cookie)
@@ -116,5 +116,5 @@ Made with ❤️ for learners · **Click Karo. Code Karo. Crack Karo.**
 
 ## Redesign (2026-12-18)
 
-Spaces-inspired layout with original ClickCodeCrack content: "Create a Website" hero with editor mockup, Built for Everyone, Learn → Practice → Build, **Live Code Playground** (HTML/CSS/JS tabs, sandboxed preview, 4 templates, auto-save), Practice Any Language grid, Templates, Simple Pricing (Free/Plus/Pro with monthly-annual toggle), **CrackAI** demo tutor chat, Powerful Code Editor features, How It Works, support + educators sections — alongside all 18 courses, LogicLagao, auth/dashboard, PWA install and full SEO (schema: Organization, WebSite, SoftwareApplication, FAQPage).
+Spaces-inspired layout with original ClickCodeCrack content: "Create a Website" hero with editor mockup, Built for Everyone, Learn → Practice → Build, **Live Code Playground** (HTML/CSS/JS tabs, sandboxed preview, 4 templates, auto-save), Practice Any Language grid, Templates (8, with category filters), **CrackAI** demo tutor chat, Powerful Code Editor features, How It Works, support + educators sections — alongside all 18 courses, LogicLagao, auth/dashboard, PWA install and full SEO (schema: Organization, WebSite, SoftwareApplication, FAQPage).
 
