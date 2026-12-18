@@ -43,5 +43,5 @@
     }
   ],
   "buildCommand": "node scripts/generate-icons.js",
-  "framework": null
+  "outputDirectory": "."
 }
