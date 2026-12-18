@@ -1289,6 +1289,33 @@ window.CCC_TUTORIALS = [
   }
 ];
 
+/* Merge full module-wise courses (user syllabi) into domains. */
+(function () {
+  var COURSES = {
+    html: window.CCC_COURSE_HTML, css: window.CCC_COURSE_CSS,
+    javascript: window.CCC_COURSE_JAVASCRIPT, python: window.CCC_COURSE_PYTHON,
+    java: window.CCC_COURSE_JAVA, react: window.CCC_COURSE_REACT, node: window.CCC_COURSE_NODE,
+    sql: window.CCC_COURSE_SQL, dsa: window.CCC_COURSE_DSA, gate: window.CCC_COURSE_GATE
+  };
+  var extra = [].concat(window.CCC_EXTRA_1 || [], window.CCC_EXTRA_2 || [], window.CCC_EXTRA_3 || [],
+    window.CCC_EXTRA_4 || [], window.CCC_EXTRA_5 || []);
+  extra.forEach(function (d) {
+    if (!(window.CCC_TUTORIALS || []).some(function (x) { return x.id === d.id; })) window.CCC_TUTORIALS.push(d);
+  });
+  (window.CCC_TUTORIALS || []).forEach(function (d) {
+    var modules = COURSES[d.id];
+    if (!modules || !modules.length) return;
+    d.modules = modules;
+    d.topics = [];
+    modules.forEach(function (m, mi) {
+      m.topics.forEach(function (t, ti) {
+        t.moduleIndex = mi; t.moduleTitle = m.title; t.topicInModule = ti;
+        d.topics.push(t);
+      });
+    });
+  });
+})();
+
 /* ClickCodeCrack Tutorials & Notes UI — syllabus, notes, search, progress. */
 (function () {
   'use strict';
@@ -1326,7 +1353,7 @@ window.CCC_TUTORIALS = [
 
   function renderDomains() {
     var wrap = $('#tutorialDomains'); if (!wrap) return;
-    wrap.innerHTML = DATA.map(function (d, i) {
+    wrap.innerHTML = DATA.slice(0, 10).map(function (d, i) {
       var done = readCount(d), total = d.topics.length;
       var pct = total ? Math.round(done * 100 / total) : 0;
       return '<button type="button" class="tutorial-domain-card' + (i === state.domain ? ' active' : '') +
@@ -1347,11 +1374,11 @@ window.CCC_TUTORIALS = [
     var out = [];
     DATA.forEach(function (d, di) {
       d.topics.forEach(function (t, ti) {
-        var hay = (d.name + ' ' + t.title + ' ' + t.definition + ' ' + t.points.join(' ')).toLowerCase();
+        var hay = (d.name + ' ' + (t.moduleTitle || '') + ' ' + t.title + ' ' + t.definition + ' ' + t.points.join(' ') + ' ' + (t.exercise || '')).toLowerCase();
         if (hay.indexOf(q) > -1) out.push({ di: di, ti: ti });
       });
     });
-    return out;
+    return out.slice(0, 80);
   }
 
   function renderSyllabus() {
@@ -1374,13 +1401,29 @@ window.CCC_TUTORIALS = [
     } else {
       if (title) title.textContent = d.name + ' Syllabus';
       if (desc) desc.textContent = d.desc;
-      list.innerHTML = d.topics.map(function (t, i) {
+      var btnHtml = function (t, i, label) {
         return '<button type="button" class="tutorial-topic-btn' + (i === state.topic ? ' active' : '') +
           '" data-open-domain="' + esc(d.id) + '" data-open-topic="' + i + '" aria-current="' + (i === state.topic) + '">' +
-          '<span class="tutorial-topic-num">' + (i + 1) + '</span>' +
+          '<span class="tutorial-topic-num">' + label + '</span>' +
           '<span class="tutorial-topic-name">' + esc(t.title) + '</span>' +
           (readSet[key(d, t)] ? '<span class="tutorial-read-check" aria-label="Read">✓</span>' : '') + '</button>';
-      }).join('');
+      };
+      if (d.modules) {
+        var idx = 0;
+        list.innerHTML = d.modules.map(function (m, mi) {
+          var mDone = m.topics.filter(function (t) { return readSet[key(d, t)]; }).length;
+          var head = '<div class="tutorial-module-head"><strong>' + esc(m.title) + '</strong>' +
+            '<small>' + mDone + ' / ' + m.topics.length + ' read</small>' +
+            '<span class="tutorial-mini-progress"><span style="width:' +
+            (m.topics.length ? mDone * 100 / m.topics.length : 0) + '%"></span></span></div>';
+          var items = m.topics.map(function (t, ti) {
+            return btnHtml(t, idx++, (mi + 1) + '.' + (ti + 1));
+          }).join('');
+          return head + items;
+        }).join('');
+      } else {
+        list.innerHTML = d.topics.map(function (t, i) { return btnHtml(t, i, i + 1); }).join('');
+      }
     }
     $$('#tutorialTopicList [data-open-domain]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1397,19 +1440,68 @@ window.CCC_TUTORIALS = [
     if (text) text.textContent = done + ' / ' + total + ' read · ' + d.name;
   }
 
+  function moduleEndHtml(d, t) {
+    if (!d.modules || t.moduleIndex == null) return '';
+    var m = d.modules[t.moduleIndex];
+    if (t.topicInModule !== m.topics.length - 1) return '';
+    var test = (m.test || []).map(function (q, qi) {
+      return '<div class="tutorial-mcq"><p><strong>Q' + (qi + 1) + '.</strong> ' + esc(q.q) + '</p>' +
+        '<ol type="A">' + q.options.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ol>' +
+        '<button type="button" class="btn btn-outline tutorial-answer-btn" data-answer="' +
+        esc('ABCD'[q.answer] + '. ' + q.options[q.answer]) + '">Show Answer</button>' +
+        '<p class="tutorial-answer" hidden></p></div>';
+    }).join('');
+    return '<div class="tutorial-module-end"><h4>📝 Module Assignment</h4><p>' + esc(m.assignment || '') + '</p>' +
+      '<h4>🧪 Module Test — ' + esc(m.title) + '</h4>' + test + '</div>';
+  }
+
+  function tryCodeParts(d, t) {
+    var code = t.code || '';
+    var css = '', js = '', html = code;
+    var styleMatch = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+    if (styleMatch) { css = styleMatch[1].trim(); html = html.replace(styleMatch[0], ''); }
+    var scriptMatch = html.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
+    if (scriptMatch) { js = scriptMatch[1].trim(); html = html.replace(scriptMatch[0], ''); }
+    var bodyMatch = html.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+    if (bodyMatch) html = bodyMatch[1];
+    html = html.replace(/<!DOCTYPE[^>]*>/gi, '').replace(/<\/?(html|head|body)[^>]*>/gi, '')
+      .replace(/<meta[^>]*>/gi, '').replace(/<title>[\s\S]*?<\/title>/gi, '').trim();
+    if (d.id === 'javascript') {
+      if (!js && !/<[a-z]/i.test(code)) { js = code; html = ''; }
+      var logger = 'var __out=document.getElementById("ccc-out");' +
+        'console.log=function(){var a=[].slice.call(arguments).map(function(x){return typeof x==="object"?JSON.stringify(x):String(x)}).join(" ");' +
+        'if(__out)__out.textContent+=a+"\\n";};\n';
+      js = logger + js;
+      html = '<h2>' + esc(t.title) + '</h2><p>Output:</p><pre id="ccc-out" ' +
+        'style="background:#282A35;color:#2ED39A;padding:16px;border-radius:10px;white-space:pre-wrap"></pre>' + html;
+    }
+    if (!html) html = '<h2>' + esc(t.title) + '</h2><p>Edit the code and press Run.</p>';
+    return { html: html, css: css, js: js };
+  }
+
   function renderNotes() {
     var box = $('#tutorialNotes'); if (!box) return;
     var d = domain(), t = topic();
     var isRead = !!readSet[key(d, t)];
+    var canTry = ['html', 'css', 'javascript'].indexOf(d.id) > -1 && t.code;
+    var crumb = esc(d.icon) + ' ' + esc(d.name) +
+      (t.moduleTitle ? ' &nbsp;›&nbsp; ' + esc(t.moduleTitle) : '') +
+      ' &nbsp;›&nbsp; Topic ' + (state.topic + 1) + ' of ' + d.topics.length;
     box.innerHTML =
-      '<p class="tutorial-breadcrumb">' + esc(d.icon) + ' ' + esc(d.name) + ' &nbsp;›&nbsp; Topic ' +
-        (state.topic + 1) + ' of ' + d.topics.length + '</p>' +
+      '<p class="tutorial-breadcrumb">' + crumb + '</p>' +
       '<h3>' + esc(t.title) + '</h3>' +
-      '<p class="tutorial-definition">' + esc(t.definition) + '</p>' +
+      '<h4>Explanation</h4><p class="tutorial-definition">' + esc(t.definition) + '</p>' +
       '<h4>Key Points</h4><ul class="tutorial-points">' +
-        t.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+        t.points.map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' +
       (t.code ? '<h4>Example</h4><pre class="tutorial-code"><code>' + esc(t.code) + '</code></pre>' : '') +
-      (t.tryTemplate ? '<button type="button" class="btn btn-primary tutorial-try" id="tutorialTry">▶ Try It in Playground</button>' : '') +
+      (t.output ? '<div class="tutorial-note-box output"><h4>▶ Output / Result</h4><pre>' + esc(t.output) + '</pre></div>' : '') +
+      (canTry ? '<button type="button" class="btn btn-primary tutorial-try" id="tutorialTry">▶ Try It in Playground</button>' :
+        (t.tryTemplate ? '<button type="button" class="btn btn-primary tutorial-try" id="tutorialTry">▶ Try It in Playground</button>' : '')) +
+      (t.exercise ? '<div class="tutorial-note-box exercise"><h4>✍️ Practice Exercise</h4><p>' + esc(t.exercise) + '</p></div>' : '') +
+      (t.mistake ? '<div class="tutorial-note-box mistake"><h4>⚠️ Common Mistake</h4><p>' + esc(t.mistake) + '</p></div>' : '') +
+      (t.interview ? '<div class="tutorial-note-box interview"><h4>🎤 Interview / Viva Question</h4>' +
+        '<p><strong>Q:</strong> ' + esc(t.interview.q) + '</p><p><strong>A:</strong> ' + esc(t.interview.a) + '</p></div>' : '') +
+      moduleEndHtml(d, t) +
       '<div class="tutorial-actions">' +
         '<button type="button" class="btn btn-outline" id="tutorialPrev"' + (state.topic === 0 ? ' disabled' : '') + '>← Previous</button>' +
         '<button type="button" class="btn ' + (isRead ? 'btn-outline' : 'btn-primary') + '" id="tutorialMarkRead" aria-pressed="' + isRead + '">' +
@@ -1417,9 +1509,9 @@ window.CCC_TUTORIALS = [
         '<button type="button" class="btn btn-outline" id="tutorialNext"' + (state.topic === d.topics.length - 1 ? ' disabled' : '') + '>Next →</button>' +
       '</div>';
     var prev = $('#tutorialPrev'), next = $('#tutorialNext'), mark = $('#tutorialMarkRead'), tryBtn = $('#tutorialTry');
-    if (prev) prev.addEventListener('click', function () { if (state.topic > 0) { state.topic--; save(); renderAll(); } });
+    if (prev) prev.addEventListener('click', function () { if (state.topic > 0) openDomain(domain().id, state.topic - 1, false); });
     if (next) next.addEventListener('click', function () {
-      if (state.topic < domain().topics.length - 1) { state.topic++; save(); renderAll(); }
+      if (state.topic < domain().topics.length - 1) openDomain(domain().id, state.topic + 1, false);
     });
     if (mark) mark.addEventListener('click', function () {
       var k = key(domain(), topic());
@@ -1427,27 +1519,165 @@ window.CCC_TUTORIALS = [
       save(); renderAll();
     });
     if (tryBtn) tryBtn.addEventListener('click', function () {
-      if (window.CCC_FEATURES) window.CCC_FEATURES.loadTemplate(topic().tryTemplate, true);
+      if (window.CCC_FEATURES) {
+        if (canTry && window.CCC_FEATURES.loadCode) window.CCC_FEATURES.loadCode(tryCodeParts(domain(), topic()));
+        else window.CCC_FEATURES.loadTemplate(topic().tryTemplate, true);
+      }
       var pg = document.getElementById('playground');
       if (pg) pg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    $$('#tutorialNotes .tutorial-answer-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var ans = btn.parentElement.querySelector('.tutorial-answer');
+        if (ans) { ans.textContent = 'Answer: ' + btn.dataset.answer; ans.hidden = false; }
+        btn.hidden = true;
+      });
+    });
+  }
+
+  var CATALOG_DESC = {
+    html: 'Structure every web page — 9 modules, 55 topics with projects.',
+    css: 'Design and layout — Flexbox, Grid, responsive design and animation.',
+    javascript: 'Make websites interactive — DOM, async, APIs and projects.',
+    python: 'Programming, OOP, Flask, databases and automation.',
+    java: 'OOP, collections, multithreading, JDBC and Spring Boot basics.',
+    react: 'Components, Hooks, routing, APIs and industry projects.',
+    node: 'Backend JavaScript — Express, REST APIs, auth and deployment.',
+    sql: 'SQL & DBMS — queries, joins, normalization and transactions.',
+    dsa: 'Data structures and algorithms with Java, placement ready.',
+    gate: 'Complete GATE CS preparation — 120 topics with practice questions.'
+  };
+  var CATALOG_BADGE = { html: 'H5', css: 'C3', javascript: 'JS', python: 'Py', java: 'Ja',
+    react: 'Re', node: 'Nd', sql: 'SQL', dsa: 'DSA', gate: 'GATE' };
+  var CATALOG_SPECIAL = [
+    { name: 'How To', badge: 'How', color: '#04AA6D', desc: 'Ready-made website snippets and templates you can copy and customize.', target: 'templates' },
+    { name: 'Tools', badge: '⚒', color: '#595959', desc: 'Browser tools for coding practice — editor, templates and challenges.', target: 'playground' },
+    { name: 'Playground Spaces', badge: 'PS', color: '#282A35', desc: 'Create a website directly in your browser and preview it live.', target: 'playground' },
+    { name: 'Code Editor', badge: '</>', color: '#0b7a43', desc: 'Write HTML, CSS and JavaScript with instant preview.', target: 'playground' },
+    { name: 'Typing Speed Test', badge: '⌨', color: '#d97706', desc: 'Warm up with a daily logic and coding challenge.', target: 'logiclagao' },
+    { name: 'Code Game', badge: '🎮', color: '#7c3aed', desc: 'Learn by playing — daily LogicLagao challenge questions.', target: 'logiclagao' },
+    { name: 'CrackAI', badge: 'AI', color: '#0891b2', desc: 'Ask coding questions and get instant beginner-friendly help.', target: 'crackai' },
+    { name: 'LogicLagao', badge: 'LL', color: '#dc2626', desc: 'One DSA/logic question every day with timer and streak.', target: 'logiclagao' }
+  ];
+  function renderCatalog(filter) {
+    var grid = $('#catalogGrid'); if (!grid) return;
+    var q = (filter || '').trim().toLowerCase();
+    var cards = DATA.map(function (d) {
+      return { name: d.name, badge: CATALOG_BADGE[d.id] || d.icon || d.name.slice(0, 2),
+        color: d.color || '#04AA6D', desc: CATALOG_DESC[d.id] || d.desc || '',
+        meta: d.topics.length + ' topics' + (d.modules ? ' · ' + d.modules.length + ' modules' : ''),
+        domain: d.id };
+    }).concat(CATALOG_SPECIAL.map(function (c) {
+      return { name: c.name, badge: c.badge, color: c.color, desc: c.desc, meta: 'Open →', target: c.target };
+    }));
+    var shown = cards.filter(function (c) {
+      return !q || (c.name + ' ' + c.desc).toLowerCase().indexOf(q) > -1;
+    });
+    grid.innerHTML = shown.map(function (c) {
+      return '<button type="button" class="catalog-card" ' +
+        (c.domain ? 'data-catalog-domain="' + esc(c.domain) + '"' : 'data-catalog-target="' + esc(c.target) + '"') + '>' +
+        '<span class="catalog-badge" style="background:' + esc(c.color) + '">' + esc(c.badge) + '</span>' +
+        '<strong>' + esc(c.name) + '</strong><span class="catalog-desc">' + esc(c.desc) + '</span>' +
+        '<small>' + esc(c.meta) + '</small></button>';
+    }).join('');
+    var empty = $('#catalogEmpty'); if (empty) empty.hidden = shown.length > 0;
+    $$('#catalogGrid [data-catalog-domain]').forEach(function (btn) {
+      btn.addEventListener('click', function () { openDomain(btn.dataset.catalogDomain, 0, true); });
+    });
+    $$('#catalogGrid [data-catalog-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var el = document.getElementById(btn.dataset.catalogTarget);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
   }
 
   function renderAll() { renderDomains(); renderSyllabus(); renderNotes(); }
-  function openDomain(id, topicIndex, scroll) {
+  function slugify(title) {
+    return String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  function topicHash(d, t) { return '#/domain/' + d.id + '/' + slugify(t.title); }
+  function setView(view) {
+    $$('main > section').forEach(function (sec) {
+      if (view === 'catalog') sec.hidden = sec.id !== 'catalog';
+      else if (view === 'domain') sec.hidden = sec.id !== 'tutorials';
+      else sec.hidden = (sec.id === 'catalog' || sec.id === 'tutorials') ? true :
+        (sec.id === 'dashboard' ? sec.hidden : false);
+    });
+    document.body.dataset.view = view;
+  }
+  function selectDomain(id, topicIndex) {
     var di = DATA.findIndex(function (d) { return d.id === id; });
-    if (di < 0) return;
+    if (di < 0) return false;
     state.domain = di;
     state.topic = Math.max(0, Math.min(topicIndex || 0, DATA[di].topics.length - 1));
     save(); renderAll();
-    if (scroll) {
-      var sec = document.getElementById('tutorials');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var pt = $('#tutorialPageTitle');
+    if (pt) pt.textContent = DATA[di].name + ' Tutorial & Notes';
+    document.title = DATA[di].name + ' Tutorial, Syllabus & Notes — ClickCodeCrack';
+    return true;
+  }
+  function openDomain(id, topicIndex, scroll) {
+    var di = DATA.findIndex(function (d) { return d.id === id; });
+    if (di < 0) return;
+    var t = DATA[di].topics[Math.max(0, Math.min(topicIndex || 0, DATA[di].topics.length - 1))];
+    var hash = topicHash(DATA[di], t);
+    if (location.hash === hash) { selectDomain(id, topicIndex); setView('domain'); }
+    else location.hash = hash;
+  }
+  function router() {
+    var hash = location.hash || '';
+    var m = hash.match(/^#\/domain\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?/);
+    if (m) {
+      var di = DATA.findIndex(function (d) { return d.id === m[1]; });
+      if (di > -1) {
+        var ti = 0;
+        if (m[2]) {
+          var found = DATA[di].topics.findIndex(function (t) { return slugify(t.title) === m[2]; });
+          if (found > -1) ti = found;
+        }
+        selectDomain(m[1], ti);
+        setView('domain');
+        window.scrollTo(0, 0);
+        return;
+      }
     }
+    if (hash === '#/tutorials') {
+      setView('catalog');
+      document.title = 'All Tutorials — ClickCodeCrack';
+      window.scrollTo(0, 0);
+      return;
+    }
+    setView('home');
+    if (hash && hash.length > 1 && hash.indexOf('#/') !== 0) {
+      var el = document.getElementById(hash.slice(1));
+      if (el) setTimeout(function () { el.scrollIntoView({ block: 'start' }); }, 30);
+    }
+  }
+  function buildStrip() {
+    var track = $('.lang-subnav-track'); if (!track) return;
+    track.innerHTML = DATA.map(function (d) {
+      return '<button type="button" data-strip-domain="' + esc(d.id) + '">' +
+        esc(d.name.toUpperCase()) + '</button>';
+    }).join('') +
+      '<button type="button" data-strip-target="logiclagao">LOGICLAGAO</button>' +
+      '<button type="button" data-strip-target="crackai">CRACKAI</button>';
+    $$('[data-strip-domain]', track).forEach(function (btn) {
+      btn.addEventListener('click', function () { location.hash = '#/domain/' + btn.dataset.stripDomain; });
+    });
+    $$('[data-strip-target]', track).forEach(function (btn) {
+      btn.addEventListener('click', function () { location.hash = '#' + btn.dataset.stripTarget; });
+    });
   }
   function init() {
     if (!DATA.length || !$('#tutorialDomains')) return;
     renderAll();
+    renderCatalog('');
+    buildStrip();
+    router();
+    window.addEventListener('hashchange', router);
+    var cf = $('#catalogFilter');
+    if (cf) cf.addEventListener('input', function () { renderCatalog(cf.value); });
     var search = $('#tutorialSearch');
     if (search) search.addEventListener('input', function () { state.query = search.value; renderSyllabus(); });
     var clear = $('#tutorialSearchClear');

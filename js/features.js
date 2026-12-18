@@ -14,6 +14,7 @@
     setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 350); }, 3400);
   }
   function scrollToId(id) {
+    if (/^#\/(tutorials|domain)/.test(location.hash)) { location.hash = '#' + id; return; }
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -297,7 +298,8 @@
   function runNavAction(action) {
     if (!action) return;
     var parts = action.split(':'); var kind = parts[0]; var value = parts.slice(1).join(':');
-    if (kind === 'tutorial') { if (window.CCC_TUTORIALS_UI) window.CCC_TUTORIALS_UI.openDomain(value, 0, true); else scrollToId('tutorials'); }
+    if (kind === 'tutorial') { location.hash = '#/domain/' + value; }
+    else if (kind === 'route') { location.hash = '#/' + value; }
     else if (kind === 'template') { pgLoadTemplate(value, true); scrollToId('playground'); }
     else if (kind === 'scroll') { scrollToId(value); }
     else if (kind === 'search') {
@@ -392,5 +394,19 @@
   else init();
 
   // Exposed for tests / future wiring.
-  window.CCC_FEATURES = { loadTemplate: pgLoadTemplate, run: pgRun, answer: crackAnswer, templates: TEMPLATES };
+  function pgLoadCode(code) {
+    pg.template = 'custom';
+    pg.code = { html: code.html || '', css: code.css || '', js: code.js || '' };
+    pg.tab = 'html';
+    var editor = $('#pgEditor'); if (editor) editor.value = pg.code.html;
+    $$('.pg-tab').forEach(function (b) {
+      var active = b.dataset.pgTab === 'html';
+      b.classList.toggle('active', active);
+      b.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    var fn = $('#pgFileName'); if (fn) fn.textContent = FILE_NAMES.html;
+    pgRun();
+    toast('▶ Example playground me load ho gaya — Run karke dekho!');
+  }
+  window.CCC_FEATURES = { loadTemplate: pgLoadTemplate, loadCode: pgLoadCode, run: pgRun, answer: crackAnswer, templates: TEMPLATES };
 })();

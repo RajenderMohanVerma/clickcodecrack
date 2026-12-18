@@ -1379,3 +1379,60 @@ html[data-theme="dark"] .tutorial-breadcrumb{color:#2ED39A}
 .main-nav{display:flex;flex-direction:row;flex-wrap:nowrap;flex:0 0 auto}
 .nav-dropdown{flex:0 0 auto}
 @media (max-width:1240px){.main-nav{display:none}}
+
+/* Module-wise courses: syllabus headings, note boxes, module test */
+.tutorial-module-head{margin:18px 0 4px;padding:12px 14px;background:#D9EEE1;border:1px solid #bfe3cf;border-radius:12px}
+.tutorial-module-head:first-child{margin-top:0}
+.tutorial-module-head strong{display:block;line-height:1.35}
+.tutorial-module-head small{color:#04875A;font-weight:900}
+.tutorial-module-head .tutorial-mini-progress{margin-top:8px}
+html[data-theme="dark"] .tutorial-module-head{background:#1B2A22;border-color:#2c4a38}
+.tutorial-topic-num{flex-basis:auto;min-width:38px;padding:0 6px;border-radius:999px;font-size:.8rem}
+.tutorial-note-box{border:1px solid var(--border);border-left:6px solid #04AA6D;border-radius:12px;padding:16px 18px;margin-top:20px;background:#F7FAF7}
+.tutorial-note-box h4{margin-top:0}
+.tutorial-note-box p{margin:0;line-height:1.7;font-weight:600}
+.tutorial-note-box pre{margin:0;white-space:pre-wrap;word-break:break-word;font:inherit;font-weight:700;line-height:1.65}
+.tutorial-note-box.output{border-left-color:#2563eb;background:#EFF5FF}
+.tutorial-note-box.exercise{border-left-color:#d97706;background:#FFF8E8}
+.tutorial-note-box.mistake{border-left-color:#dc2626;background:#FFF1F1}
+.tutorial-note-box.interview{border-left-color:#7c3aed;background:#F5F0FF}
+html[data-theme="dark"] .tutorial-note-box{background:#1E2029}
+.tutorial-module-end{margin-top:26px;border:2px dashed #04AA6D;border-radius:14px;padding:20px;background:#F2FBF6}
+html[data-theme="dark"] .tutorial-module-end{background:#16241C}
+.tutorial-module-end>p{line-height:1.7;font-weight:600}
+.tutorial-mcq{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:12px;background:#fff}
+html[data-theme="dark"] .tutorial-mcq{background:#22242F}
+.tutorial-mcq p{margin:0 0 8px;line-height:1.6}
+.tutorial-mcq ol{margin:0 0 12px;padding-left:24px;line-height:1.7;font-weight:600}
+.tutorial-answer{font-weight:900;color:#04875A}
+.tutorial-syllabus{max-height:calc(100vh - 150px);overflow-y:auto}
+@media (max-width:920px){.tutorial-syllabus{max-height:520px}}
+
+/* Tutorials catalog grid (W3-style cards) */
+.catalog-section{background:#F1F1F1}
+html[data-theme="dark"] .catalog-section{background:#16181F}
+.catalog-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.catalog-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;
+  background:#fff;border:1px solid #e2e2e2;border-radius:12px;padding:20px;cursor:pointer;
+  font:inherit;color:var(--text);transition:transform .2s var(--ease),box-shadow .2s var(--ease);min-height:168px}
+.catalog-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(40,42,53,.16);border-color:#04AA6D}
+.catalog-badge{display:grid;place-items:center;min-width:52px;height:52px;padding:0 8px;border-radius:12px;
+  color:#fff;font-weight:900;font-size:1.05rem}
+.catalog-card strong{font-size:1.12rem;line-height:1.25}
+.catalog-desc{color:var(--muted);font-weight:600;line-height:1.5;font-size:.93rem;flex:1}
+.catalog-card small{color:#04875A;font-weight:900}
+html[data-theme="dark"] .catalog-card{background:#22242F;border-color:#3A3C4A}
+html[data-theme="dark"] .catalog-card small{color:#2ED39A}
+@media (max-width:1100px){.catalog-grid{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:920px){.catalog-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:680px){.catalog-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .catalog-card{padding:15px;min-height:150px}.catalog-badge{min-width:44px;height:44px}}
+
+/* SPA views: catalog / domain pages */
+.view-back{margin:0 0 8px;font-weight:900}
+.view-back a{color:#04875A;text-decoration:none}
+.view-back a:hover{text-decoration:underline}
+body[data-view="catalog"] .catalog-section,body[data-view="domain"] .tutorials-section{padding-top:34px}
+.lang-subnav-track{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lang-subnav-track::-webkit-scrollbar{display:none}
+.lang-subnav-track button{white-space:nowrap;flex:0 0 auto}
