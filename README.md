@@ -113,3 +113,8 @@ All endpoints return demo-mode JSON (never crash) when `DATABASE_URL` is missing
 ---
 
 Made with ❤️ for learners · **Click Karo. Code Karo. Crack Karo.**
+
+## Redesign (2026-12-18)
+
+Spaces-inspired layout with original ClickCodeCrack content: "Create a Website" hero with editor mockup, Built for Everyone, Learn → Practice → Build, **Live Code Playground** (HTML/CSS/JS tabs, sandboxed preview, 4 templates, auto-save), Practice Any Language grid, Templates, Simple Pricing (Free/Plus/Pro with monthly-annual toggle), **CrackAI** demo tutor chat, Powerful Code Editor features, How It Works, support + educators sections — alongside all 18 courses, LogicLagao, auth/dashboard, PWA install and full SEO (schema: Organization, WebSite, SoftwareApplication, FAQPage).
+

@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ClickCodeCrack — Coding Courses, DSA, Placement Prep & GATE | Click Karo. Code Karo. Crack Karo.</title>
-<meta name="description" content="ClickCodeCrack: beginner-friendly live and self-paced coding courses — DSA, full-stack development, AI & data science, GATE, cloud & DevOps and placement preparation. Daily LogicLagao challenge, simple English, real projects.">
-<meta name="keywords" content="coding courses, DSA course, placement preparation, GATE CS, full stack development, data science course, DevOps course, ClickCodeCrack">
+<title>ClickCodeCrack — Create a Website, Online Code Editor & Coding Courses in India</title>
+<meta name="description" content="Create a website directly in your browser with ClickCodeCrack: free online code editor, live coding playground, beginner-friendly coding courses in India — DSA, web development, AI, GATE, DevOps, placement prep and daily LogicLagao challenge.">
+<meta name="keywords" content="create a website, online code editor, learn coding online, coding courses India, DSA course, web development course, placement preparation, GATE CS, full stack development, data science course, DevOps course, ClickCodeCrack">
 <meta name="author" content="ClickCodeCrack">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="geo.region" content="IN">
@@ -14,13 +14,13 @@
 <link rel="canonical" href="https://clickcodecrack.vercel.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ClickCodeCrack">
-<meta property="og:title" content="ClickCodeCrack — Click Karo. Code Karo. Crack Karo.">
-<meta property="og:description" content="Live and self-paced coding courses in simple English: DSA, Development, AI & Data Science, GATE, Cloud & DevOps, Placement Prep.">
+<meta property="og:title" content="ClickCodeCrack — Create a Website & Learn Coding Online">
+<meta property="og:description" content="Browser-based code editor, templates, CrackAI tutor and beginner-friendly coding courses: DSA, Development, AI, GATE, DevOps and Placement Prep.">
 <meta property="og:url" content="https://clickcodecrack.vercel.app/">
 <meta property="og:image" content="https://clickcodecrack.vercel.app/public/icons/icon-512.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ClickCodeCrack — Click Karo. Code Karo. Crack Karo.">
-<meta name="twitter:description" content="Beginner-friendly coding courses with real projects, mentors and a daily LogicLagao challenge.">
+<meta name="twitter:title" content="ClickCodeCrack — Create a Website & Learn Coding">
+<meta name="twitter:description" content="Free online code editor, website templates, CrackAI help and coding courses in simple English with real projects.">
 <meta name="twitter:image" content="https://clickcodecrack.vercel.app/public/icons/icon-512.png">
 <link rel="icon" href="/public/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/public/icons/apple-touch-icon.png">
@@ -35,6 +35,12 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ClickCodeCrack","alternateName":"Click Code Crack","url":"https://clickcodecrack.vercel.app/","inLanguage":"en-IN","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://clickcodecrack.vercel.app/?q={search_term_string}"},"query-input":"required name=search_term_string"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClickCodeCrack Playground","applicationCategory":"DeveloperApplication","operatingSystem":"Web Browser","url":"https://clickcodecrack.vercel.app/#playground","description":"Free browser-based HTML, CSS and JavaScript code editor with live preview and website templates.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I am a complete beginner. Where should I start?","acceptedAnswer":{"@type":"Answer","text":"Start with a Beginner level course in your goal category. If your goal is a job, the Placement Sprint gives you a full order. If you want to build websites, start with Frontend Pro or the MERN course. Every course page clearly shows its level, so you will never feel lost."}},{"@type":"Question","name":"What is the difference between Live and Self-Paced courses?","acceptedAnswer":{"@type":"Answer","text":"Live courses have scheduled classes, doubt sessions and a mentor who tracks your batch. Self-Paced courses give you recorded lessons that you can watch anytime, at your own speed. Both include projects, practice questions and a completion certificate."}},{"@type":"Question","name":"Will I get a certificate after completing a course?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you finish all modules of a course, you receive a verifiable completion certificate that you can add to your resume and LinkedIn profile."}},{"@type":"Question","name":"How does the LogicLagao Daily Challenge work?","acceptedAnswer":{"@type":"Answer","text":"Every day you get one fresh DSA or logic question. Pick an option, see the explanation instantly, and build your daily streak. It takes two minutes and keeps your problem-solving habit alive."}},{"@type":"Question","name":"Can I learn on my mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClickCodeCrack is fully mobile-friendly and can be installed on your phone like an app. Tap the Install App button, and the site will open full-screen from your home screen, just like a normal app."}},{"@type":"Question","name":"What if a course does not suit me?","acceptedAnswer":{"@type":"Answer","text":"Write to us within 7 days of enrollment and our team will help you switch to a better-fit course or process a refund as per our refund policy. No complicated forms, just one email."}}]}
 </script>
 <script>
 /* Set theme before first paint to avoid flash */
@@ -52,10 +58,11 @@
       <span class="brand-text">Click<em>Code</em>Crack</span>
     </a>
     <nav class="main-nav" aria-label="Main Navigation">
+      <a href="#playground">Playground</a>
       <a href="#courses">Courses</a>
-      <a href="#categories">Categories</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#crackai">CrackAI</a>
       <a href="#logiclagao">LogicLagao</a>
-      <a href="#testimonials">Testimonials</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
@@ -87,7 +94,10 @@
   </div>
   <div class="mobile-drawer" id="mobileDrawer" hidden>
     <nav aria-label="Mobile Navigation">
+      <a href="#playground">💻 Code Playground</a>
       <a href="#courses">📚 Courses</a>
+      <a href="#pricing">💳 Pricing</a>
+      <a href="#crackai">🤖 CrackAI Tutor</a>
       <a href="#categories">🗂️ Categories</a>
       <a href="#logiclagao">🧠 LogicLagao Daily Challenge</a>
       <a href="#testimonials">💬 Testimonials</a>
@@ -104,35 +114,41 @@
   <div class="hero-bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
   <div class="container hero-inner">
     <div class="hero-copy reveal">
-      <p class="hero-badge">🚀 Live + Self-Paced Courses · Beginner Friendly</p>
-      <h1>Click Karo.<br><span class="grad-text">Code Karo.</span><br>Crack Karo.</h1>
-      <p class="hero-sub">DSA, Development, AI, GATE, Cloud aur Placement Prep — sab kuch ek jagah, simple English me, real projects ke saath. Zero se job-ready tak ka clear raasta.</p>
+      <p class="hero-badge">&lt;/&gt; Browser-Based Code Editor + Courses</p>
+      <h1>Create a <span class="grad-text">Website</span><br>Click Karo. Code Karo.<br>Crack Karo.</h1>
+      <p class="hero-sub">Code websites directly in your browser with ClickCodeCrack — no installation. Practice in the live playground, learn from beginner-friendly courses, build real projects, and crack interviews, all in one place.</p>
       <form class="hero-search" id="heroSearchForm" role="search">
         <span aria-hidden="true">🔍</span>
         <input type="search" id="heroSearchInput" placeholder="Search courses — try “DSA”, “React”, “GATE”…" aria-label="Search Courses" autocomplete="off">
         <button class="btn btn-primary" type="submit">Search</button>
       </form>
+      <div class="hero-chips" aria-label="What You Can Do">
+        <a href="#courses">🧩 Practice</a><a href="#crackai">🤖 CrackAI Tutor</a>
+        <a href="#playground">🛠️ Build</a><a href="#templates">🌐 Templates</a>
+      </div>
       <div class="hero-cta">
-        <a class="btn btn-primary btn-lg" href="#courses">Explore Courses</a>
-        <a class="btn btn-ghost-light btn-lg" href="#logiclagao">🧠 Today's LogicLagao</a>
+        <a class="btn btn-primary btn-lg" href="#playground">▶ Start Coding Free</a>
+        <a class="btn btn-ghost-light btn-lg" href="#courses">Explore Courses</a>
       </div>
       <dl class="hero-stats">
-        <div><dt><span class="counter" data-target="18">0</span>+</dt><dd>Expert Courses</dd></div>
-        <div><dt><span class="counter" data-target="250">0</span>K+</dt><dd>Learners Interested</dd></div>
-        <div><dt><span class="counter" data-target="4.8" data-decimals="1">0</span>★</dt><dd>Average Rating</dd></div>
-        <div><dt><span class="counter" data-target="1200">0</span>+</dt><dd>Practice Questions</dd></div>
+        <div><dt><span class="counter" data-target="18">0</span></dt><dd>Expert Courses</dd></div>
+        <div><dt><span class="counter" data-target="6">0</span></dt><dd>Course Categories</dd></div>
+        <div><dt><span class="counter" data-target="16">0</span></dt><dd>LogicLagao Challenges</dd></div>
+        <div><dt><span class="counter" data-target="100">0</span>%</dt><dd>Browser-Based</dd></div>
       </dl>
     </div>
     <div class="hero-card reveal" aria-hidden="true">
       <div class="code-window">
-        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-file">crack_it.js</span></div>
-        <pre class="code-body"><code><span class="tk-k">function</span> <span class="tk-f">crackInterview</span>(you) {
-  you.<span class="tk-f">learn</span>(<span class="tk-s">'DSA'</span>);
-  you.<span class="tk-f">build</span>(<span class="tk-s">'Real Projects'</span>);
-  you.<span class="tk-f">practice</span>(<span class="tk-s">'LogicLagao Daily'</span>);
-  <span class="tk-k">return</span> <span class="tk-s">'Dream Job 🎉'</span>;
-}</code></pre>
-        <div class="code-run"><span class="run-dot"></span> Output: <strong>Dream Job 🎉</strong></div>
+        <div class="code-head"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="code-file">index.html · my-first-website</span></div>
+        <pre class="code-body code-lines"><code><span class="ln">1</span><span class="tk-k">&lt;!DOCTYPE html&gt;</span>
+<span class="ln">2</span><span class="tk-k">&lt;body&gt;</span>
+<span class="ln">3</span>  <span class="tk-k">&lt;h1&gt;</span>Hello, World! 👋<span class="tk-k">&lt;/h1&gt;</span>
+<span class="ln">4</span>  <span class="tk-k">&lt;p&gt;</span>Meri pehli website live hai.<span class="tk-k">&lt;/p&gt;</span>
+<span class="ln">5</span>  <span class="tk-k">&lt;button</span> <span class="tk-f">onclick</span>=<span class="tk-s">"crack()"</span><span class="tk-k">&gt;</span>
+<span class="ln">6</span>    Click Karo 🚀
+<span class="ln">7</span>  <span class="tk-k">&lt;/button&gt;</span>
+<span class="ln">8</span><span class="tk-k">&lt;/body&gt;</span></code></pre>
+        <div class="code-run"><span class="run-dot"></span> Preview: <strong>Hello, World! 👋 — Live</strong></div>
       </div>
       <div class="float-chip chip-1">🎯 Placement Ready</div>
       <div class="float-chip chip-2">🧠 LogicLagao Streak 🔥</div>
@@ -141,6 +157,101 @@
   </div>
   <div class="marquee" aria-label="Skills You Will Learn">
     <div class="marquee-track" id="skillsMarquee"></div>
+  </div>
+</section>
+
+<!-- ============ BUILT FOR EVERYONE ============ -->
+<section class="section" id="everyone">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Built for Everyone</h2>
+      <p>Chahe pehli website ho ya portfolio — ClickCodeCrack tumhare saath grow karta hai.</p>
+    </div>
+    <div class="audience-grid">
+      <article class="audience-card reveal"><span class="audience-icon">🌱</span><h3>Beginners</h3>
+        <p>No setup, no confusion. Browser kholo aur coding start karo — pehli website ke liye perfect.</p>
+        <ul class="check-list"><li>Zero installation required</li><li>Beginner-friendly templates</li><li>CrackAI helps when you are stuck</li></ul></article>
+      <article class="audience-card reveal"><span class="audience-icon">🎓</span><h3>Students &amp; Hobbyists</h3>
+        <p>Course me seekha, playground me practice karo. Real projects banao aur portfolio strong karo.</p>
+        <ul class="check-list"><li>Daily LogicLagao practice</li><li>18 courses, 6 categories</li><li>Certificates for your resume</li></ul></article>
+      <article class="audience-card reveal"><span class="audience-icon">🏫</span><h3>Teachers &amp; Schools</h3>
+        <p>Har student ko ek jaisa coding environment — bina IT headache ke, kisi bhi device par.</p>
+        <ul class="check-list"><li>Works on phone, tablet &amp; computer</li><li>Safe sandboxed playground</li><li>Ready templates for class projects</li></ul></article>
+    </div>
+    <div class="steps-band reveal">
+      <p class="steps-kicker">✨ Only at ClickCodeCrack</p>
+      <h2>Learn → Practice → Build</h2>
+      <p class="steps-sub">Courses, live playground aur daily challenge — teeno ek hi jagah, bina tab badle.</p>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-num">1</span><h3>Learn from Courses</h3><p>HTML, CSS, JavaScript, DSA, AI aur more — simple English me, daily-life examples ke saath.</p></article>
+        <article class="step-card"><span class="step-num">2</span><h3>Practice in Playground</h3><p>Seekha hua turant browser editor me try karo. Run dabao, result saamne dekho.</p></article>
+        <article class="step-card"><span class="step-num">3</span><h3>Build Real Projects</h3><p>Templates se portfolio-worthy websites banao aur apni progress dashboard me track karo.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PLAYGROUND ============ -->
+<section class="section section-alt" id="playground">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>💻 Live Code Playground</h2>
+      <p>HTML, CSS aur JavaScript likho, Run dabao, aur apni website ka live preview dekho — sab browser me.</p>
+    </div>
+    <div class="playground reveal">
+      <div class="pg-toolbar">
+        <div class="pg-tabs" role="tablist" aria-label="Editor Tabs">
+          <button type="button" class="pg-tab active" data-pg-tab="html" role="tab" aria-selected="true">index.html</button>
+          <button type="button" class="pg-tab" data-pg-tab="css" role="tab" aria-selected="false">style.css</button>
+          <button type="button" class="pg-tab" data-pg-tab="js" role="tab" aria-selected="false">script.js</button>
+        </div>
+        <div class="pg-actions">
+          <label class="pg-template-label">Template
+            <select id="pgTemplateSelect" aria-label="Choose a Template">
+              <option value="hello">Hello Website</option>
+              <option value="counter">Counter App</option>
+              <option value="todo">Todo List</option>
+              <option value="portfolio">Portfolio Card</option>
+            </select>
+          </label>
+          <button class="btn btn-outline" id="pgReset" type="button">↺ Reset</button>
+          <button class="btn btn-primary" id="pgRun" type="button">▶ Run</button>
+        </div>
+      </div>
+      <div class="pg-body">
+        <div class="pg-editor-wrap">
+          <div class="pg-filebar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span id="pgFileName">index.html</span></div>
+          <textarea id="pgEditor" class="pg-editor" spellcheck="false" aria-label="Code Editor" placeholder="Yahan apna code likho…"></textarea>
+          <p class="pg-saved" id="pgSaved" aria-live="polite">Code auto-saves on this device.</p>
+        </div>
+        <div class="pg-preview-wrap">
+          <div class="pg-filebar"><span class="pg-live-dot"></span><span>Live Preview</span></div>
+          <iframe id="pgPreview" class="pg-preview" title="Website Preview" sandbox="allow-scripts"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LANGUAGES ============ -->
+<section class="section" id="languages">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Practice Any Language</h2>
+      <p>Kisi language par click karo — related courses ya template turant khul jayega.</p>
+    </div>
+    <div class="language-grid" id="languageGrid"></div>
+  </div>
+</section>
+
+<!-- ============ TEMPLATES ============ -->
+<section class="section section-alt" id="templates">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Start with Templates</h2>
+      <p>Ek click me ready-made website playground me khulegi — phir use apna banao.</p>
+    </div>
+    <div class="template-grid" id="templateGrid"></div>
   </div>
 </section>
 
@@ -275,6 +386,122 @@
   </div>
 </section>
 
+<!-- ============ PRICING ============ -->
+<section class="section" id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Simple Pricing</h2>
+      <p>Free se start karo, jab zaroorat ho tab upgrade karo. Koi hidden charge nahi.</p>
+    </div>
+    <div class="pricing-toggle reveal" role="group" aria-label="Billing Period">
+      <button type="button" id="priceMonthly" class="toggle-btn active" aria-pressed="true">Monthly</button>
+      <button type="button" id="priceAnnual" class="toggle-btn" aria-pressed="false">Annual <span class="save-badge">Save 40%</span></button>
+    </div>
+    <div class="pricing-grid">
+      <article class="price-card reveal">
+        <h3>Free</h3><p class="price-tag">Seekhne ki shuruaat ke liye</p>
+        <p class="price"><span class="price-amount" data-monthly="₹0" data-annual="₹0">₹0</span><span class="price-period">/month</span></p>
+        <ul class="check-list">
+          <li>Live code playground + templates</li>
+          <li>LogicLagao daily challenge</li>
+          <li>Course previews &amp; syllabus</li>
+          <li>CrackAI basic help</li>
+        </ul>
+        <button class="btn btn-outline btn-block price-cta" type="button" data-plan="Free">Start Free</button>
+      </article>
+      <article class="price-card price-popular reveal">
+        <span class="popular-badge">Most Popular</span>
+        <h3>Plus</h3><p class="price-tag">Serious learners ke liye</p>
+        <p class="price"><span class="price-amount" data-monthly="₹499" data-annual="₹299">₹499</span><span class="price-period">/month</span></p>
+        <ul class="check-list">
+          <li>All self-paced courses</li>
+          <li>Certificates &amp; progress tracking</li>
+          <li>All templates + saved projects</li>
+          <li>CrackAI full tutor help</li>
+        </ul>
+        <button class="btn btn-primary btn-block price-cta" type="button" data-plan="Plus">Choose Plus</button>
+      </article>
+      <article class="price-card reveal">
+        <h3>Pro</h3><p class="price-tag">Placement tak ka full saath</p>
+        <p class="price"><span class="price-amount" data-monthly="₹999" data-annual="₹599">₹999</span><span class="price-period">/month</span></p>
+        <ul class="check-list">
+          <li>Live batches + mentor doubts</li>
+          <li>Placement prep &amp; mock interviews</li>
+          <li>Portfolio &amp; resume review</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="btn btn-outline btn-block price-cta" type="button" data-plan="Pro">Choose Pro</button>
+      </article>
+    </div>
+    <p class="pricing-note" id="pricingNote">Monthly billing · Kabhi bhi cancel karo · Annual plan me har mahine 40% bachat</p>
+  </div>
+</section>
+
+<!-- ============ CRACKAI ============ -->
+<section class="section crackai-section" id="crackai">
+  <div class="container crackai-inner">
+    <div class="crackai-copy reveal">
+      <p class="hero-badge badge-dark">🤖 AI-Powered Tutor</p>
+      <h2>Meet CrackAI</h2>
+      <p class="crackai-sub">Tumhara coding dost, ClickCodeCrack ke andar hi. Concept samjho, error debug karo, ya sahi course choose karo — CrackAI simple bhasha me jawab deta hai.</p>
+      <ul class="check-list">
+        <li>Concepts ko daily-life example se samjhata hai</li>
+        <li>Common errors aur debugging tips deta hai</li>
+        <li>Tumhare goal ke hisaab se course suggest karta hai</li>
+      </ul>
+      <p class="crackai-note">Demo assistant hai — jawab isi page par bante hain, koi data bahar nahi jata.</p>
+    </div>
+    <div class="chat-card reveal">
+      <div class="chat-head"><span class="chat-avatar" aria-hidden="true">🤖</span>
+        <div><strong>CrackAI</strong><small><span class="pg-live-dot"></span> Online · Demo Tutor</small></div>
+      </div>
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+      <div class="chat-chips" id="chatChips" aria-label="Quick Questions"></div>
+      <form class="chat-form" id="chatForm">
+        <label class="sr-only" for="chatInput">Ask CrackAI</label>
+        <input type="text" id="chatInput" placeholder="Ask CrackAI — e.g. HTML kya hai?" autocomplete="off" maxlength="200">
+        <button class="btn btn-primary" type="submit" aria-label="Send Question">Send ➤</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDITOR FEATURES ============ -->
+<section class="section" id="editor">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>Powerful Code Editor</h2>
+      <p>Frontend ho ya full-stack ki practice — sab kuch ek hi browser window me.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card reveal"><span>☁️</span><h3>Cloud-Based</h3><p>No installation. Phone, tablet ya computer — kahin se bhi code karo.</p></article>
+      <article class="feature-card reveal"><span>▶️</span><h3>Instant Preview</h3><p>Run dabate hi website ka live result side me dikhta hai.</p></article>
+      <article class="feature-card reveal"><span>🗂️</span><h3>File Tabs</h3><p>index.html, style.css aur script.js — teeno files alag tabs me.</p></article>
+      <article class="feature-card reveal"><span>💾</span><h3>Auto-Save</h3><p>Tumhara code device par auto-save hota hai, refresh ke baad bhi milta hai.</p></article>
+      <article class="feature-card reveal"><span>🧩</span><h3>Ready Templates</h3><p>Hello Website, Counter, Todo aur Portfolio — ek click me start.</p></article>
+      <article class="feature-card reveal"><span>🤖</span><h3>CrackAI Help</h3><p>Atko to CrackAI se poochho — concept, error ya course guidance.</p></article>
+      <article class="feature-card reveal"><span>📱</span><h3>Installable App</h3><p>Website ko phone me app ki tarah install karo, home screen se kholo.</p></article>
+      <article class="feature-card reveal"><span>🔒</span><h3>Safe Sandbox</h3><p>Preview alag sandbox me chalta hai — tumhara device bilkul safe.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>How It Works</h2>
+      <p>Idea se live website tak — sirf chaar asaan steps.</p>
+    </div>
+    <div class="how-grid">
+      <article class="how-card reveal"><span class="step-num">1</span><span class="how-icon">✍️</span><h3>Sign Up Free</h3><p>Seconds me account banao aur apna dashboard kholo.</p></article>
+      <article class="how-card reveal"><span class="step-num">2</span><span class="how-icon">🧩</span><h3>Choose a Template</h3><p>Ready template lo, ya blank playground se shuru karo.</p></article>
+      <article class="how-card reveal"><span class="step-num">3</span><span class="how-icon">💻</span><h3>Edit Your Code</h3><p>Browser editor me code likho aur Run dabakar preview dekho.</p></article>
+      <article class="how-card reveal"><span class="step-num">4</span><span class="how-icon">🌐</span><h3>Learn &amp; Grow</h3><p>Courses aur LogicLagao ke saath roz thoda aage badho.</p></article>
+    </div>
+  </div>
+</section>
+
 <!-- ============ WHY CHOOSE US ============ -->
 <section class="section section-alt" id="why">
   <div class="container">
@@ -313,6 +540,46 @@
       <button class="carousel-btn" id="testiNext" type="button" aria-label="Next Testimonial">›</button>
     </div>
     <div class="carousel-dots" id="testimonialDots" aria-label="Testimonial Navigation"></div>
+  </div>
+</section>
+
+<!-- ============ NEVER ALONE + EDUCATORS ============ -->
+<section class="section section-alt" id="support">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2>You're Never Alone</h2>
+      <p>Coding seekhna mushkil lag sakta hai — isliye har step par help ready hai.</p>
+    </div>
+    <div class="audience-grid">
+      <article class="audience-card reveal"><span class="audience-icon">🤖</span><h3>CrackAI Assistant</h3>
+        <p>Concept, error ya course confusion — turant simple jawab pao.</p>
+        <a class="btn btn-outline" href="#crackai">Ask CrackAI</a></article>
+      <article class="audience-card reveal"><span class="audience-icon">❓</span><h3>Help &amp; FAQ</h3>
+        <p>Aam sawalon ke seedhe jawab, bina lambi khoj ke.</p>
+        <a class="btn btn-outline" href="#faq">Read FAQ</a></article>
+      <article class="audience-card reveal"><span class="audience-icon">🧠</span><h3>Daily Community Habit</h3>
+        <p>LogicLagao streak ke saath roz practice karne wale learners se judho.</p>
+        <a class="btn btn-outline" href="#logiclagao">Today's Challenge</a></article>
+    </div>
+    <div class="educator-band reveal">
+      <div class="educator-copy">
+        <p class="steps-kicker">🏫 For Educators</p>
+        <h2>ClickCodeCrack in Your Classroom</h2>
+        <p>Students ko professional coding environment do — bina installation, bina configuration. Bas browser kholo aur class shuru.</p>
+        <div class="educator-points">
+          <article><h3>🛠️ Project-Based Learning</h3><p>Students sirf exercises nahi, real websites aur apps banate hain.</p></article>
+          <article><h3>🔒 Secure &amp; Safe</h3><p>Sandboxed preview — students kuch tod nahi sakte.</p></article>
+          <article><h3>📱 Any Device</h3><p>Phone, tablet ya purana computer — sab par smooth chalta hai.</p></article>
+          <article><h3>🎓 Progress Tracking</h3><p>Dashboard me enrolled courses aur module progress dikhta hai.</p></article>
+        </div>
+      </div>
+      <div class="educator-stats" aria-label="Classroom Benefits">
+        <div><strong>0</strong><span>Installations Needed</span></div>
+        <div><strong>100%</strong><span>Browser-Based</span></div>
+        <div><strong>4</strong><span>Ready Templates</span></div>
+        <div><strong>18</strong><span>Courses to Assign</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -381,6 +648,9 @@
     </nav>
     <nav aria-label="Learn Footer">
       <h3>Learn</h3>
+      <a href="#playground">Live Code Playground</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#crackai">CrackAI Tutor</a>
       <a href="#logiclagao">LogicLagao Daily Challenge</a>
       <a href="#why">Why Choose Us</a>
       <a href="#testimonials">Student Stories</a>
@@ -388,7 +658,7 @@
     </nav>
     <div>
       <h3>Contact</h3>
-      <p>📧 support@clickcodecrack.example</p>
+      <p>📧 rajendramohan7800@gmail.com</p>
       <p>🕙 Mon–Sat, 10 AM – 7 PM IST</p>
       <p>📍 Online · Made in India 🇮🇳</p>
       <p class="footer-note" id="modeNote">Demo mode: your data is saved on this device.</p>
@@ -464,5 +734,6 @@
 
 <script src="/js/data.js"></script>
 <script src="/js/app.js"></script>
+<script src="/js/features.js"></script>
 </body>
 </html>
