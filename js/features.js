@@ -21,28 +21,53 @@
   /* ---------------- Templates ---------------- */
   var TEMPLATES = {
     hello: {
-      name: 'Hello Website', icon: '👋', desc: 'Apni pehli website — heading, button aur rang.',
+      name: 'Hello Website', icon: '👋', cat: 'Beginner', desc: 'Apni pehli website — heading, button aur rang.',
       html: '<h1>Hello, World! 👋</h1>\n<p>Ye meri pehli website hai, ClickCodeCrack par bani.</p>\n<button onclick="greet()">Click Karo 🚀</button>\n<p id="msg"></p>',
       css: 'body{font-family:sans-serif;text-align:center;padding:40px;background:#e8f7ee;color:#0a2e1f}\nh1{color:#0b7a43}\nbutton{background:#0b7a43;color:#fff;border:none;padding:12px 26px;border-radius:999px;font-size:16px;cursor:pointer}\nbutton:hover{background:#065f46}',
       js: 'function greet(){\n  document.getElementById("msg").textContent = "Badhai ho! Tumne apna pehla JavaScript chalaya 🎉";\n}'
     },
     counter: {
-      name: 'Counter App', icon: '🔢', desc: 'Plus-minus counter — JavaScript ki perfect practice.',
+      name: 'Counter App', icon: '🔢', cat: 'App', desc: 'Plus-minus counter — JavaScript ki perfect practice.',
       html: '<h1>Counter App</h1>\n<div class="count" id="count">0</div>\n<button onclick="change(-1)">− Minus</button>\n<button onclick="change(1)">+ Plus</button>\n<button onclick="resetCount()">Reset</button>',
       css: 'body{font-family:sans-serif;text-align:center;padding:40px;background:#fff7e8;color:#33240a}\n.count{font-size:72px;font-weight:900;color:#d97706;margin:16px}\nbutton{background:#f59e0b;color:#fff;border:none;padding:12px 20px;margin:4px;border-radius:12px;font-size:16px;cursor:pointer}',
       js: 'let n = 0;\nfunction show(){ document.getElementById("count").textContent = n; }\nfunction change(d){ n += d; show(); }\nfunction resetCount(){ n = 0; show(); }'
     },
     todo: {
-      name: 'Todo List', icon: '✅', desc: 'Kaam ki list banao, tick karo, delete karo.',
+      name: 'Todo List', icon: '✅', cat: 'App', desc: 'Kaam ki list banao, tick karo, delete karo.',
       html: '<h1>Meri Todo List ✅</h1>\n<input id="task" placeholder="Naya kaam likho…">\n<button onclick="addTask()">Add Karo</button>\n<ul id="list"></ul>',
       css: 'body{font-family:sans-serif;max-width:420px;margin:30px auto;padding:20px;background:#eef4ff;color:#10233f}\ninput{padding:11px;border:2px solid #b9cdf5;border-radius:10px;width:62%}\nbutton{background:#2563eb;color:#fff;border:none;padding:11px 16px;border-radius:10px;cursor:pointer}\nli{background:#fff;margin:8px 0;padding:11px 14px;border-radius:10px;list-style:none;cursor:pointer}\nli.done{text-decoration:line-through;opacity:.55}',
       js: 'function addTask(){\n  const input = document.getElementById("task");\n  if(!input.value.trim()) return;\n  const li = document.createElement("li");\n  li.textContent = input.value;\n  li.onclick = () => li.classList.toggle("done");\n  document.getElementById("list").appendChild(li);\n  input.value = "";\n}'
     },
     portfolio: {
-      name: 'Portfolio Card', icon: '💼', desc: 'Apna naam, skill aur photo wala profile card.',
+      name: 'Portfolio Card', icon: '💼', cat: 'Portfolio', desc: 'Apna naam, skill aur photo wala profile card.',
       html: '<div class="card">\n  <div class="avatar">👨‍💻</div>\n  <h1>Tumhara Naam</h1>\n  <p>Web Developer · HTML · CSS · JavaScript</p>\n  <button onclick="hire()">Hire Me</button>\n  <p id="note"></p>\n</div>',
       css: 'body{font-family:sans-serif;background:linear-gradient(135deg,#0a2e4f,#0b7a43);min-height:90vh;display:grid;place-items:center;margin:0}\n.card{background:#fff;border-radius:22px;padding:34px;text-align:center;box-shadow:0 24px 50px rgba(0,0,0,.35);max-width:320px}\n.avatar{font-size:64px}\nh1{margin:8px 0;color:#0a2e4f}\nbutton{background:#0b7a43;color:#fff;border:none;padding:12px 28px;border-radius:999px;cursor:pointer;font-size:16px}',
       js: 'function hire(){\n  document.getElementById("note").textContent = "Dhanyavaad! Main jald reply karunga 🙏";\n}'
+    }
+,
+    calculator: {
+      name: 'Calculator', icon: '🧮', cat: 'App', desc: 'Buttons wala calculator — events aur logic practice.',
+      html: '<h1>Calculator 🧮</h1>\n<div id="display">0</div>\n<div class="pad">\n<button onclick="press(\'7\')">7</button><button onclick="press(\'8\')">8</button><button onclick="press(\'9\')">9</button><button onclick="press(\'/\')">÷</button>\n<button onclick="press(\'4\')">4</button><button onclick="press(\'5\')">5</button><button onclick="press(\'6\')">6</button><button onclick="press(\'*\')">×</button>\n<button onclick="press(\'1\')">1</button><button onclick="press(\'2\')">2</button><button onclick="press(\'3\')">3</button><button onclick="press(\'-\')">−</button>\n<button onclick="clearAll()">C</button><button onclick="press(\'0\')">0</button><button onclick="equals()">=</button><button onclick="press(\'+\')">+</button>\n</div>',
+      css: 'body{font-family:sans-serif;text-align:center;padding:30px;background:#10233f;color:#fff}\n#display{background:#fff;color:#10233f;font-size:34px;font-weight:900;border-radius:14px;padding:14px;margin:16px auto;max-width:300px;min-height:44px;word-break:break-all}\n.pad{display:grid;grid-template-columns:repeat(4,68px);gap:8px;justify-content:center}\nbutton{padding:15px 0;font-size:19px;border:none;border-radius:12px;background:#1d3a63;color:#fff;cursor:pointer}\nbutton:hover{background:#0b7a43}',
+      js: 'let expr = "";\nfunction show(){ document.getElementById("display").textContent = expr || "0"; }\nfunction press(k){ expr += k; show(); }\nfunction clearAll(){ expr = ""; show(); }\nfunction equals(){ try { expr = String(Function("return (" + expr + ")")()); } catch(e){ expr = "Error"; } show(); if(expr==="Error") expr=""; }'
+    },
+    quiz: {
+      name: 'Quiz Game', icon: '🎯', cat: 'Game', desc: 'Score wala quiz — apne sawal khud add karo.',
+      html: '<h1>Quiz Game 🎯</h1>\n<p id="q"></p>\n<div id="opts"></div>\n<p id="score"></p>',
+      css: 'body{font-family:sans-serif;text-align:center;padding:34px;background:#fdf2f8;color:#4a1030}\n#q{font-size:21px;font-weight:800}\n#opts button{display:block;margin:9px auto;width:min(320px,90%);padding:13px;border:2px solid #ec4899;background:#fff;border-radius:12px;font-size:16px;cursor:pointer}\n#opts button:hover{background:#ec4899;color:#fff}\n#score{font-weight:900;color:#be185d}',
+      js: 'const quiz = [\n {q:"HTML ka full form kya hai?", o:["HyperText Markup Language","HighText Machine Language","Hyperlink Text Mode"], a:0},\n {q:"CSS kis kaam aata hai?", o:["Database","Design aur rang","Server chalana"], a:1},\n {q:"JavaScript me variable kaise banta hai?", o:["var x = 5","int x = 5","x := 5"], a:0}\n];\nlet i = 0, score = 0;\nfunction render(){\n if(i >= quiz.length){ document.getElementById("q").textContent = "Quiz khatam! 🎉"; document.getElementById("opts").innerHTML=""; document.getElementById("score").textContent = "Tumhara score: " + score + " / " + quiz.length; return; }\n document.getElementById("q").textContent = quiz[i].q;\n document.getElementById("opts").innerHTML = quiz[i].o.map((o,j)=>"<button onclick=\\"pick("+j+")\\">"+o+"</button>").join("");\n}\nfunction pick(j){ if(j === quiz[i].a) score++; i++; render(); }\nrender();'
+    },
+    clock: {
+      name: 'Digital Clock', icon: '⏰', cat: 'Beginner', desc: 'Live ghadi — setInterval ka asaan example.',
+      html: '<h1>Digital Clock ⏰</h1>\n<div id="clock">--:--:--</div>\n<p id="date"></p>',
+      css: 'body{font-family:sans-serif;text-align:center;padding:44px;background:#0a1628;color:#fff}\n#clock{font-size:56px;font-weight:900;color:#2ed39a;letter-spacing:2px}\n#date{color:#9fb8c8;font-weight:700}',
+      js: 'function tick(){\n const now = new Date();\n document.getElementById("clock").textContent = now.toLocaleTimeString("en-IN");\n document.getElementById("date").textContent = now.toLocaleDateString("en-IN", {weekday:"long", day:"numeric", month:"long", year:"numeric"});\n}\nsetInterval(tick, 1000); tick();'
+    },
+    landing: {
+      name: 'Landing Page', icon: '🚀', cat: 'Portfolio', desc: 'Product launch page — hero, features, button.',
+      html: '<nav><strong>🚀 MyProduct</strong><button onclick="join()">Join Now</button></nav>\n<h1>Apna kaam 2x fast karo</h1>\n<p>Ek simple tool jo students aur creators ke liye bana hai.</p>\n<button class="cta" onclick="join()">Free Start Karo</button>\n<div class="feats"><div>⚡ Fast</div><div>🔒 Safe</div><div>📱 Mobile Friendly</div></div>\n<p id="msg"></p>',
+      css: 'body{font-family:sans-serif;text-align:center;padding:26px;background:linear-gradient(160deg,#e8f7ee,#fff);color:#0a2e1f;margin:0}\nnav{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto}\nh1{font-size:40px;margin:44px 0 8px}\nbutton{background:#04aa6d;color:#fff;border:none;padding:11px 22px;border-radius:999px;font-size:15px;cursor:pointer}\n.cta{padding:15px 34px;font-size:18px;margin-top:14px}\n.feats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}\n.feats div{background:#fff;border-radius:14px;padding:16px 22px;font-weight:800;box-shadow:0 8px 22px rgba(0,0,0,.08)}',
+      js: 'function join(){ document.getElementById("msg").textContent = "Welcome aboard! 🎉 Tumne apna pehla landing page banaya."; }'
     }
   };
 
@@ -141,38 +166,56 @@
   /* ---------------- Templates grid ---------------- */
   function initTemplates() {
     var grid = $('#templateGrid'); if (!grid) return;
-    grid.innerHTML = Object.keys(TEMPLATES).map(function (key) {
-      var t = TEMPLATES[key];
-      return '<article class="template-card reveal in">' +
-        '<span class="template-icon" aria-hidden="true">' + t.icon + '</span>' +
-        '<h3>' + t.name + '</h3><p>' + t.desc + '</p>' +
-        '<button class="btn btn-primary" type="button" data-template="' + key + '">Use Template</button></article>';
-    }).join('');
-    $$('#templateGrid [data-template]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        pgLoadTemplate(btn.dataset.template, true);
-        scrollToId('playground');
+    function render(cat) {
+      grid.innerHTML = Object.keys(TEMPLATES).filter(function (key) {
+        return cat === 'All' || TEMPLATES[key].cat === cat;
+      }).map(function (key) {
+        var t = TEMPLATES[key];
+        return '<article class="template-card reveal in">' +
+          '<span class="template-icon" aria-hidden="true">' + t.icon + '</span>' +
+          '<span class="template-cat">' + t.cat + '</span>' +
+          '<h3>' + t.name + '</h3><p>' + t.desc + '</p>' +
+          '<button class="btn btn-primary" type="button" data-template="' + key + '">Use Template</button></article>';
+      }).join('');
+      $$('#templateGrid [data-template]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          pgLoadTemplate(btn.dataset.template, true);
+          scrollToId('playground');
+        });
+      });
+    }
+    render('All');
+    $$('#templateFilters [data-tcat]').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        $$('#templateFilters [data-tcat]').forEach(function (c) {
+          c.classList.toggle('active', c === chip);
+          c.setAttribute('aria-pressed', String(c === chip));
+        });
+        render(chip.dataset.tcat);
       });
     });
   }
 
   /* ---------------- Languages ---------------- */
   var LANGUAGES = [
-    { name: 'HTML', icon: '🌐', color: '#e34f26', action: 'template', value: 'hello', hint: 'Website ka structure' },
-    { name: 'CSS', icon: '🎨', color: '#2563eb', action: 'template', value: 'portfolio', hint: 'Design aur rang' },
-    { name: 'JavaScript', icon: '⚡', color: '#d97706', action: 'template', value: 'counter', hint: 'Website ko zinda karo' },
-    { name: 'Python', icon: '🐍', color: '#0b7a43', action: 'search', value: 'Python', hint: 'AI aur data ki bhasha' },
-    { name: 'Java', icon: '☕', color: '#b45309', action: 'search', value: 'Java', hint: 'Placement favourite' },
-    { name: 'React', icon: '⚛️', color: '#0891b2', action: 'search', value: 'React', hint: 'Modern frontend' },
-    { name: 'Node.js', icon: '🟢', color: '#15803d', action: 'search', value: 'Node', hint: 'Backend JavaScript' },
-    { name: 'SQL', icon: '🗄️', color: '#7c3aed', action: 'search', value: 'SQL', hint: 'Database queries' }
+    { name: 'HTML', icon: '🌐', color: '#e34f26', action: 'template', value: 'hello', hint: 'Website ka structure', topics: ['Tags & Elements','Forms & Inputs','Tables & Lists','Semantic Layout'] },
+    { name: 'CSS', icon: '🎨', color: '#2563eb', action: 'template', value: 'portfolio', hint: 'Design aur rang', topics: ['Selectors & Colors','Flexbox & Grid','Responsive Design','Animations'] },
+    { name: 'JavaScript', icon: '⚡', color: '#d97706', action: 'template', value: 'counter', hint: 'Website ko zinda karo', topics: ['Variables & Functions','DOM & Events','Arrays & Objects','Fetch & APIs'] },
+    { name: 'Python', icon: '🐍', color: '#0b7a43', action: 'search', value: 'Python', hint: 'AI aur data ki bhasha', topics: ['Syntax & Loops','Functions & OOP','Pandas Basics','Mini Projects'] },
+    { name: 'Java', icon: '☕', color: '#b45309', action: 'search', value: 'Java', hint: 'Placement favourite', topics: ['OOP Concepts','Collections','Exception Handling','DSA in Java'] },
+    { name: 'React', icon: '⚛️', color: '#0891b2', action: 'search', value: 'React', hint: 'Modern frontend', topics: ['Components & Props','Hooks & State','Routing','API Integration'] },
+    { name: 'Node.js', icon: '🟢', color: '#15803d', action: 'search', value: 'Node', hint: 'Backend JavaScript', topics: ['Modules & NPM','Express APIs','Auth & JWT','Deployment'] },
+    { name: 'SQL', icon: '🗄️', color: '#7c3aed', action: 'search', value: 'SQL', hint: 'Database queries', topics: ['SELECT & WHERE','JOINs','GROUP BY','Subqueries'] }
   ];
   function initLanguages() {
     var grid = $('#languageGrid'); if (!grid) return;
     grid.innerHTML = LANGUAGES.map(function (l, i) {
-      return '<button type="button" class="language-card reveal in" data-lang="' + i + '" style="--lang:' + l.color + '">' +
+      return '<article class="language-card reveal in" style="--lang:' + l.color + '">' +
         '<span class="language-icon" aria-hidden="true">' + l.icon + '</span>' +
-        '<strong>' + l.name + '</strong><small>' + l.hint + '</small></button>';
+        '<strong>' + l.name + '</strong><small>' + l.hint + '</small>' +
+        '<ul class="lang-topics">' + l.topics.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+        '<button type="button" class="btn btn-outline lang-cta" data-lang="' + i + '">' +
+        (l.action === 'template' ? 'Try in Playground' : 'See Courses') + '</button></article>';
     }).join('');
     $$('#languageGrid [data-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {

@@ -230,6 +230,10 @@
       a: 'Every day you get one fresh DSA or logic question. Pick an option, see the explanation instantly, and build your daily streak. It takes two minutes and keeps your problem-solving habit alive.' },
     { q: 'Can I learn on my mobile phone?',
       a: 'Yes. ClickCodeCrack is fully mobile-friendly and can be installed on your phone like an app. Tap the Install App button, and the site will open full-screen from your home screen, just like a normal app.' },
+    { q: 'Is the code playground really free?',
+      a: 'Yes. The live HTML, CSS and JavaScript playground, all ready templates and the LogicLagao daily challenge are completely free, with no time limit. Paid plans add full courses, certificates, live batches and mentor support.' },
+    { q: 'Can schools or teams learn together on ClickCodeCrack?',
+      a: 'Yes. The playground works in any browser with zero installation, so a whole class can start in minutes. For classroom or team pricing, write to rajendramohan7800@gmail.com and we will set up a plan that fits your group.' },
     { q: 'What if a course does not suit me?',
       a: 'Write to us within 7 days of enrollment and our team will help you switch to a better-fit course or process a refund as per our refund policy. No complicated forms, just one email.' }
   ];

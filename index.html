@@ -40,7 +40,7 @@
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ClickCodeCrack Playground","applicationCategory":"DeveloperApplication","operatingSystem":"Web Browser","url":"https://clickcodecrack.vercel.app/#playground","description":"Free browser-based HTML, CSS and JavaScript code editor with live preview and website templates.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I am a complete beginner. Where should I start?","acceptedAnswer":{"@type":"Answer","text":"Start with a Beginner level course in your goal category. If your goal is a job, the Placement Sprint gives you a full order. If you want to build websites, start with Frontend Pro or the MERN course. Every course page clearly shows its level, so you will never feel lost."}},{"@type":"Question","name":"What is the difference between Live and Self-Paced courses?","acceptedAnswer":{"@type":"Answer","text":"Live courses have scheduled classes, doubt sessions and a mentor who tracks your batch. Self-Paced courses give you recorded lessons that you can watch anytime, at your own speed. Both include projects, practice questions and a completion certificate."}},{"@type":"Question","name":"Will I get a certificate after completing a course?","acceptedAnswer":{"@type":"Answer","text":"Yes. When you finish all modules of a course, you receive a verifiable completion certificate that you can add to your resume and LinkedIn profile."}},{"@type":"Question","name":"How does the LogicLagao Daily Challenge work?","acceptedAnswer":{"@type":"Answer","text":"Every day you get one fresh DSA or logic question. Pick an option, see the explanation instantly, and build your daily streak. It takes two minutes and keeps your problem-solving habit alive."}},{"@type":"Question","name":"Can I learn on my mobile phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. ClickCodeCrack is fully mobile-friendly and can be installed on your phone like an app. Tap the Install App button, and the site will open full-screen from your home screen, just like a normal app."}},{"@type":"Question","name":"What if a course does not suit me?","acceptedAnswer":{"@type":"Answer","text":"Write to us within 7 days of enrollment and our team will help you switch to a better-fit course or process a refund as per our refund policy. No complicated forms, just one email."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I am a complete beginner. Where should I start?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a Beginner level course in your goal category. If your goal is a job, the Placement Sprint gives you a full order. If you want to build websites, start with Frontend Pro or the MERN course. Every course page clearly shows its level, so you will never feel lost."}}, {"@type": "Question", "name": "What is the difference between Live and Self-Paced courses?", "acceptedAnswer": {"@type": "Answer", "text": "Live courses have scheduled classes, doubt sessions and a mentor who tracks your batch. Self-Paced courses give you recorded lessons that you can watch anytime, at your own speed. Both include projects, practice questions and a completion certificate."}}, {"@type": "Question", "name": "Will I get a certificate after completing a course?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. When you finish all modules of a course, you receive a verifiable completion certificate that you can add to your resume and LinkedIn profile."}}, {"@type": "Question", "name": "How does the LogicLagao Daily Challenge work?", "acceptedAnswer": {"@type": "Answer", "text": "Every day you get one fresh DSA or logic question. Pick an option, see the explanation instantly, and build your daily streak. It takes two minutes and keeps your problem-solving habit alive."}}, {"@type": "Question", "name": "Can I learn on my mobile phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ClickCodeCrack is fully mobile-friendly and can be installed on your phone like an app. Tap the Install App button, and the site will open full-screen from your home screen, just like a normal app."}}, {"@type": "Question", "name": "Is the code playground really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The live HTML, CSS and JavaScript playground, all ready templates and the LogicLagao daily challenge are completely free, with no time limit. Paid plans add full courses, certificates, live batches and mentor support."}}, {"@type": "Question", "name": "Can schools or teams learn together on ClickCodeCrack?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The playground works in any browser with zero installation, so a whole class can start in minutes. For classroom or team pricing, write to rajendramohan7800@gmail.com and we will set up a plan that fits your group."}}, {"@type": "Question", "name": "What if a course does not suit me?", "acceptedAnswer": {"@type": "Answer", "text": "Write to us within 7 days of enrollment and our team will help you switch to a better-fit course or process a refund as per our refund policy. No complicated forms, just one email."}}]}
 </script>
 <script>
 /* Set theme before first paint to avoid flash */
@@ -211,6 +211,10 @@
               <option value="counter">Counter App</option>
               <option value="todo">Todo List</option>
               <option value="portfolio">Portfolio Card</option>
+              <option value="calculator">Calculator</option>
+              <option value="quiz">Quiz Game</option>
+              <option value="clock">Digital Clock</option>
+              <option value="landing">Landing Page</option>
             </select>
           </label>
           <button class="btn btn-outline" id="pgReset" type="button">↺ Reset</button>
@@ -248,7 +252,14 @@
   <div class="container">
     <div class="section-head reveal">
       <h2>Start with Templates</h2>
-      <p>Ek click me ready-made website playground me khulegi — phir use apna banao.</p>
+      <p>8 ready-made templates — category choose karo, ek click me playground me khulega, phir use apna banao.</p>
+    </div>
+    <div class="template-filters reveal" id="templateFilters" role="group" aria-label="Template Categories">
+      <button type="button" class="filter-chip active" data-tcat="All" aria-pressed="true">All</button>
+      <button type="button" class="filter-chip" data-tcat="Beginner" aria-pressed="false">Beginner</button>
+      <button type="button" class="filter-chip" data-tcat="App" aria-pressed="false">App</button>
+      <button type="button" class="filter-chip" data-tcat="Game" aria-pressed="false">Game</button>
+      <button type="button" class="filter-chip" data-tcat="Portfolio" aria-pressed="false">Portfolio</button>
     </div>
     <div class="template-grid" id="templateGrid"></div>
   </div>
@@ -405,6 +416,9 @@
           <li>LogicLagao daily challenge</li>
           <li>Course previews &amp; syllabus</li>
           <li>CrackAI basic help</li>
+          <li>8 starter templates</li>
+          <li>Mobile app install</li>
+          <li>Community doubt support</li>
         </ul>
         <button class="btn btn-outline btn-block price-cta" type="button" data-plan="Free">Start Free</button>
       </article>
@@ -417,6 +431,9 @@
           <li>Certificates &amp; progress tracking</li>
           <li>All templates + saved projects</li>
           <li>CrackAI full tutor help</li>
+          <li>Practice questions &amp; quizzes</li>
+          <li>Downloadable notes &amp; cheat sheets</li>
+          <li>Course completion certificates</li>
         </ul>
         <button class="btn btn-primary btn-block price-cta" type="button" data-plan="Plus">Choose Plus</button>
       </article>
@@ -428,6 +445,9 @@
           <li>Placement prep &amp; mock interviews</li>
           <li>Portfolio &amp; resume review</li>
           <li>Priority support</li>
+          <li>Everything in Plus included</li>
+          <li>1:1 mentor doubt sessions</li>
+          <li>Internship &amp; job referrals</li>
         </ul>
         <button class="btn btn-outline btn-block price-cta" type="button" data-plan="Pro">Choose Pro</button>
       </article>
@@ -474,13 +494,13 @@
     </div>
     <div class="feature-grid">
       <article class="feature-card reveal"><span>☁️</span><h3>Cloud-Based</h3><p>No installation. Phone, tablet ya computer — kahin se bhi code karo.</p></article>
-      <article class="feature-card reveal"><span>▶️</span><h3>Instant Preview</h3><p>Run dabate hi website ka live result side me dikhta hai.</p></article>
-      <article class="feature-card reveal"><span>🗂️</span><h3>File Tabs</h3><p>index.html, style.css aur script.js — teeno files alag tabs me.</p></article>
-      <article class="feature-card reveal"><span>💾</span><h3>Auto-Save</h3><p>Tumhara code device par auto-save hota hai, refresh ke baad bhi milta hai.</p></article>
-      <article class="feature-card reveal"><span>🧩</span><h3>Ready Templates</h3><p>Hello Website, Counter, Todo aur Portfolio — ek click me start.</p></article>
-      <article class="feature-card reveal"><span>🤖</span><h3>CrackAI Help</h3><p>Atko to CrackAI se poochho — concept, error ya course guidance.</p></article>
-      <article class="feature-card reveal"><span>📱</span><h3>Installable App</h3><p>Website ko phone me app ki tarah install karo, home screen se kholo.</p></article>
-      <article class="feature-card reveal"><span>🔒</span><h3>Safe Sandbox</h3><p>Preview alag sandbox me chalta hai — tumhara device bilkul safe.</p></article>
+      <article class="feature-card reveal"><span>▶️</span><h3>Terminal &amp; Run Log</h3><p>Run dabate hi live preview aur result side me — galti ho to turant pata chalta hai.</p></article>
+      <article class="feature-card reveal"><span>🗂️</span><h3>File Navigator</h3><p>index.html, style.css aur script.js — teeno files alag tabs me, ek click me switch.</p></article>
+      <article class="feature-card reveal"><span>💾</span><h3>Auto-Save Database</h3><p>Tumhara code aur progress auto-save hota hai — refresh ke baad bhi wahi se continue karo.</p></article>
+      <article class="feature-card reveal"><span>🧩</span><h3>Template Library</h3><p>8 ready templates — Calculator, Quiz, Clock, Landing Page aur bhi, ek click me start.</p></article>
+      <article class="feature-card reveal"><span>📊</span><h3>Progress Analytics</h3><p>Dashboard me enrolled courses, module progress aur LogicLagao streak — sab ek jagah.</p></article>
+      <article class="feature-card reveal"><span>📱</span><h3>Installable App</h3><p>Website ko phone me app ki tarah install karo, home screen se full-screen kholo.</p></article>
+      <article class="feature-card reveal"><span>🔒</span><h3>Safe &amp; Secure</h3><p>Preview alag sandbox me chalta hai aur site HTTPS par hai — tumhara device bilkul safe.</p></article>
     </div>
   </div>
 </section>
@@ -575,7 +595,7 @@
       <div class="educator-stats" aria-label="Classroom Benefits">
         <div><strong>0</strong><span>Installations Needed</span></div>
         <div><strong>100%</strong><span>Browser-Based</span></div>
-        <div><strong>4</strong><span>Ready Templates</span></div>
+        <div><strong>8</strong><span>Ready Templates</span></div>
         <div><strong>18</strong><span>Courses to Assign</span></div>
       </div>
     </div>
@@ -644,20 +664,28 @@
       <a href="#live">Live Courses</a>
       <a href="#self-paced">Self-Paced Courses</a>
       <a href="#categories">All Categories</a>
-    </nav>
-    <nav aria-label="Learn Footer">
-      <h3>Learn</h3>
-      <a href="#playground">Live Code Playground</a>
       <a href="#pricing">Pricing</a>
-      <a href="#crackai">CrackAI Tutor</a>
+    </nav>
+    <nav aria-label="Playground Footer">
+      <h3>Playground</h3>
+      <a href="#playground">Live Code Playground</a>
+      <a href="#templates">Templates</a>
+      <a href="#languages">Practice Any Language</a>
       <a href="#logiclagao">LogicLagao Daily Challenge</a>
+      <a href="#crackai">CrackAI Tutor</a>
+    </nav>
+    <nav aria-label="Company Footer">
+      <h3>Company</h3>
       <a href="#why">Why Choose Us</a>
       <a href="#testimonials">Student Stories</a>
-      <a href="#faq">FAQ</a>
+      <a href="#support">For Educators</a>
+      <a href="#everyone">Built for Everyone</a>
+      <a href="#how">How It Works</a>
     </nav>
     <div>
-      <h3>Contact</h3>
-      <p>📧 rajendramohan7800@gmail.com</p>
+      <h3>Support</h3>
+      <a href="#faq">FAQ</a>
+      <p>📧 <a href="mailto:rajendramohan7800@gmail.com">rajendramohan7800@gmail.com</a></p>
       <p>🕙 Mon–Sat, 10 AM – 7 PM IST</p>
       <p>📍 Online · Made in India 🇮🇳</p>
       <p class="footer-note" id="modeNote">Demo mode: your data is saved on this device.</p>
