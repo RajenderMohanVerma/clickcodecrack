@@ -1,13 +1,14 @@
 /* ClickCodeCrack service worker — app-shell cache + offline fallback. */
-const CACHE = 'clickcodecrack-v5';
+const CACHE = 'clickcodecrack-v6';
 const SHELL = [
   '/',
   '/index.html',
   '/offline.html',
-  '/css/styles.css',
-  '/js/data.js',
-  '/js/app.js',
-  '/js/features.js',
+  '/css/styles.css?v=6',
+  '/js/data.js?v=6',
+  '/js/app.js?v=6',
+  '/js/tutorials.js?v=6',
+  '/js/features.js?v=6',
   '/public/logo.svg',
   '/public/manifest.webmanifest',
   '/public/icons/icon-192.png',

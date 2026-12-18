@@ -867,6 +867,7 @@
     function finish(el) {
       var target = parseFloat(el.dataset.target);
       var decimals = Number(el.dataset.decimals || 0);
+      el.dataset.counterDone = '1';
       el.textContent = target.toFixed(decimals);
     }
     if (!('IntersectionObserver' in window) ||
@@ -879,12 +880,14 @@
         if (!entry.isIntersecting) return;
         io.unobserve(entry.target);
         var el = entry.target;
+        if (el.dataset.counterDone) { finish(el); return; }
+        el.dataset.counterDone = '1';
         var target = parseFloat(el.dataset.target);
         var decimals = Number(el.dataset.decimals || 0);
         var start = null;
         function step(ts) {
           if (!start) start = ts;
-          var p = Math.min((ts - start) / 1500, 1);
+          var p = Math.min((ts - start) / 900, 1);
           var eased = 1 - Math.pow(1 - p, 3);
           el.textContent = (target * eased).toFixed(decimals);
           if (p < 1) requestAnimationFrame(step);
@@ -892,9 +895,13 @@
         }
         requestAnimationFrame(step);
       });
-    }, { threshold: 0.4 });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
     counters.forEach(function (el) { io.observe(el); });
-    setTimeout(function () { counters.forEach(finish); }, 3500); // safety
+    // Final values are already in the HTML; this only locks them in if the
+    // observer never fires, and prevents a late restart from zero.
+    setTimeout(function () {
+      counters.forEach(function (el) { if (!el.dataset.counterDone) finish(el); });
+    }, 1800);
   }
 
   /* ---------------- Forms & filters wiring ---------------- */

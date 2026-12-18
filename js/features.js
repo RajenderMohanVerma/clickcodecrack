@@ -198,14 +198,14 @@
 
   /* ---------------- Languages ---------------- */
   var LANGUAGES = [
-    { name: 'HTML', icon: '🌐', color: '#e34f26', action: 'template', value: 'hello', hint: 'Website ka structure', topics: ['Tags & Elements','Forms & Inputs','Tables & Lists','Semantic Layout'] },
-    { name: 'CSS', icon: '🎨', color: '#2563eb', action: 'template', value: 'portfolio', hint: 'Design aur rang', topics: ['Selectors & Colors','Flexbox & Grid','Responsive Design','Animations'] },
-    { name: 'JavaScript', icon: '⚡', color: '#d97706', action: 'template', value: 'counter', hint: 'Website ko zinda karo', topics: ['Variables & Functions','DOM & Events','Arrays & Objects','Fetch & APIs'] },
-    { name: 'Python', icon: '🐍', color: '#0b7a43', action: 'search', value: 'Python', hint: 'AI aur data ki bhasha', topics: ['Syntax & Loops','Functions & OOP','Pandas Basics','Mini Projects'] },
-    { name: 'Java', icon: '☕', color: '#b45309', action: 'search', value: 'Java', hint: 'Placement favourite', topics: ['OOP Concepts','Collections','Exception Handling','DSA in Java'] },
-    { name: 'React', icon: '⚛️', color: '#0891b2', action: 'search', value: 'React', hint: 'Modern frontend', topics: ['Components & Props','Hooks & State','Routing','API Integration'] },
-    { name: 'Node.js', icon: '🟢', color: '#15803d', action: 'search', value: 'Node', hint: 'Backend JavaScript', topics: ['Modules & NPM','Express APIs','Auth & JWT','Deployment'] },
-    { name: 'SQL', icon: '🗄️', color: '#7c3aed', action: 'search', value: 'SQL', hint: 'Database queries', topics: ['SELECT & WHERE','JOINs','GROUP BY','Subqueries'] }
+    { name: 'HTML', domain: 'html', icon: '🌐', color: '#e34f26', action: 'template', value: 'hello', hint: 'Website ka structure', topics: ['Tags & Elements','Forms & Inputs','Tables & Lists','Semantic Layout'] },
+    { name: 'CSS', domain: 'css', icon: '🎨', color: '#2563eb', action: 'template', value: 'portfolio', hint: 'Design aur rang', topics: ['Selectors & Colors','Flexbox & Grid','Responsive Design','Animations'] },
+    { name: 'JavaScript', domain: 'javascript', icon: '⚡', color: '#d97706', action: 'template', value: 'counter', hint: 'Website ko zinda karo', topics: ['Variables & Functions','DOM & Events','Arrays & Objects','Fetch & APIs'] },
+    { name: 'Python', domain: 'python', icon: '🐍', color: '#0b7a43', action: 'search', value: 'Python', hint: 'AI aur data ki bhasha', topics: ['Syntax & Loops','Functions & OOP','Pandas Basics','Mini Projects'] },
+    { name: 'Java', domain: 'java', icon: '☕', color: '#b45309', action: 'search', value: 'Java', hint: 'Placement favourite', topics: ['OOP Concepts','Collections','Exception Handling','DSA in Java'] },
+    { name: 'React', domain: 'react', icon: '⚛️', color: '#0891b2', action: 'search', value: 'React', hint: 'Modern frontend', topics: ['Components & Props','Hooks & State','Routing','API Integration'] },
+    { name: 'Node.js', domain: 'node', icon: '🟢', color: '#15803d', action: 'search', value: 'Node', hint: 'Backend JavaScript', topics: ['Modules & NPM','Express APIs','Auth & JWT','Deployment'] },
+    { name: 'SQL', domain: 'sql', icon: '🗄️', color: '#7c3aed', action: 'search', value: 'SQL', hint: 'Database queries', topics: ['SELECT & WHERE','JOINs','GROUP BY','Subqueries'] }
   ];
   function initLanguages() {
     var grid = $('#languageGrid'); if (!grid) return;
@@ -215,23 +215,13 @@
         '<strong>' + l.name + '</strong><small>' + l.hint + '</small>' +
         '<ul class="lang-topics">' + l.topics.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
         '<button type="button" class="btn btn-outline lang-cta" data-lang="' + i + '">' +
-        (l.action === 'template' ? 'Try in Playground' : 'See Courses') + '</button></article>';
+        'Read Syllabus & Notes' + '</button></article>';
     }).join('');
     $$('#languageGrid [data-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var l = LANGUAGES[Number(btn.dataset.lang)];
-        if (l.action === 'template') {
-          pgLoadTemplate(l.value, true);
-          scrollToId('playground');
-        } else {
-          var input = $('#filterSearch');
-          if (input) {
-            input.value = l.value;
-            input.dispatchEvent(new Event('input', { bubbles: true }));
-          }
-          scrollToId('courses');
-          toast(l.icon + ' ' + l.name + ' ke courses dikha raha hoon');
-        }
+        if (window.CCC_TUTORIALS_UI) window.CCC_TUTORIALS_UI.openDomain(l.domain, 0, true);
+        else scrollToId('tutorials');
       });
     });
   }
@@ -307,7 +297,8 @@
   function runNavAction(action) {
     if (!action) return;
     var parts = action.split(':'); var kind = parts[0]; var value = parts.slice(1).join(':');
-    if (kind === 'template') { pgLoadTemplate(value, true); scrollToId('playground'); }
+    if (kind === 'tutorial') { if (window.CCC_TUTORIALS_UI) window.CCC_TUTORIALS_UI.openDomain(value, 0, true); else scrollToId('tutorials'); }
+    else if (kind === 'template') { pgLoadTemplate(value, true); scrollToId('playground'); }
     else if (kind === 'scroll') { scrollToId(value); }
     else if (kind === 'search') {
       var input = $('#filterSearch'); var cat = $('#filterCategory');
