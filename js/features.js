@@ -13,8 +13,11 @@
     setTimeout(function () { t.classList.add('show'); }, 30);
     setTimeout(function () { t.classList.remove('show'); setTimeout(function () { t.remove(); }, 350); }, 3400);
   }
+  var PAGE_IDS = ['playground', 'templates', 'logiclagao', 'crackai'];
   function scrollToId(id) {
-    if (/^#\/(tutorials|domain)/.test(location.hash)) { location.hash = '#' + id; return; }
+    if (id === 'support') { location.hash = '#/about'; return; }
+    if (PAGE_IDS.indexOf(id) > -1) { location.hash = '#/' + id; return; }
+    if (/^#\//.test(location.hash)) { location.hash = '#' + id; return; }
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
@@ -300,7 +303,7 @@
     var parts = action.split(':'); var kind = parts[0]; var value = parts.slice(1).join(':');
     if (kind === 'tutorial') { location.hash = '#/domain/' + value; }
     else if (kind === 'route') { location.hash = '#/' + value; }
-    else if (kind === 'template') { pgLoadTemplate(value, true); scrollToId('playground'); }
+    else if (kind === 'template') { pgLoadTemplate(value, true); location.hash = '#/playground'; }
     else if (kind === 'scroll') { scrollToId(value); }
     else if (kind === 'search' || kind === 'filter') {
       var map = { placement: 'dsa', gate: 'gate', dsa: 'dsa' };

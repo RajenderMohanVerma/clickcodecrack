@@ -875,26 +875,6 @@
       e.preventDefault();
       searchTutorials($('#heroSearchInput').value);
     });
-    $('#newsletterForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var email = $('#newsletterEmail').value.trim().toLowerCase();
-      var err = $('#newsletterError');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        err.textContent = 'Please enter a valid email address.';
-        err.hidden = false;
-        return;
-      }
-      err.hidden = true;
-      var list = store.get('ccc_newsletter', []);
-      if (list.indexOf(email) > -1) {
-        toast('Tum pehle se subscribed ho 📬 Dhanyavaad!', 'warn');
-      } else {
-        list.push(email);
-        store.set('ccc_newsletter', list);
-        toast('Subscribe ho gaya 🎉 Har hafte free learning tips milenge.');
-      }
-      $('#newsletterEmail').value = '';
-    });
 
     $('#logicHintBtn').addEventListener('click', function () {
       var q = DATA.logicQuestions[logicState.index];

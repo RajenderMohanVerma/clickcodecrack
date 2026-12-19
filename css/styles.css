@@ -1441,3 +1441,34 @@ body[data-view="catalog"] .catalog-section,body[data-view="domain"] .tutorials-s
   .avatar{width:36px;height:36px}
   #registerBtn{padding:7px 11px;font-size:.82rem}
 }
+
+/* ===== Separated pages + learning features (2026-12-19) ===== */
+.page-body h2{font-size:clamp(28px,5vw,40px);margin:8px 0 14px}
+.page-lead{font-size:18px;line-height:1.65}
+.page-body h3{margin:26px 0 8px;font-size:21px}
+.page-body p,.page-body li{line-height:1.7}
+.page-steps li{margin:8px 0}
+.contact-form{display:grid;gap:14px;margin-top:20px}
+.contact-form label{display:grid;gap:6px;font-weight:700}
+.contact-form input,.contact-form textarea{padding:13px 15px;border:2px solid var(--border,#d7e3dc);border-radius:12px;font:inherit;background:var(--card,#fff);color:inherit;width:100%;box-sizing:border-box}
+.continue-card{background:var(--card,#fff);border:1px solid var(--border,#d7e3dc);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.06);display:grid;gap:16px}
+.continue-card h2{margin:0 0 6px}
+.continue-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.continue-stats div{background:rgba(4,170,109,.09);border-radius:14px;padding:14px;text-align:center}
+.continue-stats strong{display:block;font-size:22px;color:#0b7a43}
+.continue-stats span{font-size:13px;opacity:.8}
+.learn-list{display:grid;gap:8px}
+.learn-item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--border,#d7e3dc);border-radius:12px;text-decoration:none;color:inherit;background:var(--card,#fff)}
+.learn-item:hover{border-color:#04AA6D}
+.learn-item small{opacity:.75;white-space:nowrap}
+.learn-item-wrap{display:flex;gap:8px;align-items:stretch}
+.learn-item-wrap .learn-item{flex:1;min-width:0}
+.notes-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.notes-toolbar .btn{padding:8px 13px;min-height:40px}
+.notes-font{display:inline-flex;gap:6px}
+.notes-shortcuts{font-size:13px;opacity:.75;margin:4px 0 10px}
+.notes-shortcuts kbd{border:1px solid var(--border,#ccc);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit}
+.copy-code-btn{padding:5px 11px;min-height:34px;font-size:13px;margin-left:8px;vertical-align:middle}
+.dash-links{margin-top:14px}
+@media(max-width:640px){.continue-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.continue-stats strong{font-size:17px}.learn-item{flex-direction:column;align-items:flex-start;gap:2px}}
+@media print{header,footer,.bottom-nav,.notes-toolbar,.notes-shortcuts,.tutorial-actions,.tutorial-try,.back-to-top{display:none!important}main>section{hidden:false}}

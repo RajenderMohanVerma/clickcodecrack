@@ -1469,13 +1469,29 @@ window.CCC_TUTORIALS = [
     var crumb = esc(d.icon) + ' ' + esc(d.name) +
       (t.moduleTitle ? ' &nbsp;›&nbsp; ' + esc(t.moduleTitle) : '') +
       ' &nbsp;›&nbsp; Topic ' + (state.topic + 1) + ' of ' + d.topics.length;
+    var marks = [];
+    try { marks = JSON.parse(localStorage.getItem('ccc_bookmarks') || '[]'); } catch (e) {}
+    var myHash = topicHash(d, t);
+    var bookmarked = marks.some(function (m) { return m.hash === myHash; });
+    var fontScale = 100;
+    try { fontScale = Number(localStorage.getItem('ccc_notes_font') || 100) || 100; } catch (e) {}
+    box.style.fontSize = fontScale + '%';
     box.innerHTML =
       '<p class="tutorial-breadcrumb">' + crumb + '</p>' +
+      '<div class="notes-toolbar" role="toolbar" aria-label="Notes Tools">' +
+        '<button type="button" class="btn btn-outline" id="notesBookmark" aria-pressed="' + bookmarked + '">' + (bookmarked ? '🔖 Bookmarked' : '🔖 Bookmark') + '</button>' +
+        '<button type="button" class="btn btn-outline" id="notesShare">🔗 Share</button>' +
+        '<button type="button" class="btn btn-outline" id="notesDownload">⬇ Download Notes</button>' +
+        '<button type="button" class="btn btn-outline" id="notesPrint">🖨 Print</button>' +
+        '<span class="notes-font"><button type="button" class="btn btn-outline" id="notesFontDown" aria-label="Smaller Text">A−</button>' +
+        '<button type="button" class="btn btn-outline" id="notesFontUp" aria-label="Bigger Text">A+</button></span>' +
+      '</div>' +
+      '<p class="notes-shortcuts">Shortcuts: <kbd>/</kbd> search · <kbd>←</kbd> <kbd>→</kbd> previous / next topic</p>' +
       '<h3>' + esc(t.title) + '</h3>' +
       '<h4>Explanation</h4><p class="tutorial-definition">' + esc(t.definition) + '</p>' +
       '<h4>Key Points</h4><ul class="tutorial-points">' +
         t.points.map(function (pt) { return '<li>' + esc(pt) + '</li>'; }).join('') + '</ul>' +
-      (t.code ? '<h4>Example</h4><pre class="tutorial-code"><code>' + esc(t.code) + '</code></pre>' : '') +
+      (t.code ? '<h4>Example <button type="button" class="btn btn-outline copy-code-btn" id="notesCopyCode">📋 Copy Code</button></h4><pre class="tutorial-code"><code>' + esc(t.code) + '</code></pre>' : '') +
       (t.output ? '<div class="tutorial-note-box output"><h4>▶ Output / Result</h4><pre>' + esc(t.output) + '</pre></div>' : '') +
       (canTry ? '<button type="button" class="btn btn-primary tutorial-try" id="tutorialTry">▶ Try It in Playground</button>' :
         (t.tryTemplate ? '<button type="button" class="btn btn-primary tutorial-try" id="tutorialTry">▶ Try It in Playground</button>' : '')) +
@@ -1500,13 +1516,80 @@ window.CCC_TUTORIALS = [
       if (readSet[k]) delete readSet[k]; else readSet[k] = true;
       save(); renderAll();
     });
+    function notesToast(msg) {
+      var wrap = $('#toastWrap'); if (!wrap) return;
+      var el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+      wrap.appendChild(el); setTimeout(function () { el.remove(); }, 3400);
+    }
+    function copyText(text, msg) {
+      function done() { notesToast(msg); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+      } else fallback();
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { notesToast('Copy nahi hua — manually select karo'); }
+        ta.remove();
+      }
+    }
+    var bm = $('#notesBookmark');
+    if (bm) bm.addEventListener('click', function () {
+      var list = [];
+      try { list = JSON.parse(localStorage.getItem('ccc_bookmarks') || '[]'); } catch (e) {}
+      var exists = list.some(function (m) { return m.hash === myHash; });
+      list = exists ? list.filter(function (m) { return m.hash !== myHash; })
+        : [{ domain: d.id, domainName: d.name, topic: state.topic, title: t.title, hash: myHash, ts: Date.now() }].concat(list);
+      try { localStorage.setItem('ccc_bookmarks', JSON.stringify(list.slice(0, 200))); } catch (e) {}
+      notesToast(exists ? 'Bookmark removed' : '🔖 Bookmarked — #/bookmarks me milega');
+      window.dispatchEvent(new Event('ccc:bookmark'));
+      renderNotes();
+    });
+    var sh = $('#notesShare');
+    if (sh) sh.addEventListener('click', function () {
+      var url = location.origin + location.pathname + myHash;
+      if (navigator.share) navigator.share({ title: t.title + ' — ClickCodeCrack', url: url }).catch(function () {});
+      else copyText(url, '🔗 Topic link copied');
+    });
+    var cc = $('#notesCopyCode');
+    if (cc) cc.addEventListener('click', function () { copyText(t.code || '', '📋 Code copied'); });
+    var dl = $('#notesDownload');
+    if (dl) dl.addEventListener('click', function () {
+      var text = t.title + ' — ' + d.name + ' (ClickCodeCrack)\n\nExplanation:\n' + t.definition +
+        '\n\nKey Points:\n' + t.points.map(function (x) { return '- ' + x; }).join('\n') +
+        (t.code ? '\n\nExample:\n' + t.code : '') +
+        (t.output ? '\n\nOutput:\n' + t.output : '') +
+        (t.exercise ? '\n\nPractice Exercise:\n' + t.exercise : '') +
+        (t.mistake ? '\n\nCommon Mistake:\n' + t.mistake : '') +
+        (t.interview ? '\n\nInterview Q: ' + t.interview.q + '\nA: ' + t.interview.a : '') +
+        '\n\nSource: ' + location.origin + location.pathname + myHash;
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = slugify(d.name + '-' + t.title) + '-notes.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      notesToast('⬇ Notes download ho gaye');
+    });
+    var pr = $('#notesPrint');
+    if (pr) pr.addEventListener('click', function () { window.print(); });
+    function setFont(delta) {
+      var v = 100;
+      try { v = Number(localStorage.getItem('ccc_notes_font') || 100) || 100; } catch (e) {}
+      v = Math.max(85, Math.min(130, v + delta));
+      try { localStorage.setItem('ccc_notes_font', String(v)); } catch (e) {}
+      box.style.fontSize = v + '%';
+    }
+    var fd = $('#notesFontDown'), fu = $('#notesFontUp');
+    if (fd) fd.addEventListener('click', function () { setFont(-10); });
+    if (fu) fu.addEventListener('click', function () { setFont(10); });
     if (tryBtn) tryBtn.addEventListener('click', function () {
       if (window.CCC_FEATURES) {
         if (canTry && window.CCC_FEATURES.loadCode) window.CCC_FEATURES.loadCode(tryCodeParts(domain(), topic()));
         else window.CCC_FEATURES.loadTemplate(topic().tryTemplate, true);
       }
-      var pg = document.getElementById('playground');
-      if (pg) pg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      location.hash = '#/playground';
     });
     $$('#tutorialNotes .tutorial-answer-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -1568,7 +1651,7 @@ window.CCC_TUTORIALS = [
     });
     $$('#catalogGrid [data-catalog-target]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        location.hash = '#' + btn.dataset.catalogTarget;
+        location.hash = '#/' + btn.dataset.catalogTarget;
       });
     });
   }
@@ -1582,7 +1665,8 @@ window.CCC_TUTORIALS = [
     $$('main > section').forEach(function (sec) {
       if (view === 'catalog') sec.hidden = sec.id !== 'catalog';
       else if (view === 'domain') sec.hidden = sec.id !== 'tutorials';
-      else sec.hidden = (sec.id === 'catalog' || sec.id === 'tutorials') ? true :
+      else sec.hidden = (sec.id === 'catalog' || sec.id === 'tutorials' ||
+        sec.classList.contains('page-view')) ? true :
         (sec.id === 'dashboard' ? sec.hidden : false);
     });
     document.body.dataset.view = view;
@@ -1608,6 +1692,21 @@ window.CCC_TUTORIALS = [
       search.setAttribute('aria-label', 'Search ' + DATA[di].name + ' Topics');
     }
     document.title = DATA[di].name + ' Tutorial, Syllabus & Notes — ClickCodeCrack';
+    try {
+      var t = DATA[di].topics[state.topic];
+      var item = { domain: DATA[di].id, domainName: DATA[di].name, topic: state.topic,
+        title: t.title, hash: topicHash(DATA[di], t), ts: Date.now() };
+      localStorage.setItem('ccc_last_topic', JSON.stringify(item));
+      var recent = JSON.parse(localStorage.getItem('ccc_recent_topics') || '[]')
+        .filter(function (r) { return r.hash !== item.hash; });
+      recent.unshift(item);
+      localStorage.setItem('ccc_recent_topics', JSON.stringify(recent.slice(0, 8)));
+      var days = JSON.parse(localStorage.getItem('ccc_activity_days') || '[]');
+      var now = new Date();
+      var dk = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      if (days.indexOf(dk) === -1) { days.push(dk); localStorage.setItem('ccc_activity_days', JSON.stringify(days.slice(-120))); }
+      window.dispatchEvent(new Event('ccc:topic'));
+    } catch (e) { /* storage optional */ }
     return true;
   }
   function openDomain(id, topicIndex, scroll) {
@@ -1659,7 +1758,7 @@ window.CCC_TUTORIALS = [
       btn.addEventListener('click', function () { location.hash = '#/domain/' + btn.dataset.stripDomain; });
     });
     $$('[data-strip-target]', track).forEach(function (btn) {
-      btn.addEventListener('click', function () { location.hash = '#' + btn.dataset.stripTarget; });
+      btn.addEventListener('click', function () { location.hash = '#/' + btn.dataset.stripTarget; });
     });
   }
   function init() {
@@ -1680,5 +1779,5 @@ window.CCC_TUTORIALS = [
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  window.CCC_TUTORIALS_UI = { openDomain: openDomain, data: DATA };
+  window.CCC_TUTORIALS_UI = { openDomain: openDomain, data: DATA, state: state, readSet: readSet };
 })();
