@@ -182,22 +182,31 @@
 
 
   var FAQS = [
-    { q: 'I am a complete beginner. Where should I start?',
+    { cat: 'Learning', q: 'I am a complete beginner. Where should I start?',
       a: 'Start with a Beginner level course in your goal category. If your goal is a job, the Placement Sprint gives you a full order. If you want to build websites, start with Frontend Pro or the MERN course. Every course page clearly shows its level, so you will never feel lost.' },
-    { q: 'How do the tutorials and notes work?',
+    { cat: 'Learning', q: 'How do the tutorials and notes work?',
       a: 'Open All Tutorials, pick a domain, and follow its module-wise syllabus topic by topic. Every topic has simple English notes, an example, an exercise and an interview question, and you can mark topics as read to track progress.' },
-    { q: 'Is ClickCodeCrack really free?',
+    { cat: 'Learning', q: 'Is ClickCodeCrack really free?',
       a: 'Yes. The code playground, all ready templates, the LogicLagao daily challenge and course enrollment are free. There are no premium plans and no payment is asked anywhere on this site.' },
-    { q: 'How does the LogicLagao Daily Challenge work?',
+    { cat: 'Learning', q: 'How does the LogicLagao Daily Challenge work?',
       a: 'Every day you get one fresh DSA or logic question. Pick an option, see the explanation instantly, and build your daily streak. It takes two minutes and keeps your problem-solving habit alive.' },
-    { q: 'Can I learn on my mobile phone?',
+    { cat: 'Learning', q: 'Can I learn on my mobile phone?',
       a: 'Yes. ClickCodeCrack is fully mobile-friendly and can be installed on your phone like an app. Tap the Install App button, and the site will open full-screen from your home screen, just like a normal app.' },
-    { q: 'Is the code playground really free?',
+    { cat: 'Playground', q: 'Is the code playground really free?',
       a: 'Yes. The live HTML, CSS and JavaScript playground and all ready templates are completely free, with no time limit. Your code auto-saves on your own device.' },
-    { q: 'Can schools or teams learn together on ClickCodeCrack?',
+    { cat: 'Learning', q: 'Can schools or teams learn together on ClickCodeCrack?',
       a: 'Yes. The playground works in any browser with zero installation, so a whole class can start in minutes. For classroom help, write to rajendramohan7800@gmail.com.' },
-    { q: 'What if a course does not suit me?',
+    { cat: 'Account', q: 'What if a course does not suit me?',
       a: 'No problem. Enrollment is free, so you can leave a course anytime and pick a better-fit course from the catalog. Your dashboard progress stays saved on your account.' }
+,
+    { cat: 'Certificates', q: 'Do I get a certificate after learning?',
+      a: 'ClickCodeCrack focuses on real skills, not paper certificates. Your progress, bookmarks and projects show what you can do. For placements, build projects in the playground and keep your topic progress complete — interviewers value working projects.' },
+    { cat: 'Certificates', q: 'How does ClickCodeCrack help in placement preparation?',
+      a: 'Follow the DSA syllabus topic by topic, solve the LogicLagao question daily, and read the interview question given with every topic. The Placement and GATE domains give you a clear order, so you always know what to study next.' },
+    { cat: 'Account', q: 'Is my progress saved if I close the browser?',
+      a: 'Yes. Topics marked as read, bookmarks, recently viewed topics and your streak are saved on your device, so you can close the browser and continue later. Create a free account to keep your dashboard organised.' },
+    { cat: 'Playground', q: 'What can I build in the code playground?',
+      a: 'You can write HTML, CSS and JavaScript with live preview, or start from 8 ready templates like Calculator, Quiz Game, Todo List and Portfolio Card. Your code auto-saves on your device and you can copy or share it anytime.' }
   ];
 
   // LogicLagao Daily Challenge bank — real DSA/logic MCQs with explanations.

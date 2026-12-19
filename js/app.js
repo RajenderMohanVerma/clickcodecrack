@@ -114,8 +114,8 @@
 
   function renderFaqs() {
     $('#faqList').innerHTML = DATA.faqs.map(function (f, i) {
-      return '<div class="faq-item"><button type="button" class="faq-q" aria-expanded="false" data-faq="' + i + '">' +
-        '<span>' + esc(f.q) + '</span><span class="faq-icon">+</span></button>' +
+      return '<div class="faq-item" data-cat="' + esc(f.cat || 'Learning') + '" data-search="' + esc((f.q + ' ' + f.a).toLowerCase()) + '"><button type="button" class="faq-q" aria-expanded="false" data-faq="' + i + '">' +
+        '<span class="faq-q-text"><small class="faq-cat">' + esc(f.cat || 'Learning') + '</small>' + esc(f.q) + '</span><span class="faq-icon">+</span></button>' +
         '<div class="faq-a"><p>' + esc(f.a) + '</p></div></div>';
     }).join('');
     $$('.faq-q').forEach(function (btn) {
