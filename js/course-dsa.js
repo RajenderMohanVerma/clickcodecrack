@@ -55,22 +55,41 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Algorithms and pseudocode",
-    "definition": "An algorithm is a finite, clear sequence of steps that solves a problem for every valid input. Pseudocode is that algorithm written in simple English-like lines, without worrying about Java syntax. It is like a recipe written before cooking: anyone can read the steps and later convert them into any language.",
+    "title": "Algorithms",
+    "definition": "An algorithm is a clear, finite set of steps that solves a problem for every valid input. It says what to do, in what order, and when to stop, without depending on any programming language. A good algorithm is correct first and efficient second, because a fast wrong answer is useless. The same problem can have many algorithms, and we choose the one whose time and memory grow slowly enough for the given input size.",
     "points": [
-     "Pseudocode uses words like IF, WHILE, FOR, RETURN and indentation to show blocks",
-     "A good algorithm is correct, finite, unambiguous and efficient",
-     "Example pseudocode: SET sum=0; FOR each number ADD to sum; PRINT sum",
-     "Convert line by line to Java only after the logic is clear",
-     "Complexity is decided by the algorithm, not by the language"
+     "Five qualities: input, output, definiteness (each step is clear), finiteness (it stops) and effectiveness (each step can actually be done)",
+     "Correctness means the right output for all valid inputs, including edge cases like empty input, one element and duplicates",
+     "Efficiency is measured by how time and extra memory grow with input size n, not by seconds on one computer",
+     "Example idea: to find the maximum, assume the first value is the maximum, compare every other value once, and update when a bigger value appears",
+     "An algorithm is language independent; the same steps can become Java, Python or C code"
     ],
-    "code": "public class Main {\n  public static void main(String[] args) {\n    // Pseudocode: sum=0; for i=1..n sum+=i; print sum\n    int n = 5, sum = 0;\n    for (int i = 1; i <= n; i++) sum += i;\n    System.out.println(\"Sum 1..5 = \" + sum);\n  }\n}",
-    "output": "Dry run: sum becomes 1,3,6,10,15. Output: Sum 1..5 = 15. Time O(n), space O(1); formula n(n+1)/2 would be O(1).",
-    "exercise": "Write pseudocode to check whether a number is prime, then convert it to Java and test with 2, 9 and 29.",
-    "mistake": "Writing pseudocode that is just Java with different spelling, or missing the stopping condition of a loop.",
+    "code": "ALGORITHM FindMaximum(a):\n  max <- a[0]\n  FOR each x in a:\n    IF x > max THEN max <- x\n  RETURN max\n\nJava: int max=a[0]; for(int x:a) if(x>max) max=x;",
+    "output": "Dry run on [4, 9, 2, 7]: max starts 4, becomes 9, then stays 9. Output: 9. Time O(n) because each element is checked once, extra space O(1).",
+    "exercise": "Write an algorithm in plain steps to count how many numbers in an array are even. State its time and space complexity and one edge case you handled.",
+    "mistake": "Writing steps that work only for the sample input, for example assuming the array is never empty or that the answer is always present.",
     "interview": {
-     "q": "What is the difference between an algorithm and a program?",
-     "a": "An algorithm is the language-independent step-by-step logic; a program is that logic implemented in a specific language like Java."
+     "q": "Practice (interview-style): What is the difference between an algorithm and a program?",
+     "a": "An algorithm is the language-independent logic with clear finite steps. A program is that logic written in a specific language, with syntax, data types and input-output details added."
+    }
+   },
+   {
+    "title": "Pseudocode",
+    "definition": "Pseudocode is an algorithm written in simple English-like lines that show the logic without strict programming syntax. It uses familiar words such as IF, WHILE, FOR and RETURN, and indentation to show which lines belong together. Pseudocode helps you plan and discuss a solution before worrying about semicolons or data types. Once the pseudocode is correct, converting it line by line into Java is mostly mechanical.",
+    "points": [
+     "Use one clear action per line and indent the lines inside IF, FOR and WHILE blocks",
+     "Write the stopping condition of every loop explicitly so the reader can see why it ends",
+     "Name variables by meaning, such as sum, count and max, instead of x1 and x2",
+     "Keep pseudocode shorter than real code: skip imports, class declarations and print formatting",
+     "Test pseudocode by dry running it on a small example and one edge case before coding"
+    ],
+    "code": "PSEUDOCODE SumOfDigits(n):\n  sum <- 0\n  WHILE n > 0:\n    sum <- sum + (n mod 10)\n    n <- n / 10        (integer division)\n  RETURN sum\n\nJava: while(n>0){ sum += n%10; n/=10; }",
+    "output": "Dry run for n=472: digits added are 2, then 7, then 4. Output: sum = 13. Time O(number of digits), extra space O(1).",
+    "exercise": "Write pseudocode to check whether a number is prime, dry run it for 2, 9 and 29, then convert it to Java.",
+    "mistake": "Writing pseudocode that is only Java with changed spelling, or hiding the main logic inside vague lines like 'process the array'.",
+    "interview": {
+     "q": "Practice (interview-style): Why write pseudocode before code in an interview?",
+     "a": "It lets you agree the logic and edge cases with the interviewer quickly, catch mistakes early, and then write code that follows a tested plan instead of debugging logic and syntax together."
     }
    },
    {
@@ -151,21 +170,21 @@ window.CCC_COURSE_DSA = [
    },
    {
     "title": "Big Omega and Big Theta",
-    "definition": "Big Omega (Ω) gives a lower bound: the algorithm takes at least this much growth. Big Theta (Θ) gives a tight bound when upper and lower bounds match. If Big O is 'at most this tall' and Omega is 'at least this tall', Theta means we know the height within a constant factor.",
+    "definition": "Big Omega, written Ω, gives a lower bound: the work grows at least this fast for large inputs. Big Theta, written Θ, gives a tight bound: the work grows at the same rate as the stated function, within constant factors. Big O is the matching upper bound, so Theta holds exactly when the same function is both an O bound and an Ω bound. These notations describe bounds on growth, and they are not the same thing as best, average and worst cases.",
     "points": [
-     "f(n)=Θ(g(n)) means c1*g(n) <= f(n) <= c2*g(n) for large n",
-     "Linear scan always inspecting all n elements is Θ(n)",
-     "Pseudocode: sum loop runs exactly n times -> Ω(n), O(n), so Θ(n)",
-     "Binary search worst case Θ(log n), best case Ω(1)",
-     "Use Theta when you can prove both bounds, not as a synonym for average"
+     "f(n) = Ω(g(n)) means f(n) >= c x g(n) for some positive constant c and all large n",
+     "f(n) = Θ(g(n)) means c1 x g(n) <= f(n) <= c2 x g(n) for positive constants c1 and c2 and all large n",
+     "A loop that always scans all n elements is Ω(n), O(n) and therefore Θ(n)",
+     "Binary search is Ω(1) in the best case and Θ(log n) in the worst case, showing bounds and cases are separate ideas",
+     "Use Theta only when you can justify both sides; a loose upper bound alone is only Big O"
     ],
-    "code": "public class Main {\n  public static void main(String[] args) {\n    int[] a = {2, 4, 6, 8};\n    int sum = 0;\n    for (int x : a) sum += x; // always n steps\n    System.out.println(\"Sum = \" + sum);\n  }\n}",
-    "output": "Output: Sum = 20. The loop runs exactly n times for every input, so time is Θ(n), space O(1).",
-    "exercise": "Give Omega, O and Theta bounds for finding the maximum in an unsorted array and justify each.",
-    "mistake": "Using Theta for best case or Omega for worst case; they are bounds, not cases.",
+    "code": "int sum = 0;\nfor (int x : a) sum += x;   // body runs exactly n times\nSystem.out.println(sum);",
+    "output": "For a = [2, 4, 6, 8] the output is 20 and the loop body runs 4 times. For n elements it always runs n times, so time is Θ(n) and extra space is O(1).",
+    "exercise": "Give Ω, O and Θ bounds for finding the maximum of an unsorted array, and explain why no correct algorithm can avoid looking at every element.",
+    "mistake": "Saying Omega means best case and Theta means average case. They are lower and tight bounds; each bound can be stated for a best, average or worst case.",
     "interview": {
-     "q": "What does f(n) = Θ(n log n) mean?",
-     "a": "f grows proportionally to n log n: it is bounded above and below by constant multiples of n log n for large n."
+     "q": "Practice (interview-style): If f(n) = Θ(n log n), what can you conclude?",
+     "a": "f grows proportionally to n log n for large n: it is O(n log n) and Ω(n log n), so n log n describes its growth rate tightly up to constant factors."
     }
    },
    {
@@ -188,22 +207,41 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Recursion and recurrence relations",
-    "definition": "Recursion solves a problem by solving a smaller version of itself, stopping at a base case. A recurrence relation expresses the cost T(n) in terms of smaller inputs, like T(n)=T(n-1)+O(1) for factorial. It is like Russian dolls: each doll contains a smaller one until the tiniest doll.",
+    "title": "Recursion basics",
+    "definition": "Recursion is a method where a function solves a problem by calling itself on a smaller input. Every recursive function needs a base case that answers directly and a recursive case that moves closer to that base case. Each call waits on the call stack while the smaller call finishes, so deep recursion uses extra memory. Recursion fits problems with a self-similar structure, such as factorial, tree traversal and divide and conquer.",
     "points": [
-     "Every recursion needs a base case and progress towards it",
-     "T(n)=T(n-1)+c solves to O(n); T(n)=2T(n/2)+n solves to O(n log n) by Master Theorem",
-     "Pseudocode: fact(n)= if n==0 return 1 else return n*fact(n-1)",
-     "Call stack depth equals recursion depth, so space is O(depth)",
-     "Convert tail recursion to a loop when stack space matters"
+     "Base case: the smallest input answered without another call, such as fact(0) = 1",
+     "Recursive case: reduce the problem, for example fact(n) = n x fact(n-1)",
+     "Progress check: every call must move towards the base case or the calls never stop",
+     "Call stack depth equals the number of waiting calls, so space is O(depth)",
+     "Repeated overlapping calls, as in naive Fibonacci, can make recursion very slow without memoization"
     ],
-    "code": "public class Main {\n  static int fact(int n) {\n    if (n == 0) return 1;          // base case\n    return n * fact(n - 1);        // smaller problem\n  }\n  public static void main(String[] args) {\n    System.out.println(\"5! = \" + fact(5));\n  }\n}",
-    "output": "Dry run: 5*4*3*2*1*1 = 120. Output: 5! = 120. Recurrence T(n)=T(n-1)+O(1) gives time O(n), stack space O(n).",
-    "exercise": "Write the recurrence for binary search and for merge sort, and solve both using the Master Theorem.",
-    "mistake": "Missing or unreachable base case causing StackOverflowError, or recomputing overlapping subproblems exponentially.",
+    "code": "static int fact(int n) {\n  if (n == 0) return 1;        // base case\n  return n * fact(n - 1);      // smaller problem\n}\n// fact(5)",
+    "output": "Dry run: fact(5) = 5 x fact(4) = 5 x 4 x 3 x 2 x 1 x fact(0). Output: 120. Time O(n), stack space O(n).",
+    "exercise": "Write a recursive function to compute the sum 1 + 2 + ... + n. Dry run it for n = 4 and state the stack depth.",
+    "mistake": "Forgetting the base case or reducing in the wrong direction, which causes endless calls and a StackOverflowError.",
     "interview": {
-     "q": "Solve T(n) = 2T(n/2) + n.",
-     "a": "By Master Theorem, a=2, b=2, f(n)=n = n^(log_b a), so T(n)=Θ(n log n). This is merge sort."
+     "q": "Practice (interview-style): What two parts must every recursive function have?",
+     "a": "A base case that stops the calls and a recursive case that calls the function on a smaller input which moves towards the base case."
+    }
+   },
+   {
+    "title": "Recurrence relations",
+    "definition": "A recurrence relation expresses the cost T(n) of a problem of size n using the cost of smaller sizes plus the extra work done at this level. For example, factorial gives T(n) = T(n-1) + O(1), while merge sort gives T(n) = 2T(n/2) + O(n). Solving a recurrence means finding a simple growth rate such as O(n) or O(n log n). The main tools are repeated substitution, recursion trees and the Master Theorem for divide and conquer forms.",
+    "points": [
+     "Write the recurrence from the code: count the recursive calls, their sizes and the non-recursive work",
+     "T(n) = T(n-1) + c unrolls to n steps of constant work, so T(n) = Θ(n)",
+     "T(n) = 2T(n/2) + n has log n levels with O(n) work per level, so T(n) = Θ(n log n)",
+     "Master Theorem applies to T(n) = aT(n/b) + f(n) and compares f(n) with n raised to log base b of a",
+     "Naive Fibonacci gives T(n) = T(n-1) + T(n-2) + O(1), which grows exponentially"
+    ],
+    "code": "Merge sort cost:\n  T(n) = 2T(n/2) + n      (two halves + merge)\n  Level 0: n\n  Level 1: n/2 + n/2 = n\n  Levels: log2(n) + 1\n  Total: n x (log2(n) + 1)",
+    "output": "For n = 8 there are 4 levels with total work 8 each, giving 32 units. So T(n) = Θ(n log n), matching merge sort.",
+    "exercise": "Solve T(n) = T(n/2) + O(1) by substitution and name one algorithm with this recurrence.",
+    "mistake": "Dropping the non-recursive work term, or applying the Master Theorem to a recurrence that is not of the form aT(n/b) + f(n).",
+    "interview": {
+     "q": "Practice (interview-style): What is the solution of T(n) = 2T(n/2) + O(1)?",
+     "a": "The recursion tree has about n leaves and O(1) work at each of roughly 2n nodes, so T(n) = Θ(n)."
     }
    }
   ]
@@ -530,41 +568,79 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Insertion and deletion",
-    "definition": "Insertion and deletion in a linked list mean rewiring references, not shifting data. To insert after a node, the new node first points to the next node, then the current node points to the new one; order matters, like holding the rope before letting go.",
+    "title": "Insertion in a linked list",
+    "definition": "Insertion in a linked list means creating a new node and changing a few next pointers so the node joins the chain. Inserting at the head is O(1) because only the head pointer changes. Inserting at the tail or at a given position first needs a walk to find the previous node, which takes O(n) time in a singly linked list. The order of pointer changes matters, because overwriting a next pointer too early can lose the rest of the list.",
     "points": [
-     "Insert at head O(1), at tail O(n) without tail pointer, at position O(n)",
-     "Delete by value: find previous node, bypass target: prev.next=prev.next.next",
-     "Pseudocode insert after p: x.next=p.next; p.next=x",
-     "Handle head deletion as a special case",
-     "Space O(1) extra per operation besides the new node"
+     "Head insertion: newNode.next = head, then head = newNode; time O(1)",
+     "Tail insertion: walk to the last node, then set last.next = newNode; time O(n), or O(1) if a tail pointer is kept",
+     "Position insertion: stop at the node before the position, link newNode.next to its next, then link that node to newNode",
+     "Always connect the new node to the following node before changing the previous node's next pointer",
+     "Handle the empty list and position 0 as special cases of head insertion"
     ],
-    "code": "public class Main {\n  static class Node { int data; Node next; Node(int d){data=d;} }\n  public static void main(String[] args) {\n    Node head=new Node(10); head.next=new Node(30);\n    Node x=new Node(20);\n    x.next=head.next; head.next=x;      // insert 20\n    head.next=head.next.next;           // delete 20 again\n    for(Node t=head;t!=null;t=t.next) System.out.print(t.data+\" \");\n  }\n}",
-    "output": "Dry run: list becomes 10-20-30, then 20 is bypassed. Output: 10 30. Each rewiring O(1) once position is known.",
-    "exercise": "Insert at a given position and delete the first occurrence of a value, testing head and tail cases.",
-    "mistake": "Setting p.next=x before x.next=p.next, which loses the rest of the list.",
+    "code": "static class Node { int val; Node next; Node(int v){ val=v; } }\n// insert 5 at head of 10 -> 20\nNode head = new Node(10); head.next = new Node(20);\nNode x = new Node(5);\nx.next = head;      // first link new node to old head\nhead = x;           // then move head",
+    "output": "List becomes 5 -> 10 -> 20. Head insertion is O(1) time and O(1) extra space apart from the new node itself.",
+    "exercise": "Write insertAtPosition(head, pos, value) for a singly linked list and test pos = 0, a middle position and the end.",
+    "mistake": "Doing head = newNode before saving the old head in newNode.next, which disconnects and loses the whole remaining list.",
     "interview": {
-     "q": "Why is deletion O(n) in a singly linked list even though rewiring is O(1)?",
-     "a": "Finding the previous node of the target needs a scan; with the previous node known, deletion itself is O(1)."
+     "q": "Practice (interview-style): Why is head insertion O(1) in a linked list but O(n) in an array?",
+     "a": "A linked list only changes two pointers at the head. An array must shift every existing element one place to make room at index 0."
     }
    },
    {
-    "title": "Reversal and cycle detection",
-    "definition": "Reversing a linked list flips every next pointer so the tail becomes the head, using three pointers: prev, curr and next. Cycle detection uses Floyd's tortoise and hare: a slow pointer moves one step, a fast pointer two; if there is a loop they must meet, like a faster runner lapping a slower one on a circular track.",
+    "title": "Deletion from a linked list",
+    "definition": "Deletion from a linked list means bypassing a node by pointing its previous node to the node after it. Removing the head is O(1) because head simply moves to head.next. Removing a value or a position first needs a walk to find the previous node, so it takes O(n) time in a singly linked list. The removed node is then unreachable and Java's garbage collector reclaims it.",
     "points": [
-     "Reverse pseudocode: while curr!=null { next=curr.next; curr.next=prev; prev=curr; curr=next }",
-     "Floyd: slow=slow.next, fast=fast.next.next; meet means cycle",
-     "Both O(n) time and O(1) extra space",
-     "To find cycle start, reset one pointer to head and move both by one",
-     "Recursive reversal uses O(n) stack space"
+     "Head deletion: head = head.next; check first that the list is not empty",
+     "Value deletion: walk with prev and curr until curr holds the value, then set prev.next = curr.next",
+     "Position deletion: walk to the node before the position and bypass the next node",
+     "Deleting the only node makes head null, which represents the empty list",
+     "Return the possibly new head, because deletion can change which node is first"
     ],
-    "code": "public class Main {\n  static class Node { int data; Node next; Node(int d){data=d;} }\n  public static void main(String[] args) {\n    Node head=new Node(1); head.next=new Node(2); head.next.next=new Node(3);\n    Node prev=null, curr=head;\n    while(curr!=null){ Node nxt=curr.next; curr.next=prev; prev=curr; curr=nxt; }\n    for(Node t=prev;t!=null;t=t.next) System.out.print(t.data+\" \");\n  }\n}",
-    "output": "Dry run: pointers flip 1<-2<-3, new head is 3. Output: 3 2 1. Time O(n), space O(1).",
-    "exercise": "Create a list with a cycle and detect it with Floyd's algorithm; then find the cycle starting node.",
-    "mistake": "Forgetting to save curr.next before overwriting it during reversal.",
+    "code": "// delete value 20 from 10 -> 20 -> 30\nNode prev = head;              // 10\nNode curr = head.next;         // 20\nif (curr.val == 20) prev.next = curr.next;  // 10 -> 30",
+    "output": "List becomes 10 -> 30. Finding the node took O(n) worst-case time and O(1) extra space; the bypass itself is O(1).",
+    "exercise": "Write deleteValue(head, value) that also works when the value is at the head or not present at all.",
+    "mistake": "Forgetting the head case, so deleting the first value fails, or dereferencing curr.next when curr is null.",
     "interview": {
-     "q": "Prove Floyd's pointers meet if a cycle exists.",
-     "a": "Once both are in the cycle, fast gains one step per move on slow, so the gap shrinks to zero and they meet."
+     "q": "Practice (interview-style): Given only a pointer to a node in a singly linked list, how can you delete it in O(1)?",
+     "a": "Copy the next node's value into this node and bypass the next node. This works only when the node is not the tail."
+    }
+   },
+   {
+    "title": "Linked list reversal",
+    "definition": "Reversing a singly linked list means flipping every next pointer so the chain runs in the opposite direction. The iterative method walks the list once keeping three pointers: prev, curr and next. At each step it saves next, points curr back to prev, then advances all three pointers. When curr becomes null, prev is the new head of the reversed list.",
+    "points": [
+     "Three pointers: prev starts null, curr starts at head, next saves curr.next before it is overwritten",
+     "Each step: next = curr.next; curr.next = prev; prev = curr; curr = next",
+     "Time is O(n) because each node is visited once, and extra space is O(1)",
+     "Recursive reversal reverses the rest first, then fixes pointers, but uses O(n) stack space",
+     "Empty and single-node lists are already reversed, so they need no special code in the iterative method"
+    ],
+    "code": "Node prev = null, curr = head;\nwhile (curr != null) {\n  Node next = curr.next;  // save before overwriting\n  curr.next = prev;       // flip the arrow\n  prev = curr;            // advance prev\n  curr = next;            // advance curr\n}\nhead = prev;              // new head",
+    "output": "1 -> 2 -> 3 becomes 3 -> 2 -> 1. Time O(n), extra space O(1).",
+    "exercise": "Reverse a linked list recursively and compare its space complexity with the iterative method.",
+    "mistake": "Overwriting curr.next before saving it, which loses the unprocessed part of the list forever.",
+    "interview": {
+     "q": "Practice (interview-style): Reverse a singly linked list in place and state the complexity.",
+     "a": "Use prev, curr and next pointers, flip each arrow once, and return prev as the new head. Time O(n), extra space O(1)."
+    }
+   },
+   {
+    "title": "Cycle detection in a linked list",
+    "definition": "A cycle in a linked list means some node's next pointer points back to an earlier node, so walking the list never reaches null. Floyd's tortoise and hare method moves one pointer by one step and another by two steps. If there is a cycle, the fast pointer eventually laps the slow one and they meet. If the fast pointer reaches null, there is no cycle.",
+    "points": [
+     "Slow moves 1 step, fast moves 2 steps; on a cycle they must meet inside the loop",
+     "Check fast != null and fast.next != null before moving fast two steps",
+     "Time is O(n) and extra space is O(1), better than storing visited nodes in a hash set",
+     "To find the cycle start: reset one pointer to head, move both one step at a time, and they meet at the start",
+     "Cycle length is found by walking from the meeting point until you return to it"
+    ],
+    "code": "Node slow = head, fast = head;\nwhile (fast != null && fast.next != null) {\n  slow = slow.next;\n  fast = fast.next.next;\n  if (slow == fast) return true;   // cycle found\n}\nreturn false;                       // fast reached null",
+    "output": "For 1 -> 2 -> 3 -> 2 (cycle back to 2), slow and fast meet inside the loop, so the answer is true. Time O(n), space O(1).",
+    "exercise": "Extend Floyd's method to return the node where the cycle begins, and test it on a list whose cycle starts at the head.",
+    "mistake": "Comparing node values instead of node references; equal values in different nodes do not mean a cycle.",
+    "interview": {
+     "q": "Practice (interview-style): Why must the fast pointer meet the slow pointer inside a cycle?",
+     "a": "Once both are in the cycle, fast gains one step per move on slow, so the gap shrinks by one each time and must reach zero."
     }
    },
    {
@@ -644,22 +720,41 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Monotonic stack and queue",
-    "definition": "A monotonic stack keeps elements in increasing or decreasing order by popping elements that break the order. It answers 'next greater element' for every position in one pass, like looking along a skyline for the first taller building. A monotonic queue does the same for sliding windows.",
+    "title": "Monotonic stack",
+    "definition": "A monotonic stack is a stack that keeps its elements in increasing or decreasing order by popping elements that break the order before pushing a new one. It answers questions like next greater element for every position in one pass. Each element is pushed once and popped at most once, so the total time is O(n) even though there is a loop inside a loop. We usually store indices instead of values so distances can be computed.",
     "points": [
-     "Next greater: iterate, while stack top value < current, pop and answer current",
-     "Push current index after resolving smaller elements",
-     "Pseudocode: for i, while stack not empty and a[stack.top]<a[i] ans[pop]=a[i]; push i",
-     "Each element pushed/popped once: O(n) time, O(n) space",
-     "Variants: next smaller, previous greater, largest rectangle in histogram"
+     "Next greater element: keep a decreasing stack; when a bigger value arrives, it is the answer for popped smaller elements",
+     "Next smaller element uses an increasing stack, with the comparison reversed",
+     "Store indices to answer distance questions such as daily temperatures or stock span",
+     "Strict versus non-strict comparison decides how equal elements are treated; choose based on the problem",
+     "Applications: next greater or smaller element, largest rectangle in histogram, trapping rain water"
     ],
-    "code": "public class Main {\n  public static void main(String[] args) {\n    int[] a={4,5,2,25}; int[] ans=new int[a.length];\n    java.util.ArrayDeque<Integer> st=new java.util.ArrayDeque<>();\n    for(int i=0;i<a.length;i++){\n      while(!st.isEmpty() && a[st.peek()]<a[i]) ans[st.pop()]=a[i];\n      st.push(i);\n    }\n    while(!st.isEmpty()) ans[st.pop()]=-1;\n    for(int x:ans) System.out.print(x+\" \");\n  }\n}",
-    "output": "Dry run: 5 is next greater for 4; 25 for 5 and 2; none for 25. Output: 5 25 25 -1. Time O(n), space O(n).",
-    "exercise": "Find the next smaller element for each element, and the largest rectangle area in a histogram.",
-    "mistake": "Storing values instead of indices when positions or distances are needed, and using < vs <= wrongly with duplicates.",
+    "code": "int[] a = {2, 1, 5, 3};\nint[] ans = new int[a.length];\nDeque<Integer> st = new ArrayDeque<>(); // indices, decreasing values\nfor (int i = 0; i < a.length; i++) {\n  while (!st.isEmpty() && a[st.peek()] < a[i]) ans[st.pop()] = a[i];\n  st.push(i);\n}\nwhile (!st.isEmpty()) ans[st.pop()] = -1;",
+    "output": "Next greater elements of [2, 1, 5, 3] are [5, 5, -1, -1]. Time O(n), space O(n) for the stack.",
+    "exercise": "Find the previous smaller element for every position in [4, 5, 2, 10, 8] using an increasing stack.",
+    "mistake": "Claiming O(n^2) because of the inner while loop, or storing values when the question asks for distances between indices.",
     "interview": {
-     "q": "What is the time complexity of next greater element with a monotonic stack and why?",
-     "a": "O(n), because each element is pushed once and popped at most once across the whole scan."
+     "q": "Practice (interview-style): Why is a monotonic stack solution O(n) despite a nested loop?",
+     "a": "Each index is pushed exactly once and popped at most once, so the total number of stack operations across the whole run is O(n)."
+    }
+   },
+   {
+    "title": "Monotonic queue",
+    "definition": "A monotonic queue is a deque that keeps candidates for the maximum or minimum of a sliding window in order. When a new element arrives, smaller elements at the back are removed because the new element is both bigger and stays in the window longer. Elements that slide out of the window are removed from the front. The front of the deque is always the current window maximum, giving O(n) total time.",
+    "points": [
+     "Use a deque of indices whose values are decreasing for window maximum, increasing for window minimum",
+     "Before pushing index i, pop from the back while the back value is less than or equal to a[i]",
+     "Pop from the front when the front index is outside the window, that is index <= i - k",
+     "Each index enters and leaves the deque at most once, so total time is O(n)",
+     "Classic use: maximum or minimum of every subarray of fixed size k"
+    ],
+    "code": "int[] a = {1, 3, -1, -3, 5}; int k = 3;\nDeque<Integer> dq = new ArrayDeque<>(); // indices, decreasing values\nfor (int i = 0; i < a.length; i++) {\n  while (!dq.isEmpty() && dq.peekFirst() <= i - k) dq.pollFirst();\n  while (!dq.isEmpty() && a[dq.peekLast()] <= a[i]) dq.pollLast();\n  dq.offerLast(i);\n  if (i >= k - 1) System.out.print(a[dq.peekFirst()] + \" \");\n}",
+    "output": "Window maximums for k = 3 are 3, 3, 5. Time O(n), space O(k) for the deque.",
+    "exercise": "Find the minimum of every window of size 2 in [4, 2, 7, 1, 5] using a monotonic queue.",
+    "mistake": "Forgetting to remove the front index when it leaves the window, so an old maximum keeps being reported.",
+    "interview": {
+     "q": "Practice (interview-style): Why can smaller elements at the back be discarded when a bigger element arrives?",
+     "a": "The bigger element is larger and remains in the window at least as long, so the smaller older elements can never become the window maximum."
     }
    }
   ]
@@ -891,22 +986,41 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Stability and in-place sorting",
-    "definition": "A stable sort keeps equal elements in their original relative order, important when sorting records by one key after another, like sorting students by name then by class. An in-place sort uses only O(1) extra memory, rearranging within the array itself.",
+    "title": "Stability in sorting",
+    "definition": "A sorting algorithm is stable if elements with equal keys keep their original relative order after sorting. Stability matters when records are sorted by one field after another, such as sorting students by name and then by marks. Merge sort, insertion sort and bubble sort are stable when implemented carefully. Quick sort, heap sort and selection sort are generally not stable because swaps can jump equal elements past each other.",
     "points": [
-     "Stable: bubble, insertion, merge, counting, radix, TimSort",
-     "Unstable: selection, quick, heap (standard versions)",
-     "Pseudocode idea: sort by secondary key first, then stable sort by primary key",
-     "In-place: bubble, selection, insertion, quick, heap; merge needs O(n)",
-     "Choose based on memory, stability need and worst-case guarantee"
+     "Equal keys keep input order in a stable sort; this is about equal elements, not about speed",
+     "Stable: merge sort, insertion sort, bubble sort, counting sort and radix sort with careful implementation",
+     "Not stable in standard form: quick sort, heap sort and selection sort",
+     "Multi-key sorting trick: sort by the least important key first using a stable sort, then by the next key",
+     "Stability can be forced by attaching the original index as a tie-breaker, at extra space cost"
     ],
-    "code": "public class Main {\n  public static void main(String[] args) {\n    String[][] s={{\"Asha\",\"B\"},{\"Ravi\",\"A\"},{\"Meena\",\"B\"},{\"Kiran\",\"A\"}};\n    java.util.Arrays.sort(s,(x,y)->x[1].compareTo(y[1])); // stable for objects\n    for(String[] r:s) System.out.println(r[0]+\" class \"+r[1]);\n  }\n}",
-    "output": "Output: Ravi A, Kiran A, Asha B, Meena B. Within each class original order is kept because object sort is stable. Time O(n log n).",
-    "exercise": "Sort employees by department then salary using two stable sorts in the correct order.",
-    "mistake": "Assuming Arrays.sort is always stable; for primitive arrays it is quicksort and stability is meaningless but order of equals is not guaranteed for objects only via TimSort.",
+    "code": "// records: (name, marks) already sorted by name\n// A 80, B 70, C 80  -> stable sort by marks:\n// B 70, A 80, C 80   (A stays before C, as in input)\n// an unstable sort might give B 70, C 80, A 80",
+    "output": "With a stable sort, A remains before C because both have 80 marks and A came first. The output order of equal keys matches the input order.",
+    "exercise": "Sort pairs (city, age) first by age and then stably by city, and check that ages stay ordered inside each city.",
+    "mistake": "Calling a sort stable just because it gives sorted output; stability is specifically about the order of equal elements.",
     "interview": {
-     "q": "Give an example where stability matters.",
-     "a": "Sorting a table by city after sorting by name: stable city sort keeps names alphabetical inside each city."
+     "q": "Practice (interview-style): Why does radix sort need a stable sort in each digit pass?",
+     "a": "Each pass sorts by one digit while preserving the order created by previous lower-digit passes; without stability that earlier ordering would be destroyed."
+    }
+   },
+   {
+    "title": "In-place sorting",
+    "definition": "An in-place sorting algorithm rearranges elements inside the original array using only O(1) extra memory, apart from a few variables. Bubble sort, selection sort, insertion sort and heap sort are in-place. Quick sort is usually called in-place even though its recursion stack uses O(log n) average extra space. Merge sort is not in-place in its standard form because merging needs an auxiliary array of size O(n).",
+    "points": [
+     "In-place means O(1) auxiliary space; the input array itself does not count as extra",
+     "In-place: bubble, selection, insertion and heap sort; quick sort except for its call stack",
+     "Not in-place: standard merge sort O(n), counting sort O(n + k), radix sort O(n + k)",
+     "In-place does not mean stable: heap sort and selection sort are in-place but unstable",
+     "Choose in-place sorting when memory is tight, but check the time complexity trade-off"
+    ],
+    "code": "// selection sort: in-place, O(1) extra space\nfor (int i = 0; i < a.length - 1; i++) {\n  int min = i;\n  for (int j = i + 1; j < a.length; j++)\n    if (a[j] < a[min]) min = j;\n  int t = a[i]; a[i] = a[min]; a[min] = t;  // swap inside array\n}",
+    "output": "Sorting [5, 2, 4, 1] gives [1, 2, 4, 5] using only a few variables. Time O(n^2), extra space O(1).",
+    "exercise": "Classify bubble sort, merge sort, heap sort and counting sort as in-place or not, with the extra space of each.",
+    "mistake": "Saying quick sort uses O(1) space without mentioning recursion stack, or calling merge sort in-place because it sorts the same array eventually.",
+    "interview": {
+     "q": "Practice (interview-style): Is heap sort stable and in-place?",
+     "a": "Heap sort is in-place with O(1) extra space and O(n log n) time, but it is not stable because heap swaps can reorder equal elements."
     }
    }
   ]
@@ -1366,22 +1480,41 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Dijkstra and Bellman-Ford",
-    "definition": "Dijkstra greedily finalises the closest unsettled vertex using a priority queue, valid only with non-negative weights, like expanding a frontier of known shortest travel times. Bellman-Ford relaxes all edges V-1 times, tolerating negative weights and detecting negative cycles, at higher cost.",
+    "title": "Dijkstra's algorithm",
+    "definition": "Dijkstra's algorithm finds the shortest distance from one source to every node in a graph with non-negative edge weights. It repeatedly picks the unvisited node with the smallest known distance and relaxes its outgoing edges, meaning it checks whether going through this node gives neighbours a shorter path. A min-heap makes picking the smallest distance fast. Once a node is taken out of the heap with its smallest distance, that distance is final.",
     "points": [
-     "Dijkstra pseudocode: dist[src]=0; pq; poll min; relax neighbours",
-     "Bellman-Ford pseudocode: repeat V-1 times relax every edge; one more pass detects negative cycle",
-     "Dijkstra O((V+E) log V); Bellman-Ford O(VE); space O(V)",
-     "Skip stale priority queue entries whose distance exceeds recorded dist",
-     "Uses: maps routing (Dijkstra), currency arbitrage detection (negative cycle)"
+     "Works only when all edge weights are non-negative; negative edges can break the greedy choice",
+     "Relaxation: if dist[u] + w < dist[v], update dist[v] and push v into the heap",
+     "With a binary heap the time is O((V + E) log V) and space is O(V + E)",
+     "Skip stale heap entries whose stored distance is larger than the current dist value",
+     "Used in maps and routing where road lengths or travel times are never negative"
     ],
-    "code": "public class Main {\n  public static void main(String[] args){\n    int V=4; java.util.List<int[]>[] adj=new java.util.ArrayList[V];\n    for(int i=0;i<V;i++) adj[i]=new java.util.ArrayList<>();\n    int[][] edges={{0,1,1},{0,2,4},{1,2,2},{1,3,5},{2,3,1}};\n    for(int[] e:edges){adj[e[0]].add(new int[]{e[1],e[2]}); adj[e[1]].add(new int[]{e[0],e[2]});}\n    int[] dist=new int[V]; java.util.Arrays.fill(dist,Integer.MAX_VALUE); dist[0]=0;\n    java.util.PriorityQueue<int[]> pq=new java.util.PriorityQueue<>((a,b)->a[1]-b[1]);\n    pq.offer(new int[]{0,0});\n    while(!pq.isEmpty()){int[] cur=pq.poll(); int u=cur[0]; if(cur[1]>dist[u])continue;\n      for(int[] e:adj[u]) if(dist[u]+e[1]<dist[e[0]]){dist[e[0]]=dist[u]+e[1]; pq.offer(new int[]{e[0],dist[e[0]]});}}\n    System.out.println(java.util.Arrays.toString(dist));\n  }\n}",
-    "output": "Dry run: 0->1 =1, 0->1->2=3, then 2->3 gives 4. Output: [0, 1, 3, 4]. Time O((V+E) log V), space O(V+E).",
-    "exercise": "Implement Bellman-Ford on a graph with a negative edge and test negative-cycle detection.",
-    "mistake": "Marking nodes visited permanently in Dijkstra while still allowing better paths via negative edges; algorithm assumption broken.",
+    "code": "// edges: 0->1 (4), 0->2 (1), 2->1 (2), 1->3 (1), 2->3 (5)\n// dist starts [0, INF, INF, INF]\n// pop 0: dist = [0, 4, 1, INF]\n// pop 2: dist = [0, 3, 1, 6]\n// pop 1: dist = [0, 3, 1, 4]\n// pop 3: done",
+    "output": "Shortest distances from node 0 are [0, 3, 1, 4], with path 0 -> 2 -> 1 -> 3 costing 4. Time O((V + E) log V).",
+    "exercise": "Run Dijkstra by hand on a 5-node graph where the direct edge from the source is not part of the shortest path.",
+    "mistake": "Using Dijkstra on a graph with negative edge weights, or marking a node visited when it is pushed instead of when it is popped with the smallest distance.",
     "interview": {
-     "q": "Why does Dijkstra fail with negative edges?",
-     "a": "It finalises the smallest tentative distance assuming no later path can improve it; a negative edge could, invalidating finalisation."
+     "q": "Practice (interview-style): Why does Dijkstra fail with negative edge weights?",
+     "a": "A node removed from the heap is assumed final, but a later path through a negative edge could still give it a smaller distance, so the greedy choice is unsafe."
+    }
+   },
+   {
+    "title": "Bellman-Ford algorithm",
+    "definition": "The Bellman-Ford algorithm finds shortest paths from one source even when some edge weights are negative, as long as no negative cycle is reachable. It relaxes every edge V-1 times, because a shortest simple path uses at most V-1 edges. One extra round of relaxation detects a negative cycle: if any distance still improves, such a cycle exists. It is slower than Dijkstra but more general.",
+    "points": [
+     "Relax all E edges, repeat V-1 times; after round i, paths using up to i edges are correct",
+     "Time is O(V x E) and space is O(V) for distances, plus the edge list",
+     "A V-th round that still relaxes an edge proves a reachable negative cycle",
+     "Handles negative edges, unlike Dijkstra, but not negative cycles reachable from the source",
+     "Used where negative weights appear, such as currency exchange arbitrage detection"
+    ],
+    "code": "// edges: 0->1 (4), 0->2 (5), 1->2 (-3), 2->3 (2)\n// dist start [0, INF, INF, INF]\n// round 1 relaxations give dist [0, 4, 1, 3]\n// further rounds change nothing",
+    "output": "Shortest distances from 0 are [0, 4, 1, 3] using the negative edge 1 -> 2. Time O(V x E); no distance improves in the extra round, so there is no negative cycle.",
+    "exercise": "Add an edge 3 -> 1 with weight -5 to the example and show how the extra round detects the negative cycle.",
+    "mistake": "Stopping after one pass over the edges, or reporting shortest paths when a negative cycle makes distances decrease forever.",
+    "interview": {
+     "q": "Practice (interview-style): Why are exactly V-1 relaxation rounds enough?",
+     "a": "A shortest path without cycles has at most V-1 edges, and each round extends correct paths by at least one more edge, so V-1 rounds cover every simple path."
     }
    },
    {
@@ -1404,22 +1537,41 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Prim's and Kruskal's algorithms",
-    "definition": "Prim grows one tree from a start vertex, always adding the cheapest edge leaving the tree, using a priority queue. Kruskal sorts all edges and adds each that connects different components, using Union-Find. Prim suits dense graphs, Kruskal sparse edge lists.",
+    "title": "Prim's algorithm",
+    "definition": "Prim's algorithm builds a minimum spanning tree by growing one tree from a starting node. At each step it adds the cheapest edge that connects a node inside the tree to a node outside it. A min-heap stores candidate edges so the cheapest crossing edge is found quickly. It works on connected, undirected, weighted graphs and suits dense graphs well.",
     "points": [
-     "Prim pseudocode: pq of edges from tree; poll cheapest to unvisited node, add it",
-     "Kruskal pseudocode: sort edges; union endpoints if in different sets",
-     "Prim O(E log V) with binary heap, O(V^2) simple dense version",
-     "Kruskal O(E log E) dominated by sorting",
-     "Both rely on the cut property for correctness"
+     "Start anywhere; repeatedly add the minimum-weight edge crossing from the tree to outside",
+     "Use a priority queue of edges or of best distance to each outside node, with lazy deletion of stale entries",
+     "Time is O(E log V) with a binary heap and space is O(V + E)",
+     "The tree always stays connected, unlike Kruskal which grows a forest",
+     "If the graph is disconnected, Prim produces a minimum spanning forest by restarting at each component"
     ],
-    "code": "public class Main {\n  public static void main(String[] args){\n    int V=4; java.util.List<int[]>[] adj=new java.util.ArrayList[V];\n    for(int i=0;i<V;i++) adj[i]=new java.util.ArrayList<>();\n    int[][] edges={{0,1,1},{0,2,4},{1,2,2},{1,3,5},{2,3,3}};\n    for(int[] e:edges){adj[e[0]].add(new int[]{e[1],e[2]});adj[e[1]].add(new int[]{e[0],e[2]});}\n    boolean[] in=new boolean[V]; int total=0,count=0;\n    java.util.PriorityQueue<int[]> pq=new java.util.PriorityQueue<>((a,b)->a[1]-b[1]);\n    pq.offer(new int[]{0,0});\n    while(!pq.isEmpty()&&count<V){int[] cur=pq.poll();int u=cur[0];if(in[u])continue;\n      in[u]=true;total+=cur[1];count++;\n      for(int[] e:adj[u]) if(!in[e[0]]) pq.offer(e);}\n    System.out.println(\"Prim MST weight = \"+total);\n  }\n}",
-    "output": "Dry run: adds 0 (0), 1 (1), 2 (2), 3 (3). Output: Prim MST weight = 6. Time O(E log V), space O(V+E).",
-    "exercise": "Implement Kruskal with Union-Find and compare its chosen edges with Prim on the same graph.",
-    "mistake": "In Prim, adding edge weights of already-visited nodes from stale queue entries; always check visited before counting.",
+    "code": "// edges: 0-1 (2), 0-2 (3), 1-2 (1), 1-3 (4), 2-3 (5)\n// start {0}: cheapest crossing 0-1 (2) -> tree {0,1}\n// cheapest crossing 1-2 (1) -> tree {0,1,2}\n// cheapest crossing 1-3 (4) -> tree {0,1,2,3}",
+    "output": "MST edges are 0-1, 1-2 and 1-3 with total weight 2 + 1 + 4 = 7. Time O(E log V).",
+    "exercise": "Run Prim's algorithm starting from a different node on the same graph and confirm the total MST weight is unchanged.",
+    "mistake": "Adding the cheapest edge overall even when both ends are already in the tree, which creates a cycle instead of growing the tree.",
     "interview": {
-     "q": "Prim vs Kruskal: which for dense graphs?",
-     "a": "Prim with adjacency matrix O(V^2) avoids sorting E edges when E approaches V^2; Kruskal suits sparse graphs."
+     "q": "Practice (interview-style): Why does adding the cheapest crossing edge keep the tree minimum?",
+     "a": "By the cut property, the minimum-weight edge crossing any cut belongs to some minimum spanning tree, and Prim always adds exactly that edge for the cut between tree and rest."
+    }
+   },
+   {
+    "title": "Kruskal's algorithm",
+    "definition": "Kruskal's algorithm builds a minimum spanning tree by considering edges from cheapest to most expensive and adding an edge only if it does not form a cycle. A disjoint set union structure tracks which nodes are already connected, so cycle checking is almost O(1). The result grows as a forest that gradually merges into one tree. It suits sparse graphs and edge-list input.",
+    "points": [
+     "Sort all edges by weight: O(E log E), which dominates the total time",
+     "Add an edge if find(u) != find(v), then union the two sets; otherwise skip it",
+     "Stop after V-1 edges are added for a connected graph",
+     "DSU with path compression and union by rank makes each operation almost constant time",
+     "On a disconnected graph it naturally produces a minimum spanning forest"
+    ],
+    "code": "// edges sorted: 1-2 (1), 0-1 (2), 0-2 (3), 1-3 (4), 2-3 (5)\n// take 1-2, take 0-1, skip 0-2 (cycle), take 1-3 -> 3 edges, stop",
+    "output": "MST edges are 1-2, 0-1 and 1-3 with total weight 7, the same weight as Prim gives. Time O(E log E), space O(V + E).",
+    "exercise": "Run Kruskal on a graph where the two cheapest edges share a node and the third cheapest forms a cycle, and explain the skip.",
+    "mistake": "Forgetting to skip cycle-forming edges, or using Kruskal on a directed graph where spanning tree rules differ.",
+    "interview": {
+     "q": "Practice (interview-style): Prim or Kruskal for a dense graph given as an adjacency matrix?",
+     "a": "Prim with a simple array is O(V^2) without a heap, which beats sorting all E edges when E is close to V^2, so Prim is preferred for dense graphs."
     }
    }
   ]
@@ -1576,40 +1728,40 @@ window.CCC_COURSE_DSA = [
    },
    {
     "title": "Divide and conquer",
-    "definition": "Divide and conquer splits a problem into independent smaller parts, solves each recursively, and combines results. Merge sort and binary search are textbook cases; like splitting a big cleaning job among teams and combining finished rooms.",
+    "definition": "Divide and conquer solves a problem by splitting it into smaller subproblems of the same type, solving each recursively, and combining their answers. Merge sort, quick sort and binary search all follow this pattern, though binary search discards one half instead of solving both. The combine step and the number of subproblems decide the total cost, usually written as a recurrence. The method works best when subproblems are independent and combining is cheap.",
     "points": [
-     "Pseudocode: if small solve directly; split; solve halves; combine",
-     "Master Theorem analyses T(n)=aT(n/b)+f(n)",
-     "Combine step cost decides overall complexity",
-     "Independent subproblems distinguish it from DP overlapping ones",
-     "Uses: merge/quick sort, closest pair, Strassen, Karatsuba"
+     "Three steps: divide the input, conquer each part recursively, combine the partial answers",
+     "Merge sort: T(n) = 2T(n/2) + O(n), giving Θ(n log n)",
+     "Binary search: T(n) = T(n/2) + O(1), giving Θ(log n) because one half is discarded",
+     "Subproblems should be independent; overlapping subproblems call for dynamic programming instead",
+     "Recursion depth is usually O(log n) when the size halves, keeping stack space small"
     ],
-    "code": "public class Main {\n  static long power(long x,int n){ if(n==0)return 1;\n    long half=power(x,n/2);\n    return n%2==0? half*half : half*half*x; }\n  public static void main(String[] args){ System.out.println(\"2^10 = \"+power(2,10)); }\n}",
-    "output": "Dry run: halves 10->5->2->1->0, combining squares. Output: 2^10 = 1024. Time O(log n), stack O(log n).",
-    "exercise": "Find maximum subarray sum with divide and conquer and compare with Kadane O(n).",
-    "mistake": "Solving both halves but combining in O(n^2), silently ruining the expected complexity.",
+    "code": "static int binarySearch(int[] a, int lo, int hi, int key) {\n  if (lo > hi) return -1;\n  int mid = lo + (hi - lo) / 2;\n  if (a[mid] == key) return mid;\n  return key < a[mid] ? binarySearch(a, lo, mid - 1, key)\n                      : binarySearch(a, mid + 1, hi, key);\n}",
+    "output": "Searching 7 in [1, 3, 5, 7, 9]: mid value 5 is smaller, so search the right half and find 7 at index 3. Time O(log n), stack space O(log n).",
+    "exercise": "Write the recurrence for finding both minimum and maximum by divide and conquer and solve it.",
+    "mistake": "Splitting the problem but doing O(n) work at every level without reducing total work, or recomputing overlapping subproblems many times.",
     "interview": {
-     "q": "Divide and conquer vs DP?",
-     "a": "D&C subproblems are independent and solved once each; DP subproblems overlap, so results are stored and reused."
+     "q": "Practice (interview-style): How is divide and conquer different from dynamic programming?",
+     "a": "Divide and conquer subproblems are independent, while dynamic programming is used when subproblems overlap and their answers should be stored and reused."
     }
    },
    {
     "title": "Branch and bound",
-    "definition": "Branch and bound searches a solution tree like backtracking but also computes an optimistic bound for each branch, pruning branches that cannot beat the best solution found. It is used for optimisation problems such as travelling salesman and job assignment where exact answers are needed.",
+    "definition": "Branch and bound solves optimisation problems by exploring a tree of partial choices, called branches, while keeping a bound on the best answer any branch can still reach. If a branch's bound cannot beat the best complete answer found so far, the whole branch is pruned without exploring it. It is used for problems like the travelling salesman problem, job assignment and 0/1 knapsack when an exact answer is needed. Good bounds and a good first solution make pruning much stronger.",
     "points": [
-     "Branch: split into subproblems; bound: optimistic estimate of best possible",
-     "Prune if bound is worse than current best (incumbent)",
-     "Pseudocode TSP: DFS cities, lower bound = cost so far + min outgoing edges",
-     "Best-first search with priority queue often finds good solutions early",
-     "Worst case still exponential; good bounds make it practical"
+     "Branch: split the problem by fixing one choice, such as taking or skipping an item",
+     "Bound: an optimistic estimate, for example current value plus a fractional-knapsack estimate of the rest",
+     "Prune a node when its bound is no better than the best complete answer found",
+     "Search order matters: best-first search using a priority queue often finds strong answers early",
+     "Worst case is still exponential; pruning helps in practice but gives no polynomial guarantee"
     ],
-    "code": "public class Main {\n  static int[][] cost={{0,10,15},{10,0,20},{15,20,0}};\n  static int best=Integer.MAX_VALUE;\n  static void dfs(int city,boolean[] vis,int visited,int cur){\n    if(cur>=best) return; // bound prune\n    if(visited==3){ best=Math.min(best,cur+cost[city][0]); return; }\n    for(int n=0;n<3;n++) if(!vis[n]){vis[n]=true;dfs(n,vis,visited+1,cur+cost[city][n]);vis[n]=false;}\n  }\n  public static void main(String[] args){ boolean[] vis={true,false,false}; dfs(0,vis,1,0);\n    System.out.println(\"Best tour = \"+best); }\n}",
-    "output": "Dry run tours cost 45 both ways. Output: Best tour = 45. Worst O(n!) with pruning helping in practice, space O(n).",
-    "exercise": "Solve assignment of 3 workers to 3 jobs with branch and bound, printing pruned branches.",
-    "mistake": "Using a bound that is not truly optimistic, which can prune the optimal solution.",
+    "code": "// 0/1 knapsack, capacity 5\n// items (weight, value): A(2,6), B(3,7), C(4,9)\n// branch take A: bound allows B -> value 13, weight 5 (best = 13)\n// branch skip A, take C: value 9, remaining capacity 1\n// bound 9 + small fraction < 13 -> prune this branch",
+    "output": "Best value is 13 by taking A and B, and the skip-A branch is pruned by its bound. Worst-case time remains exponential in the number of items.",
+    "exercise": "Apply branch and bound by hand to a 4-item knapsack and mark which nodes your bound prunes.",
+    "mistake": "Using a bound that is not truly optimistic, which can prune the branch containing the real optimum and give a wrong answer.",
     "interview": {
-     "q": "Branch and bound vs backtracking?",
-     "a": "Backtracking prunes by feasibility constraints; branch and bound also prunes by optimality bound against best found solution."
+     "q": "Practice (interview-style): How is branch and bound different from backtracking?",
+     "a": "Backtracking prunes branches that violate constraints, while branch and bound prunes branches whose optimistic bound cannot beat the best solution found so far in an optimisation problem."
     }
    },
    {
@@ -1765,22 +1917,41 @@ window.CCC_COURSE_DSA = [
     }
    },
    {
-    "title": "Bridges and articulation points",
-    "definition": "A bridge is an edge whose removal disconnects the graph; an articulation point is a vertex whose removal does the same, like a single road or junction a whole town depends on. DFS discovery times and lowlink values find them in linear time.",
+    "title": "Bridges in a graph",
+    "definition": "A bridge is an edge whose removal increases the number of connected components of an undirected graph. In simple words, it is a road whose closure disconnects some place completely. Bridges are found with one DFS that records discovery time disc and the lowest discovery time reachable, called low. An edge u-v, where v is a DFS child of u, is a bridge when low[v] is greater than disc[u].",
     "points": [
-     "low[u] = earliest discovery reachable from subtree of u via one back edge",
-     "Edge u-v is bridge if low[v] > disc[u] (v child of u)",
-     "Pseudocode DFS: update low from children and back edges, test conditions",
-     "Articulation: root with 2+ DFS children, or low[child]>=disc[u] for non-root",
-     "Time O(V+E), space O(V)"
+     "disc[u] is the time DFS first visits u; low[u] is the smallest disc reachable from u using tree edges and one back edge",
+     "Edge u-v is a bridge if low[v] > disc[u], meaning v's side has no back edge to u or above",
+     "Time is O(V + E) with adjacency lists and space is O(V + E)",
+     "Edges inside a cycle are never bridges because the cycle gives an alternate route",
+     "Applications: finding critical links in networks and roads whose failure splits a region"
     ],
-    "code": "public class Main {\n  static java.util.List<java.util.List<Integer>> adj; static int[] disc,low; static int timer;\n  static void dfs(int u,int parent){ disc[u]=low[u]=++timer;\n    for(int v:adj.get(u)){ if(v==parent)continue;\n      if(disc[v]==0){dfs(v,u); low[u]=Math.min(low[u],low[v]);\n        if(low[v]>disc[u]) System.out.println(\"Bridge \"+u+\"-\"+v);}\n      else low[u]=Math.min(low[u],disc[v]); } }\n  public static void main(String[] args){\n    adj=java.util.List.of(java.util.List.of(1,2),java.util.List.of(0,2),java.util.List.of(0,1,3),java.util.List.of(2));\n    disc=new int[4]; low=new int[4]; dfs(0,-1); }\n}",
-    "output": "Output: Bridge 2-3, since triangle 0-1-2 has alternate paths but 3 hangs by one edge. Time O(V+E), space O(V).",
-    "exercise": "Find articulation points in the same network and explain which junction failure splits it.",
-    "mistake": "Treating parent edge as back edge in undirected DFS, corrupting low values; skip only the direct parent edge carefully with parallel edges in mind.",
+    "code": "// graph: 0-1, 1-2, 2-0 (triangle), 2-3\n// DFS from 0: disc = [0,1,2,3]\n// low[3] = 3 > disc[2] = 2  -> edge 2-3 is a bridge\n// triangle edges have back edges, so none is a bridge",
+    "output": "The only bridge is 2-3; removing it isolates node 3. Time O(V + E), space O(V + E).",
+    "exercise": "Find all bridges in a square cycle with one diagonal and one tail edge attached to a corner.",
+    "mistake": "Treating a back edge to the parent as a real back edge; the parent edge must be excluded when updating low, or no bridge is ever reported.",
     "interview": {
-     "q": "Bridge vs articulation point difference?",
-     "a": "Bridge is a critical edge; articulation point is a critical vertex whose removal increases components."
+     "q": "Practice (interview-style): What condition makes DFS tree edge u-v a bridge?",
+     "a": "low[v] > disc[u]: the subtree of v cannot reach u or any ancestor of u except through the edge u-v itself."
+    }
+   },
+   {
+    "title": "Articulation points",
+    "definition": "An articulation point, also called a cut vertex, is a node whose removal increases the number of connected components. It is a junction whose failure splits the network into separate parts. One DFS with disc and low values finds all such nodes. A non-root node u is an articulation point if it has a child v with low[v] >= disc[u], and the DFS root is one if it has more than one DFS child.",
+    "points": [
+     "Non-root rule: u is a cut vertex if some child v has low[v] >= disc[u]",
+     "Root rule: the DFS root is a cut vertex only if it has at least two DFS children",
+     "Note the greater-than-or-equal here, versus strictly greater for bridges",
+     "Time is O(V + E) and space is O(V + E) using adjacency lists",
+     "A leaf node is never an articulation point because removing it disconnects nothing else"
+    ],
+    "code": "// graph: 0-1, 1-2, 2-0 (triangle), 2-3, 3-4\n// removing 2 separates {0,1} from {3,4} -> articulation\n// removing 3 separates 4 -> articulation\n// removing 0, 1 or 4 keeps the rest connected",
+    "output": "Articulation points are 2 and 3. Time O(V + E), space O(V + E).",
+    "exercise": "Find articulation points in two triangles sharing exactly one common node, and explain why that node qualifies.",
+    "mistake": "Applying the non-root rule to the DFS root, or using the bridge condition with strict greater-than for cut vertices.",
+    "interview": {
+     "q": "Practice (interview-style): Why is the root rule different for articulation points?",
+     "a": "The root has no ancestors, so the low condition cannot apply; it separates the graph exactly when DFS reaches separate subtrees through different children."
     }
    },
    {

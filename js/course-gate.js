@@ -54,39 +54,60 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "Matrices and determinants",
-    "definition": "A matrix is a rectangular array of numbers, and its determinant is a single value defined only for square matrices. Determinant zero means the matrix is singular, its rows are dependent and it has no inverse. Properties such as det(AB)=det(A)det(B) and the effect of row operations are tested repeatedly.",
+    "title": "Matrices",
+    "definition": "A matrix is a rectangular arrangement of numbers in rows and columns, written as A with order m by n for m rows and n columns. Matrices represent systems of linear equations, transformations and data tables in a compact form. Addition and scalar multiplication act entry by entry, while matrix multiplication combines rows of the first matrix with columns of the second. Rank, inverse and transpose are the properties most often tested in GATE-style questions.",
     "points": [
-     "det(AB)=det(A)det(B); det(A transpose)=det(A); det(kA)=k^n det(A) for n x n",
-     "Swapping two rows changes sign; adding a multiple of one row to another keeps det unchanged",
-     "A inverse exists iff det(A) is not 0; A inverse = adj(A)/det(A)",
-     "For triangular matrix, det = product of diagonal entries"
+     "Order m x n means m rows and n columns; A[i][j] is the entry in row i, column j",
+     "Multiplication AB is defined only when columns of A equal rows of B, and AB is generally not equal to BA",
+     "Transpose A^T swaps rows and columns; a square matrix is symmetric if A^T = A",
+     "Rank is the number of linearly independent rows, equal to the number of independent columns",
+     "Inverse A^-1 exists only for a square matrix with non-zero determinant, and then A A^-1 = I"
     ],
-    "code": "A=[[2,1],[3,4]]\ndet(A)=2*4-1*3=5, non-zero so inverse exists.\nadj(A)=[[4,-1],[-3,2]]\nA inverse=(1/5)[[4,-1],[-3,2]]",
-    "output": "det(A)=5 and A inverse = [[0.8,-0.2],[-0.6,0.4]].",
-    "exercise": "Compute det of [[1,2,3],[0,4,5],[0,0,6]] using the triangular shortcut and verify by expansion.",
-    "mistake": "Using det(A+B)=det(A)+det(B), which is false. Determinant distributes over multiplication, not addition.",
+    "code": "A = [[1,2],[3,4]], B = [[5,6],[7,8]]\nAB row1: [1x5+2x7, 1x6+2x8] = [19, 22]\nAB row2: [3x5+4x7, 3x6+4x8] = [43, 50]\nBA row1: [5x1+6x3, 5x2+6x4] = [23, 34]  (different!)",
+    "output": "AB = [[19,22],[43,50]] while BA starts with [23,34], showing multiplication is not commutative. Rank of A is 2 because its rows are independent.",
+    "exercise": "Find the rank of [[1,2,3],[2,4,6],[1,1,1]] by row reduction and state whether its inverse exists.",
+    "mistake": "Multiplying matrices entry by entry like addition, or assuming AB = BA and cancelling matrices as if they were numbers.",
     "interview": {
-     "q": "Practice (GATE-style NAT): If A is 3x3 with det(A)=4, find det(2A).",
-     "a": "Answer 32. det(2A)=2^3 x det(A)=8x4=32."
+     "q": "Practice (GATE-style): If A is 3 x 4 and B is 4 x 2, what is the order of AB and of BA?",
+     "a": "AB is 3 x 2. BA is not defined because B has 2 columns but A has 3 rows."
+    }
+   },
+   {
+    "title": "Determinants",
+    "definition": "The determinant is a single number computed from a square matrix that tells whether the matrix is invertible and how it scales area or volume. For a 2 by 2 matrix [[a,b],[c,d]] the determinant is ad - bc. A zero determinant means the rows are linearly dependent and no inverse exists. Row operations change the determinant in fixed ways, which makes large determinants easier to compute.",
+    "points": [
+     "det [[a,b],[c,d]] = ad - bc; for 3 x 3 expand along any row with alternating signs",
+     "det(A) = 0 means A is singular: no inverse, and Ax = 0 has non-trivial solutions",
+     "Swapping two rows flips the sign; multiplying a row by k multiplies the determinant by k",
+     "Adding a multiple of one row to another leaves the determinant unchanged",
+     "det(AB) = det(A) det(B), det(A^T) = det(A), and det(kA) = k^n det(A) for an n by n matrix"
+    ],
+    "code": "A = [[2,3],[1,4]]\ndet(A) = 2x4 - 3x1 = 8 - 3 = 5\nSince det is not zero, A^-1 exists:\nA^-1 = (1/5) [[4,-3],[-1,2]]",
+    "output": "Determinant is 5, so A is invertible with inverse (1/5)[[4,-3],[-1,2]]. Checking A A^-1 gives the identity matrix.",
+    "exercise": "Compute the determinant of [[1,2,3],[0,4,5],[0,0,6]] using the triangular shortcut and verify by expansion.",
+    "mistake": "Writing det(A + B) = det(A) + det(B), which is false, or forgetting the sign change when rows are swapped.",
+    "interview": {
+     "q": "Practice (GATE-style): If A is 3 x 3 with det(A) = 4, what is det(2A)?",
+     "a": "Each of the 3 rows is multiplied by 2, so det(2A) = 2^3 x 4 = 32."
     }
    },
    {
     "title": "Eigenvalues and eigenvectors",
-    "definition": "An eigenvector of a square matrix A is a non-zero vector v that only gets scaled by A, written Av = lambda v, where lambda is the eigenvalue. Eigenvalues are roots of the characteristic equation det(A - lambda I)=0. Their sum equals the trace and their product equals the determinant, two fast checks in numerical questions.",
+    "definition": "An eigenvector of a square matrix A is a non-zero vector x whose direction does not change when A acts on it, so Ax equals a scalar multiple lambda times x. That scalar lambda is the eigenvalue belonging to x. Eigenvalues are found from the characteristic equation det(A - lambda I) = 0. They describe scaling along special directions and appear in stability, vibration and ranking problems.",
     "points": [
-     "Characteristic equation: det(A - lambda I)=0",
-     "Sum of eigenvalues = trace(A); product = det(A)",
-     "Eigenvalues of triangular matrix are its diagonal entries",
-     "Symmetric matrix has real eigenvalues and orthogonal eigenvectors"
+     "Ax = lambda x with x non-zero; lambda can be zero, negative or complex",
+     "Characteristic equation det(A - lambda I) = 0 gives a polynomial whose roots are the eigenvalues",
+     "Sum of eigenvalues equals the trace of A, and product of eigenvalues equals det(A)",
+     "For each lambda, eigenvectors come from solving (A - lambda I)x = 0",
+     "A symmetric real matrix has real eigenvalues and orthogonal eigenvectors for distinct eigenvalues"
     ],
-    "code": "A=[[2,1],[1,2]]\ndet(A-lambda I)=(2-lambda)^2-1=0\nlambda^2-4lambda+3=0, so lambda=1 or 3.\nCheck: sum=4=trace, product=3=det.",
-    "output": "Eigenvalues are 1 and 3; eigenvectors are (1,-1) for 1 and (1,1) for 3.",
-    "exercise": "Find eigenvalues of [[3,0],[0,-1]] and verify sum and product against trace and determinant.",
-    "mistake": "Accepting v=0 as an eigenvector. The zero vector satisfies Av=lambda v for every lambda, so it is excluded by definition.",
+    "code": "A = [[2,1],[1,2]]\ndet(A - lambda I) = (2-lambda)^2 - 1 = 0\nlambda = 3 or lambda = 1\nlambda=3: -x + y = 0  -> eigenvector [1,1]\nlambda=1: x + y = 0   -> eigenvector [1,-1]",
+    "output": "Eigenvalues are 3 and 1; check sum = 4 = trace and product = 3 = determinant. A stretches [1,1] by 3 and keeps [1,-1] the same length.",
+    "exercise": "Find eigenvalues and one eigenvector for each eigenvalue of [[4,0],[0,-1]] and verify with trace and determinant.",
+    "mistake": "Accepting the zero vector as an eigenvector, or reporting eigenvalues without checking that each eigenvector is non-zero.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): Eigenvalues of [[5,2],[0,5]] are? (A)5,5 (B)5,2 (C)2,2 (D)0,5",
-     "a": "Answer (A) 5,5. It is upper triangular, so eigenvalues are diagonal entries."
+     "q": "Practice (GATE-style): A 2 x 2 matrix has trace 7 and determinant 12. What are its eigenvalues?",
+     "a": "They are roots of lambda^2 - 7 lambda + 12 = 0, so lambda = 3 and lambda = 4."
     }
    },
    {
@@ -108,39 +129,79 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "Probability and statistics",
-    "definition": "Probability measures uncertainty, with Bayes theorem reversing conditional probability and random variables summarising outcomes numerically. Expectation is the long-run average, variance measures spread, and common distributions include binomial, Poisson, exponential and normal. GATE favours Bayes, independence, expectation of sums and distribution identification.",
+    "title": "Probability",
+    "definition": "Probability measures how likely an event is, as a number between 0 and 1. For equally likely outcomes it is the count of favourable outcomes divided by the total number of outcomes. Conditional probability updates this chance when extra information is known, and Bayes theorem reverses the conditioning. Independence means one event gives no information about the other, so their joint probability is the product of the separate probabilities.",
     "points": [
-     "P(A|B)=P(B|A)P(A)/P(B)  (Bayes theorem)",
-     "Independent events: P(A and B)=P(A)P(B)",
-     "E[X+Y]=E[X]+E[Y] always; Var(X+Y)=Var(X)+Var(Y) only if independent",
-     "Binomial mean=np, variance=np(1-p); Poisson mean=variance=lambda"
+     "P(A) is between 0 and 1, and P(not A) = 1 - P(A)",
+     "Conditional probability P(A|B) = P(A and B) / P(B), provided P(B) is not zero",
+     "Bayes theorem: P(A|B) = P(B|A) P(A) / P(B), used to update a prior with evidence",
+     "Independent events satisfy P(A and B) = P(A) P(B); mutually exclusive events satisfy P(A and B) = 0",
+     "Expectation of a random variable is the probability-weighted average of its values"
     ],
-    "code": "Bag: 3 red, 2 blue. Draw 2 without replacement.\nP(both red)=(3/5)(2/4)=6/20=0.3.\nExpected reds in 2 draws = 2 x (3/5)=1.2 by linearity.",
-    "output": "P(both red)=0.3; expected number of red balls = 1.2.",
-    "exercise": "A test is 99% accurate and disease rate is 1%. Use Bayes to find P(disease | positive) and explain the surprising result.",
-    "mistake": "Treating P(A|B) and P(B|A) as equal. Bayes questions are designed to punish exactly this swap.",
+    "code": "Bag: 3 red, 2 blue balls. Draw 2 without replacement.\nP(both red) = (3/5) x (2/4) = 6/20 = 0.3\nBayes check: P(red first | both red) = 1, as expected.",
+    "output": "Probability both balls are red is 0.3. The second factor uses 2 red out of 4 remaining because draws are without replacement.",
+    "exercise": "A test detects a disease with probability 0.9 when present and gives a false alarm with probability 0.05; the disease rate is 0.01. Use Bayes theorem to find the chance a positive result is real.",
+    "mistake": "Treating draws without replacement as independent, or confusing P(A|B) with P(B|A) in Bayes questions.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): A fair die is rolled. P(sum is even) for two dice is? (A)1/4 (B)1/3 (C)1/2 (D)2/3",
-     "a": "Answer (C) 1/2. 18 of 36 outcomes have even sum."
+     "q": "Practice (GATE-style): Two fair dice are rolled. What is the probability the sum is 7?",
+     "a": "Six of the 36 equally likely pairs sum to 7, so the probability is 6/36 = 1/6."
     }
    },
    {
-    "title": "Sets and relations",
-    "definition": "A set is a collection of distinct elements, and a relation on a set is a subset of its Cartesian product. Relations are classified by reflexivity, symmetry, antisymmetry and transitivity, giving equivalence relations and partial orders. Counting relations and checking properties on small sets are standard GATE patterns.",
+    "title": "Statistics",
+    "definition": "Statistics summarises data using measures such as mean, median, mode, variance and standard deviation. The mean is the arithmetic average, the median is the middle value after sorting, and the mode is the most frequent value. Variance measures average squared spread around the mean, and standard deviation is its square root in the original units. For random variables, the same ideas become expectation and Var(X) = E[X^2] - (E[X])^2.",
     "points": [
-     "Power set of an n-element set has 2^n elements",
-     "Relations from A (m elements) to B (n elements): 2^(mn)",
-     "Equivalence relation: reflexive + symmetric + transitive",
-     "Partial order: reflexive + antisymmetric + transitive"
+     "Mean is sensitive to outliers; median is robust and better for skewed data like incomes",
+     "Variance = average of squared deviations from the mean; standard deviation = square root of variance",
+     "Var(X) = E[X^2] - (E[X])^2 is the fastest formula for a discrete random variable",
+     "For a fair die, mean = 3.5 and variance = 35/12, about 2.92",
+     "Correlation measures linear association between two variables and always lies between -1 and 1"
     ],
-    "code": "A={1,2,3}, R={(1,1),(2,2),(3,3),(1,2),(2,1)}\nReflexive: yes. Symmetric: yes, (1,2) and (2,1) both present.\nTransitive: check (1,2),(2,1) gives (1,1) present; all chains hold.\nSo R is an equivalence relation with classes {1,2} and {3}.",
-    "output": "R is an equivalence relation; equivalence classes are {1,2} and {3}.",
-    "exercise": "On A={1,2,3,4}, test whether divisibility relation is a partial order, checking all three properties.",
-    "mistake": "Confusing symmetric with antisymmetric, or thinking a relation must be one of them. Many relations are neither.",
+    "code": "Data: 2, 4, 4, 6, 9\nMean = 25/5 = 5, median = 4, mode = 4\nSquared deviations: 9,1,1,1,16 -> sum 28\nVariance = 28/5 = 5.6, standard deviation = 2.37 approx",
+    "output": "Mean 5, median 4, mode 4, variance 5.6 and standard deviation about 2.37. The mean exceeds the median because 9 pulls it up.",
+    "exercise": "Compute mean, median and variance of 3, 7, 7, 2, 6 and say which average best represents the data.",
+    "mistake": "Forgetting to square deviations in variance, or dividing by n-1 when the question asks for population variance of given data.",
     "interview": {
-     "q": "Practice (GATE-style NAT): Number of reflexive relations on a 3-element set is?",
-     "a": "Answer 64. Diagonal 3 pairs forced in, remaining 9-3=6 pairs free: 2^6=64."
+     "q": "Practice (GATE-style): If E[X] = 4 and E[X^2] = 25, what is Var(X)?",
+     "a": "Var(X) = E[X^2] - (E[X])^2 = 25 - 16 = 9, so the standard deviation is 3."
+    }
+   },
+   {
+    "title": "Sets",
+    "definition": "A set is a well-defined collection of distinct objects, written with braces such as {1, 2, 3}. Order does not matter and repeated elements are counted once, so {1,2,2} is the same set as {2,1}. The power set of a set contains all its subsets and has 2^n elements when the set has n elements. Union, intersection, difference and complement combine sets, and counting problems use the inclusion-exclusion principle.",
+    "points": [
+     "A subset B of A, written B ⊆ A, means every element of B is in A; the empty set is a subset of every set",
+     "Power set size is 2^n for an n-element set, including the empty set and the set itself",
+     "|A union B| = |A| + |B| - |A intersection B| is inclusion-exclusion for two sets",
+     "De Morgan laws: complement of (A union B) = complement A intersection complement B, and vice versa",
+     "A set with n elements has 2^n subsets but only n elements; do not mix the two counts"
+    ],
+    "code": "A = {1,2,3}, B = {3,4}\nA union B = {1,2,3,4}, size 4\nA intersection B = {3}, size 1\nCheck: 3 + 2 - 1 = 4\nPower set of A has 2^3 = 8 subsets.",
+    "output": "Union size is 4 by inclusion-exclusion, and A has 8 subsets in total.",
+    "exercise": "In a class of 50, 30 study maths, 25 study physics and 10 study both. How many study neither?",
+    "mistake": "Counting a repeated element twice, or writing the number of subsets as n^2 instead of 2^n.",
+    "interview": {
+     "q": "Practice (GATE-style): How many proper subsets does a set with 5 elements have?",
+     "a": "Total subsets 2^5 = 32, excluding the set itself gives 31 proper subsets."
+    }
+   },
+   {
+    "title": "Relations",
+    "definition": "A relation on a set A is a set of ordered pairs from A x A, describing which elements are connected to which. Relations are classified by properties such as reflexive, symmetric, antisymmetric and transitive. An equivalence relation has reflexivity, symmetry and transitivity together and splits the set into equivalence classes. A partial order has reflexivity, antisymmetry and transitivity, as with the divides relation on positive integers.",
+    "points": [
+     "Reflexive: every (a,a) is present; symmetric: (a,b) present implies (b,a) present",
+     "Antisymmetric: (a,b) and (b,a) together force a = b; transitive: (a,b) and (b,c) imply (a,c)",
+     "Equivalence relation = reflexive + symmetric + transitive, for example same remainder modulo 3",
+     "Partial order = reflexive + antisymmetric + transitive, for example subset relation on a power set",
+     "Number of relations on an n-element set is 2^(n^2), since each of the n^2 pairs is in or out"
+    ],
+    "code": "A = {1,2,3}, R = {(1,1),(2,2),(3,3),(1,2),(2,1)}\nReflexive: yes. Symmetric: yes.\nTransitive: (1,2) and (2,1) need (1,1), present;\n(2,1) and (1,2) need (2,2), present. So equivalence.\nClasses: {1,2} and {3}.",
+    "output": "R is an equivalence relation with classes {1,2} and {3}.",
+    "exercise": "Check whether the divides relation on {1,2,3,4,6} is a partial order, property by property.",
+    "mistake": "Calling a relation symmetric just because it is reflexive, or forgetting that transitivity must be checked for every chain of pairs.",
+    "interview": {
+     "q": "Practice (GATE-style): How many reflexive relations are there on a set with 3 elements?",
+     "a": "The 3 diagonal pairs are forced in; the other 6 pairs are free, giving 2^6 = 64 reflexive relations."
     }
    },
    {
@@ -162,21 +223,41 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "Propositional and predicate logic",
-    "definition": "Propositional logic combines statements with AND, OR, NOT, implication and biconditional, evaluated by truth tables. Predicate logic adds quantifiers: for all and there exists, over a domain. GATE tests tautologies, equivalences like contrapositive, and translating English sentences with nested quantifiers correctly.",
+    "title": "Propositional logic",
+    "definition": "Propositional logic studies statements that are either true or false, combined with connectives such as AND, OR, NOT, implication and biconditional. A formula is a tautology if it is true under every assignment of truth values, and a contradiction if it is always false. Implication p -> q is false only when p is true and q is false. Truth tables and logical equivalences such as De Morgan laws are the main tools.",
     "points": [
-     "p -> q is false only when p true and q false; equivalent to (not p) or q",
-     "Contrapositive of p->q is (not q)->(not p), logically equivalent",
-     "De Morgan: not(p and q)=(not p) or (not q)",
-     "Negation swaps quantifiers: not(for all x P(x)) = exists x (not P(x))"
+     "Connectives: negation flips truth; AND needs both true; OR needs at least one true",
+     "p -> q is equivalent to (not p) OR q, and its contrapositive (not q) -> (not p) is equivalent to it",
+     "Converse q -> p and inverse (not p) -> (not q) are not equivalent to p -> q",
+     "De Morgan: not(p AND q) = (not p) OR (not q); not(p OR q) = (not p) AND (not q)",
+     "A tautology such as p OR (not p) is true in every row of its truth table"
     ],
-    "code": "Check: (p->q) equivalent to ((not q)->(not p))?\nCase p=T,q=F: LHS false; RHS: (not q)=T,(not p)=F so T->F=false. Match.\nOther three rows give true on both sides.\nHence they are equivalent (contrapositive).",
-    "output": "Implication and its contrapositive have identical truth tables.",
-    "exercise": "Write the negation of: For every student, there exists a book that the student has read.",
-    "mistake": "Reading p->q as its converse q->p. Only the contrapositive is equivalent; converse and inverse are not.",
+    "code": "Truth table for p -> q:\np=T, q=T : T\np=T, q=F : F   (only false row)\np=F, q=T : T\np=F, q=F : T",
+    "output": "Implication fails only in the true-to-false row, so a false premise makes the implication true regardless of the conclusion.",
+    "exercise": "Build the truth table for (p -> q) AND (q -> r) -> (p -> r) and state whether it is a tautology.",
+    "mistake": "Assuming p -> q and q -> p mean the same, or treating 'if' and 'only if' as identical in word problems.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): Which is a tautology? (A)p and not p (B)p or not p (C)p->not p (D)not p->p",
-     "a": "Answer (B). p or not p is true in every row."
+     "q": "Practice (GATE-style): Which formula is equivalent to not(p -> q)?",
+     "a": "p AND (not q), because implication fails exactly when p is true and q is false."
+    }
+   },
+   {
+    "title": "Predicate logic",
+    "definition": "Predicate logic extends propositional logic with variables, predicates and quantifiers, so it can express statements about objects and their properties. The universal quantifier, written for all x, says a property holds for every element of the domain. The existential quantifier, written there exists x, says it holds for at least one element. Negating a quantified statement swaps the quantifier and negates the inner predicate.",
+    "points": [
+     "P(x) is a predicate; it becomes a statement once x is given a value or bound by a quantifier",
+     "For all x P(x) is false if even one counterexample exists in the domain",
+     "There exists x P(x) is true if at least one element satisfies P",
+     "Negation rules: not(for all x P(x)) = there exists x not P(x), and not(there exists x P(x)) = for all x not P(x)",
+     "Quantifier order matters: for all x there exists y is weaker than there exists y for all x"
+    ],
+    "code": "Domain: integers. P(x): x > 0.\n\"For all x P(x)\" is false (counterexample x = -1).\n\"There exists x P(x)\" is true (witness x = 5).\nNegation of \"for all x, x > 0\" is \"there exists x, x <= 0\".",
+    "output": "Universal statement is false by counterexample, existential statement is true by witness, and negation swaps the quantifier.",
+    "exercise": "Translate 'Every student passed some exam' into predicate logic in two quantifier orders and explain the difference in meaning.",
+    "mistake": "Negating only the predicate but keeping the same quantifier, or ignoring the domain when judging truth.",
+    "interview": {
+     "q": "Practice (GATE-style): What is the negation of 'there exists x such that for all y, P(x,y)'?",
+     "a": "For all x, there exists y such that not P(x,y): each quantifier flips and the predicate is negated."
     }
    },
    {
@@ -434,21 +515,41 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "Counters and registers",
-    "definition": "Counters cycle through a sequence of states, synchronous when all flip-flops share one clock and asynchronous (ripple) when each clocks the next. Registers shift or store parallel data, and ring or Johnson counters use feedback. GATE tests modulus, flip-flop count, ripple delay and state sequences.",
+    "title": "Counters",
+    "definition": "A counter is a sequential circuit that cycles through a fixed sequence of states, usually counting clock pulses in binary. An n-bit counter has 2^n states, counting from 0 to 2^n - 1 before wrapping around. In a synchronous counter all flip-flops share the same clock, so it is faster and cleaner than a ripple counter where each flip-flop clocks the next. Counters are used in timers, frequency division and address generation.",
     "points": [
-     "Mod-n counter needs ceil(log2 n) flip-flops",
-     "Ripple counter max frequency limited by total propagation delay n x t_pd",
-     "Ring counter: n flip-flops, n states; Johnson: n flip-flops, 2n states",
-     "Shift register: serial-in serial-out delays data by n clocks"
+     "Mod-N counter cycles through N states; a mod-10 decade counter counts 0 to 9",
+     "n flip-flops give at most 2^n states, so mod-12 needs 4 flip-flops with 4 unused states",
+     "Synchronous counter: one common clock, all bits change together, less delay",
+     "Ripple (asynchronous) counter: output of one flip-flop clocks the next, delays add up",
+     "A counter with output frequency f divided by N acts as a frequency divider"
     ],
-    "code": "Design mod-10 (decade) counter.\nNeed ceil(log2 10)=4 flip-flops (16 states, use 10).\nCount 0..9 then reset to 0 using NAND of Q3 and Q1 (1010 detection) to clear.",
-    "output": "Decade counter uses 4 flip-flops, resetting after state 9.",
-    "exercise": "How many flip-flops for mod-60 counter, and what is max clock frequency if each flip-flop delay is 10 ns in ripple form?",
-    "mistake": "Assuming mod-n needs n flip-flops. It needs log2 n, rounded up.",
+    "code": "3-bit synchronous up counter states:\n000 -> 001 -> 010 -> 011 -> 100 -> 101 -> 110 -> 111 -> 000\nModulus = 8. With a 8 MHz clock, the MSB output\ncompletes one cycle per 8 clocks: 1 MHz.",
+    "output": "The counter cycles through 8 states and divides the clock frequency by 8 at the most significant bit.",
+    "exercise": "Design the state sequence of a mod-6 counter using 3 flip-flops and say which states are unused.",
+    "mistake": "Using n flip-flops for a mod-n counter; the correct need is the smallest n with 2^n at least the modulus.",
     "interview": {
-     "q": "Practice (GATE-style NAT): States in a 5-bit Johnson counter?",
-     "a": "Answer 10. Johnson counter gives 2n=10 states."
+     "q": "Practice (GATE-style): How many flip-flops are needed for a mod-20 counter?",
+     "a": "2^4 = 16 is too few and 2^5 = 32 is enough, so 5 flip-flops are needed."
+    }
+   },
+   {
+    "title": "Registers",
+    "definition": "A register is a group of flip-flops that stores a multi-bit binary word, with one flip-flop per bit. Shift registers move bits left or right on each clock, which supports serial transfer and multiplication or division by powers of two. The four types are serial-in serial-out, serial-in parallel-out, parallel-in serial-out and parallel-in parallel-out. Registers are the fastest storage inside the CPU and hold operands, addresses and status flags.",
+    "points": [
+     "One flip-flop stores one bit, so an 8-bit register uses 8 flip-flops",
+     "SISO, SIPO, PISO and PIPO describe how data enters and leaves the register",
+     "Shifting left by one multiplies an unsigned number by 2; shifting right divides by 2",
+     "A ring counter is a shift register whose output feeds back to its input",
+     "Loading n serial bits into an n-bit register takes n clock cycles"
+    ],
+    "code": "4-bit shift register, serial input 1,0,1,1 (first bit first):\nstart 0000\nafter 1: 1000 -> wait, shifting right with input at MSB:\nclock1: 1000, clock2: 0100, clock3: 1010, clock4: 1101",
+    "output": "After 4 clocks the register holds 1101, so 4 serial bits needed 4 clock cycles to load.",
+    "exercise": "Show the contents of a 5-bit left-shift register after loading 10110 serially, cycle by cycle.",
+    "mistake": "Confusing the number of flip-flops with the number of states; a register stores bits, a counter cycles through states.",
+    "interview": {
+     "q": "Practice (GATE-style): A 6-bit SIPO register receives serial data. How many clocks to load it fully and read parallel output?",
+     "a": "6 clock cycles load the 6 bits, after which all bits are available in parallel."
     }
    }
   ]
@@ -1034,39 +1135,60 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "Searching and sorting",
-    "definition": "Searching ranges from linear O(n) to binary O(log n) on sorted data, while sorting algorithms differ in comparisons, stability and extra space. Comparison sorting needs Omega(n log n), but counting/radix sort beat it using key structure. GATE tests traces, stability, pivot behaviour and lower bounds.",
+    "title": "Searching",
+    "definition": "Searching means finding whether a target value exists in a collection and, usually, where it is. Linear search checks elements one by one and works on any order, taking O(n) time. Binary search needs sorted data and halves the search range each step, taking O(log n) time. Hashing gives average O(1) lookup when a good hash function spreads keys evenly across buckets.",
     "points": [
-     "Binary search needs sorted array, O(log n)",
-     "Merge sort stable O(n log n), O(n) extra; quicksort average O(n log n), worst O(n^2)",
-     "Heap sort O(n log n) in-place, not stable",
-     "Counting sort O(n+k) when key range k small"
+     "Linear search: O(n) worst and average, O(1) best, no sorted order needed",
+     "Binary search: O(log n) comparisons on sorted data, with mid = lo + (hi - lo) / 2 to avoid overflow",
+     "Binary search variants find first or last occurrence by continuing after a match",
+     "Hash table search is average O(1) but worst O(n) with many collisions",
+     "Searching a balanced BST takes O(log n); an unbalanced BST can degrade to O(n)"
     ],
-    "code": "Binary search 23 in [5,9,14,23,31,40]:\nmid index2=14<23, search right half [23,31,40].\nmid=31>23, search [23], found at index3. 3 comparisons.",
-    "output": "Found 23 at index 3 in 3 comparisons.",
-    "exercise": "Trace one partition step of quicksort with last-element pivot on [7,2,9,4,3].",
-    "mistake": "Applying binary search to unsorted data or linked list expecting O(log n); linked list middle access is O(n).",
+    "code": "Sorted a = [2,5,8,12,16,23], search 12:\nlo=0 hi=5 mid=2 value 8 < 12 -> lo=3\nlo=3 hi=5 mid=4 value 16 > 12 -> hi=3\nlo=3 hi=3 mid=3 value 12 -> found at index 3",
+    "output": "Found 12 at index 3 in 3 comparisons; linear search would need 4. Binary search time is O(log n).",
+    "exercise": "Trace binary search for a missing value in a 10-element sorted array and count the comparisons.",
+    "mistake": "Running binary search on unsorted data, or updating lo and hi wrongly so the loop never ends.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): Which sort is stable? (A)Heap sort (B)Quick sort typical (C)Merge sort (D)Selection sort typical",
-     "a": "Answer (C) merge sort."
+     "q": "Practice (GATE-style): What is the maximum number of comparisons in binary search over 1000 sorted elements?",
+     "a": "About log2(1000), which is 10 comparisons in the worst case."
+    }
+   },
+   {
+    "title": "Sorting",
+    "definition": "Sorting arranges elements in increasing or decreasing order so later searching and processing become faster. Comparison sorts such as merge sort and quick sort cannot beat O(n log n) comparisons in the worst case. Non-comparison sorts like counting sort and radix sort can be faster when keys come from a small range. Stability, in-place behaviour and worst-case guarantees decide which sort fits a problem.",
+    "points": [
+     "Bubble, selection and insertion sort: O(n^2); insertion sort is fast on nearly sorted data",
+     "Merge sort: Θ(n log n) always, stable, but needs O(n) extra space",
+     "Quick sort: O(n log n) average, O(n^2) worst, in-place apart from recursion stack",
+     "Heap sort: O(n log n) worst case and in-place, but not stable",
+     "Counting sort: O(n + k) for keys in range k; radix sort sorts digit by digit using a stable pass"
+    ],
+    "code": "a = [5,2,4,1] insertion sort:\ntake 2 -> [2,5,4,1]\ntake 4 -> [2,4,5,1]\ntake 1 -> [1,2,4,5]\nComparisons: 1 + 2 + 3 = 6 worst pattern here.",
+    "output": "Sorted array is [1,2,4,5]. Insertion sort time is O(n^2) worst case but O(n) on already sorted input.",
+    "exercise": "Sort [7,3,9,3,1] with merge sort showing each merge step, and note where stability keeps the two 3 values in order.",
+    "mistake": "Quoting only average complexity for quick sort in a worst-case question, or using counting sort when the key range is huge.",
+    "interview": {
+     "q": "Practice (GATE-style): Which sorting algorithm has O(n log n) worst case, is in-place, but is not stable?",
+     "a": "Heap sort: O(n log n) worst case, O(1) extra space, and heap swaps can reorder equal elements."
     }
    },
    {
     "title": "Divide and conquer",
-    "definition": "Divide and conquer splits problem into subproblems, solves recursively and combines results, as in merge sort, quicksort and binary search. Recurrences T(n)=aT(n/b)+f(n) are solved by Master theorem. GATE focuses on recurrence solving and recognising when combine step dominates.",
+    "definition": "Divide and conquer breaks a problem into smaller subproblems of the same kind, solves them recursively and combines the results. Merge sort, quick sort, binary search and Strassen matrix multiplication follow this pattern. The running time is written as a recurrence T(n) = aT(n/b) + f(n) and solved with the Master Theorem or a recursion tree. The method shines when subproblems are independent and the combine step is cheap.",
     "points": [
-     "Merge sort T(n)=2T(n/2)+O(n)=O(n log n)",
-     "Binary search T(n)=T(n/2)+O(1)=O(log n)",
-     "Karatsuba multiplication O(n^1.58) beats naive O(n^2)",
-     "Master theorem cases compare f(n) with n^(log_b a)"
+     "Divide, conquer recursively, combine: the combine cost f(n) often decides the final complexity",
+     "Merge sort T(n) = 2T(n/2) + Θ(n) gives Θ(n log n) by Master Theorem case 2",
+     "Binary search T(n) = T(n/2) + Θ(1) gives Θ(log n) by Master Theorem case 2",
+     "Quick sort splits by pivot position, so its recurrence depends on pivot quality",
+     "Overlapping subproblems are a sign to use dynamic programming instead"
     ],
-    "code": "T(n)=4T(n/2)+n. Here a=4,b=2, n^(log_2 4)=n^2.\nf(n)=n is polynomially smaller than n^2, case 1.\nT(n)=Theta(n^2).",
-    "output": "T(n)=Theta(n^2) by Master theorem case 1.",
-    "exercise": "Solve T(n)=2T(n/2)+n log n and state which Master case or why extended case needed.",
-    "mistake": "Applying Master theorem when subproblem sizes unequal like T(n)=T(n/3)+T(2n/3)+n without recursion tree.",
+    "code": "T(n) = 2T(n/2) + n\na=2, b=2, n^(log_b a) = n^1 = n\nf(n) = n matches n^(log_b a)\nMaster Theorem case 2: T(n) = Theta(n log n)",
+    "output": "The recurrence solves to Θ(n log n), matching merge sort. Each of the log n levels contributes Θ(n) combine work.",
+    "exercise": "Solve T(n) = 4T(n/2) + n using the Master Theorem and name the case used.",
+    "mistake": "Applying the Master Theorem when f(n) is not polynomially comparable, or forgetting the combine cost in the recurrence.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): T(n)=8T(n/2)+n^2 solves to? (A)Theta(n^2) (B)Theta(n^3) (C)Theta(n^2 log n) (D)Theta(n)",
-     "a": "Answer (B) Theta(n^3). n^(log_2 8)=n^3 dominates n^2."
+     "q": "Practice (GATE-style): What is the solution of T(n) = 3T(n/2) + n?",
+     "a": "n^(log2 3) is about n^1.585, which dominates f(n) = n, so by case 1, T(n) = Θ(n^(log2 3))."
     }
    },
    {
@@ -1271,20 +1393,21 @@ window.CCC_COURSE_GATE = [
    },
    {
     "title": "DFA and NFA",
-    "definition": "A DFA has exactly one transition per symbol per state, while an NFA may have many, none, or epsilon moves, accepting if any path accepts. Subset construction converts NFA to DFA with at most 2^n states. GATE tests conversion, state counts and equivalence.",
+    "definition": "A deterministic finite automaton, or DFA, has exactly one transition from each state on each input symbol, so the path for a string is unique. A non-deterministic finite automaton, or NFA, may have several transitions or none on a symbol, and may also use epsilon moves that consume no input. An NFA accepts a string if at least one of its possible paths ends in an accept state. DFAs and NFAs recognise exactly the same class of languages, the regular languages.",
     "points": [
-     "DFA deterministic; NFA nondeterministic choices plus epsilon",
-     "NFA to DFA subset construction: DFA state = set of NFA states",
-     "NFA and DFA accept exactly same class: regular languages",
-     "Epsilon closure: states reachable by epsilon moves"
+     "DFA: one transition per state-symbol pair, no epsilon moves, easy to simulate",
+     "NFA: zero, one or many transitions per symbol, epsilon moves allowed, easier to design",
+     "Subset construction converts an NFA with n states to a DFA with at most 2^n states",
+     "Both accept exactly the regular languages; neither can count like a^n b^n",
+     "Minimisation merges equivalent DFA states to get the smallest DFA for the language"
     ],
-    "code": "NFA for strings ending in 01 guesses position: start loops on 0,1, on 0 may go to q1, q1 on1 to final q2.\nSubset construction yields DFA states {q0},{q0,q1},{q0,q2} essentially 3 states.\nMatches minimum DFA for ending 01.",
-    "output": "NFA with guessing converts to 3-state DFA.",
-    "exercise": "Convert NFA accepting (a|b)*abb to DFA by subset construction, listing reachable subsets only.",
-    "mistake": "Claiming NFA more powerful than DFA. They are equivalent in language class, NFA only more succinct.",
+    "code": "Language: strings over {a,b} ending with 'ab'.\nNFA: start -a-> middle -b-> accept, with a self-loop\non start for a and b (guess where final 'ab' begins).\nDFA needs states for: nothing useful, seen 'a', seen 'ab'.",
+    "output": "The NFA guesses the start of the final 'ab' using non-determinism, while the DFA tracks the longest useful suffix in 3 states. Both accept the same language.",
+    "exercise": "Draw an NFA for strings containing '101' as a substring, then convert it to a DFA by subset construction.",
+    "mistake": "Saying NFAs are more powerful than DFAs; they are only more concise, since subset construction always gives an equivalent DFA.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): NFA with 4 states converts to DFA with at most? (A)4 (B)8 (C)16 (D)64",
-     "a": "Answer (C) 16 = 2^4 subsets."
+     "q": "Practice (GATE-style): An NFA has 5 states. What is the maximum number of states in an equivalent DFA from subset construction?",
+     "a": "At most 2^5 = 32 states, one for each subset of NFA states, though many are usually unreachable."
     }
    },
    {
@@ -1740,21 +1863,41 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "Paging and segmentation",
-    "definition": "Paging divides memory into fixed frames and process into pages, eliminating external fragmentation; segmentation divides by logical units with base-limit protection. Address translation uses page table or segment table. GATE computes page numbers, offsets, table sizes and TLB effective time.",
+    "title": "Paging",
+    "definition": "Paging divides a process's logical memory into fixed-size pages and physical memory into frames of the same size. A page table maps each page number to a frame number, so pages of one process can sit in scattered frames. This removes external fragmentation because any free frame can hold any page. The cost is internal fragmentation in the last page and extra memory for page tables, reduced by multi-level tables and a TLB cache.",
     "points": [
-     "Virtual address: page number + offset; offset size = log2 page size",
-     "Page table entries = virtual space / page size",
-     "Segmentation: segment number + offset, check limit",
-     "Multi-level paging saves memory for sparse address spaces"
+     "Logical address splits into page number and offset; offset size is log2 of page size",
+     "Page table entry holds frame number plus valid, protection and dirty bits",
+     "No external fragmentation; average internal fragmentation is half a page per process",
+     "TLB caches recent translations; effective access time depends on TLB hit ratio",
+     "Page fault occurs when the needed page is not in memory and must be loaded from disk"
     ],
-    "code": "Virtual address 32-bit, page size 4 KB=2^12.\nOffset 12 bits, page number 20 bits.\nPage table entries=2^20=1,048,576. At 4 bytes each, table 4 MB per process.",
-    "output": "Offset 12 bits, about 1M entries, 4 MB page table.",
-    "exercise": "Translate virtual address 8196 with page size 4096 and given frame mapping for page 2.",
-    "mistake": "Using page size in KB directly as offset bits. Convert to power of two first.",
+    "code": "Page size 4 KB = 2^12, so offset is 12 bits.\nLogical address 8196 = page 2, offset 4.\nIf page 2 maps to frame 5, physical address\n= 5 x 4096 + 4 = 20484.",
+    "output": "Page 2 offset 4 becomes frame 5 offset 4, physical address 20484. Only the page number is translated; the offset passes through unchanged.",
+    "exercise": "With 1 KB pages and a 16-bit logical address, split address 5000 into page number and offset.",
+    "mistake": "Mixing up page and frame: pages belong to logical memory, frames to physical memory, and they must be equal in size.",
     "interview": {
-     "q": "Practice (GATE-style NAT): Page size 8 KB, offset bits?",
-     "a": "Answer 13. 8 KB=2^13."
+     "q": "Practice (GATE-style): A system has 32-bit logical addresses and 4 KB pages. How many page table entries per process?",
+     "a": "Offset is 12 bits, leaving 20 bits for page number, so 2^20 entries in a single-level table."
+    }
+   },
+   {
+    "title": "Segmentation",
+    "definition": "Segmentation divides a process into logical segments such as code, data and stack, each of variable size and each with its own base and limit. A logical address is a segment number plus an offset, and hardware checks the offset against the segment limit for protection. Segments match the programmer's view of memory and can be shared or protected separately. The drawback is external fragmentation, because free holes may be too small for a new segment.",
+    "points": [
+     "Segment table entry holds base address and limit (length) of the segment",
+     "Address check: offset must be less than limit, otherwise a segmentation fault is raised",
+     "Variable segment sizes cause external fragmentation, unlike fixed-size paging",
+     "Segments suit sharing and protection: code can be read-only and shared between processes",
+     "Paged segmentation combines both: segments are divided into pages to avoid external fragmentation"
+    ],
+    "code": "Segment table: code base 1000 limit 400,\ndata base 5000 limit 300.\nAddress (data, 120): 120 < 300 OK,\nphysical = 5000 + 120 = 5120.\nAddress (code, 450): 450 >= 400 -> fault.",
+    "output": "Data offset 120 maps to physical 5120, while code offset 450 exceeds its limit and traps. The limit check gives protection paging alone does not.",
+    "exercise": "A process has segments of sizes 600, 200 and 900 with bases 0, 1000 and 2000. Translate (segment 2, offset 850) and (segment 1, offset 250).",
+    "mistake": "Forgetting the limit check, or claiming segmentation has internal fragmentation when its real problem is external fragmentation.",
+    "interview": {
+     "q": "Practice (GATE-style): Which fragmentation does segmentation suffer from and why?",
+     "a": "External fragmentation, because segments have variable sizes and free memory can split into holes too small for a segment."
     }
    },
    {
@@ -2104,21 +2247,41 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "OSI and TCP/IP models",
-    "definition": "OSI seven layers and TCP/IP four/five layers organise protocols by function, each layer adding header encapsulation. Devices operate at layers: hub physical, switch data link, router network. GATE maps protocols and devices to layers and counts encapsulation overhead.",
+    "title": "OSI model",
+    "definition": "The OSI model is a seven-layer reference model that describes how network communication is organised, from physical signals up to user applications. The layers are Physical, Data Link, Network, Transport, Session, Presentation and Application. Each layer serves the layer above and uses the layer below, adding its own header as data travels down. It is mainly a teaching and comparison framework, while real networks run the TCP/IP stack.",
     "points": [
-     "OSI: Physical, Data Link, Network, Transport, Session, Presentation, Application",
-     "TCP/IP: Link, Internet, Transport, Application",
-     "Encapsulation adds header at each layer going down",
-     "Router layer3, switch layer2, hub layer1"
+     "Layer order bottom to top: Physical, Data Link, Network, Transport, Session, Presentation, Application",
+     "Data Link handles frames and MAC addresses; Network handles packets and IP routing",
+     "Transport gives end-to-end delivery with ports, as in TCP and UDP",
+     "Session, Presentation and Application handle dialogue, data format or encryption, and user services",
+     "Encapsulation adds a header at each layer on sending and removes it on receiving"
     ],
-    "code": "HTTP data 1000 bytes, TCP header20, IP header20, Ethernet header/trailer18.\nFrame size=1000+20+20+18=1058 bytes.\nOverhead=58/1058=5.5 percent approx.",
-    "output": "Frame 1058 bytes, overhead about 5.5%.",
-    "exercise": "Map FTP, TCP, IP, Ethernet, DNS to OSI layers and justify each.",
-    "mistake": "Placing IP at transport layer. IP is network/internet layer; TCP/UDP transport.",
+    "code": "Sending an email (top to bottom):\nApplication: SMTP message\nTransport: add TCP header with ports -> segment\nNetwork: add IP header -> packet\nData Link: add MAC header/trailer -> frame\nPhysical: bits on the wire",
+    "output": "Each layer wraps the data from above with its own header, and the receiver unwraps in reverse order. The unit names change: segment, packet, frame, bits.",
+    "exercise": "Name the OSI layer for a switch, a router, a hub and an email client, with one reason each.",
+    "mistake": "Placing IP at the transport layer or TCP at the network layer; IP is layer 3 and TCP is layer 4.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): Switch operates mainly at OSI layer? (A)1 (B)2 (C)3 (D)7",
-     "a": "Answer (B) data link layer 2."
+     "q": "Practice (GATE-style): At which OSI layer does a router operate and what address does it use?",
+     "a": "A router operates at the Network layer (layer 3) and forwards packets using IP addresses."
+    }
+   },
+   {
+    "title": "TCP/IP model",
+    "definition": "The TCP/IP model is the practical layered model of the Internet, usually shown with four layers: Network Access, Internet, Transport and Application. The Internet layer uses IP for addressing and routing packets across networks. The Transport layer offers TCP for reliable ordered delivery and UDP for fast, simple delivery. The Application layer contains protocols such as HTTP, DNS, FTP and SMTP that programs use directly.",
+    "points": [
+     "Four layers: Network Access (link), Internet (IP), Transport (TCP/UDP), Application (HTTP, DNS)",
+     "OSI Session and Presentation functions are folded into the TCP/IP Application layer",
+     "IP is connectionless and best-effort; reliability, if needed, comes from TCP above it",
+     "Ports identify applications at the Transport layer, IP addresses identify hosts",
+     "It is a working protocol suite, not only a reference model like OSI"
+    ],
+    "code": "Web request layers:\nApplication: HTTP GET\nTransport: TCP segment, destination port 80 or 443\nInternet: IP packet to server address\nNetwork Access: Ethernet or Wi-Fi frame to next hop",
+    "output": "The HTTP data is carried inside a TCP segment, inside an IP packet, inside a link frame. Each layer adds the addressing it needs.",
+    "exercise": "Map DNS, TCP, IP and Ethernet to TCP/IP layers and give the addressing used at each layer.",
+    "mistake": "Saying TCP/IP has seven layers like OSI, or that IP guarantees delivery when it is best-effort.",
+    "interview": {
+     "q": "Practice (GATE-style): Which TCP/IP layer is responsible for routing packets between networks?",
+     "a": "The Internet layer, using IP addresses and routing tables."
     }
    },
    {
@@ -2140,21 +2303,41 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "Error detection and correction",
-    "definition": "Error detection uses parity, checksum and CRC; correction uses Hamming codes with redundant bits locating single-bit errors. CRC division by generator polynomial detects burst errors. GATE computes CRC remainder, Hamming distance and redundant bits needed.",
+    "title": "Error detection",
+    "definition": "Error detection adds redundant check bits so the receiver can tell that received data has been corrupted, even if it cannot fix it. Parity checks catch an odd number of bit flips, checksums add words together, and cyclic redundancy check, or CRC, divides the message by a generator polynomial. CRC is strong at detecting burst errors and is used in Ethernet and storage. Detected errors are handled by requesting retransmission, as in ARQ protocols.",
     "points": [
-     "Hamming distance d detects d-1 errors, corrects floor((d-1)/2)",
-     "Redundant bits r: 2^r >= m+r+1 for single error correction",
-     "CRC: append zeros, modulo-2 division, remainder is FCS",
-     "Checksum ones-complement sum detects many errors, weaker than CRC"
+     "Single parity bit detects any odd number of bit errors but misses even numbers",
+     "Checksum is simple and used in IP and UDP headers, but weaker than CRC",
+     "CRC: append remainder of polynomial division; receiver divides and expects zero remainder",
+     "Detection only reports the error; recovery needs retransmission or correction codes",
+     "Hamming distance between valid codewords decides how many errors can be detected"
     ],
-    "code": "Data 1101, generator 1011 (degree3). Append 000: 1101000.\nModulo-2 divide by 1011 gives remainder 001 (verify by XOR steps).\nTransmitted codeword 1101001.",
-    "output": "CRC remainder 001, codeword 1101001.",
-    "exercise": "Find redundant bits for 11-bit data Hamming code and positions of parity bits.",
-    "mistake": "Claiming CRC corrects errors. CRC detects; retransmission or FEC corrects.",
+    "code": "CRC example: data 1101, generator 1011 (degree 3)\nAppend 3 zeros: 1101000, divide by 1011\nRemainder = 001, transmit 1101001\nReceiver divides 1101001 by 1011 -> remainder 0, OK",
+    "output": "Transmitted codeword 1101001 divides exactly by the generator, so no error is detected. A flipped bit would leave a non-zero remainder.",
+    "exercise": "Compute the CRC remainder for data 1010 with generator 1101 and write the transmitted codeword.",
+    "mistake": "Claiming parity or CRC can correct errors; they only detect, unless combined with retransmission or extra redundancy.",
     "interview": {
-     "q": "Practice (GATE-style NAT): Minimum Hamming distance to correct 2 errors?",
-     "a": "Answer 5. Need d>=2t+1=5."
+     "q": "Practice (GATE-style): A code has minimum Hamming distance 4. How many bit errors can it detect?",
+     "a": "It can detect up to d - 1 = 3 bit errors."
+    }
+   },
+   {
+    "title": "Error correction",
+    "definition": "Error correction adds enough redundancy for the receiver to locate and fix corrupted bits without retransmission. Hamming codes place parity bits at power-of-two positions so the pattern of failed checks, called the syndrome, points to the wrong bit. A code with minimum Hamming distance d can correct up to floor of (d-1)/2 errors. Correction is vital where retransmission is costly or impossible, such as satellite links and memory systems.",
+    "points": [
+     "Hamming(7,4) carries 4 data bits with 3 parity bits and corrects any single-bit error",
+     "Parity bits sit at positions 1, 2, 4, 8 and each covers positions whose index has that bit set",
+     "Syndrome value equals the position of the single erroneous bit; zero means no error",
+     "To correct t errors need minimum distance at least 2t + 1",
+     "ECC memory and deep-space links use correction because resending is slow or impossible"
+    ],
+    "code": "Hamming(7,4): positions 1..7, parity at 1,2,4.\nData bits at 3,5,6,7 = 1,0,1,1.\nEven parity gives codeword 0 1 1 0 0 1 1 (positions 1-7).\nIf bit 5 flips, checks 1 and 4 fail: syndrome 101 = 5.",
+    "output": "The syndrome 101 in binary equals 5, identifying bit position 5 as the flipped bit to correct.",
+    "exercise": "Encode data 1011 in Hamming(7,4) with even parity, flip one bit, and decode using the syndrome.",
+    "mistake": "Using the detection formula for correction: distance d detects d-1 errors but corrects only floor of (d-1)/2.",
+    "interview": {
+     "q": "Practice (GATE-style): How many parity bits are needed to correct single errors in 16 data bits?",
+     "a": "Need r with 2^r >= 16 + r + 1; r = 5 works since 32 >= 22, so 5 parity bits."
     }
    },
    {
@@ -2194,21 +2377,41 @@ window.CCC_COURSE_GATE = [
     }
    },
    {
-    "title": "IPv4 and IPv6",
-    "definition": "IPv4 uses 32-bit addresses with header fields TTL, protocol, fragmentation; IPv6 uses 128-bit, simplified header, no broadcast, autoconfiguration and extension headers. Transition uses dual stack and tunnelling. GATE compares headers, address notation and fragmentation behaviour.",
+    "title": "IPv4",
+    "definition": "IPv4 is the original Internet Protocol version that identifies hosts with 32-bit addresses written as four decimal octets, such as 192.168.1.1. It provides about 4.3 billion addresses, which proved too few, so NAT and private address ranges stretch its use. An IPv4 header is at least 20 bytes and includes fields such as TTL, protocol and a header checksum. Addresses split into network and host parts using a subnet mask or CIDR prefix length.",
     "points": [
-     "IPv4 32-bit dotted decimal; IPv6 128-bit hex colon",
-     "IPv6 no header checksum, routers do not fragment",
-     "IPv4 fragmentation at routers, reassembly at destination",
-     "NAT maps private to public, breaks end-to-end principle"
+     "32-bit address in dotted decimal; total space is 2^32, about 4.3 billion addresses",
+     "Private ranges: 10.0.0.0/8, 172.16.0.0/12 and 192.168.0.0/16, used behind NAT",
+     "CIDR notation /24 means 24 network bits and 8 host bits, giving 256 addresses",
+     "Header minimum 20 bytes with TTL to stop packets looping forever",
+     "Usable hosts in a subnet are 2^h - 2, excluding network and broadcast addresses"
     ],
-    "code": "IPv6 address compress 2001:0db8:0000:0000:0000:ff00:0042:8329.\nLongest zero run compressed once: 2001:db8::ff00:42:8329.\nLeading zeros in groups dropped.",
-    "output": "Compressed form 2001:db8::ff00:42:8329.",
-    "exercise": "Compute IPv4 header checksum concept steps and state why IPv6 removed it.",
-    "mistake": "Compressing two separate zero runs with :: twice; ambiguous, allowed once.",
+    "code": "Network 192.168.1.0/24:\nnetwork address 192.168.1.0\nbroadcast 192.168.1.255\nusable hosts 192.168.1.1 to 192.168.1.254 = 254 hosts",
+    "output": "A /24 network has 256 addresses and 254 usable host addresses after removing network and broadcast.",
+    "exercise": "Split 10.0.0.0/24 into 4 equal subnets and list each network address and usable range.",
+    "mistake": "Counting 2^h usable hosts without subtracting network and broadcast, or treating NAT addresses as globally routable.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): IPv6 address size is? (A)32 bits (B)64 bits (C)128 bits (D)256 bits",
-     "a": "Answer (C) 128 bits."
+     "q": "Practice (GATE-style): How many usable host addresses does a /26 subnet provide?",
+     "a": "Host bits = 32 - 26 = 6, so usable hosts = 2^6 - 2 = 62."
+    }
+   },
+   {
+    "title": "IPv6",
+    "definition": "IPv6 is the successor to IPv4 that uses 128-bit addresses, giving an enormous address space that removes the need for NAT. Addresses are written as eight groups of hexadecimal digits separated by colons, with double colon compressing a run of zero groups. The fixed 40-byte header is simpler than IPv4, with no header checksum and no router fragmentation. IPv6 also builds in autoconfiguration so hosts can form addresses without a DHCP server.",
+    "points": [
+     "128-bit address in hexadecimal groups; address space is 2^128, effectively unlimited",
+     "Double colon :: replaces one run of zero groups, for example 2001:db8::1",
+     "Fixed 40-byte header, no checksum, extension headers carry optional features",
+     "Routers do not fragment; the source discovers path MTU and fragments if needed",
+     "SLAAC lets a host build its own address from the router prefix plus interface identifier"
+    ],
+    "code": "Full: 2001:0db8:0000:0000:0000:ff00:0042:8329\nCompressed: 2001:db8::ff00:42:8329\nLoopback address: ::1\nLink-local addresses start with fe80::",
+    "output": "Compression removes leading zeros and replaces the longest zero run with ::, giving 2001:db8::ff00:42:8329.",
+    "exercise": "Expand 2001:db8:85a3::8a2e:370:7334 into full eight-group form.",
+    "mistake": "Using :: twice in one address, which makes the expansion ambiguous, or expecting broadcast addresses in IPv6 where multicast is used instead.",
+    "interview": {
+     "q": "Practice (GATE-style): How many bits are in an IPv6 address and how is it normally written?",
+     "a": "128 bits, written as eight 16-bit hexadecimal groups separated by colons, with :: compression for zero runs."
     }
    },
    {
@@ -2231,20 +2434,21 @@ window.CCC_COURSE_GATE = [
    },
    {
     "title": "TCP and UDP",
-    "definition": "TCP gives reliable ordered byte stream with connection setup, flow control, congestion control and retransmission; UDP gives lightweight datagrams for DNS, streaming, gaming. Port numbers multiplex applications. GATE traces three-way handshake, sequence numbers and window calculations.",
+    "definition": "TCP and UDP are the two main transport protocols, but they make opposite trade-offs. TCP is connection-oriented and reliable: it numbers bytes, waits for acknowledgements, retransmits losses and delivers data in order with flow and congestion control. UDP is connectionless and unreliable: it sends independent datagrams with minimal header and no delivery promise. Choose TCP when correctness matters, such as web and email, and UDP when speed matters more, such as live streaming and DNS queries.",
     "points": [
-     "TCP handshake SYN, SYN-ACK, ACK; teardown FIN/ACK",
-     "Sequence numbers count bytes; ACK is next expected byte",
-     "UDP header 8 bytes; TCP header minimum 20 bytes",
-     "Flow control receiver window prevents sender overflow"
+     "TCP header is at least 20 bytes; UDP header is fixed at 8 bytes",
+     "TCP gives ordered, reliable byte stream; UDP preserves datagram boundaries",
+     "TCP uses sequence numbers, ACKs, retransmission, sliding window flow control and congestion control",
+     "UDP has no handshake, no retransmission and no congestion control, so lower delay",
+     "Well-known ports: HTTP 80 and HTTPS 443 on TCP, DNS 53 mainly on UDP"
     ],
-    "code": "Client sends 1000 bytes seq 5001-6000. Server ACK number?\nACK = next expected = 6001.\nIf server also sends data, its seq independent direction.",
-    "output": "ACK number 6001.",
-    "exercise": "Trace connection close with FIN sequence numbers consuming one sequence number each.",
-    "mistake": "Thinking UDP guarantees order because IP usually delivers. UDP offers no reliability/order.",
+    "code": "TCP three-way handshake:\nClient -> SYN\nServer -> SYN-ACK\nClient -> ACK\nThen data flows with sequence numbers and ACKs.\nUDP: send datagram directly, no handshake.",
+    "output": "TCP spends a handshake and ACK traffic to guarantee ordered delivery, while UDP sends immediately with an 8-byte header and no guarantees.",
+    "exercise": "For video calling, file download, online gaming and email, choose TCP or UDP and justify each choice in one line.",
+    "mistake": "Saying UDP is always faster for every task, or that TCP delivers messages with boundaries when it is a byte stream.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): DNS typically uses? (A)TCP only (B)UDP port 53 (C)ICMP (D)SMTP",
-     "a": "Answer (B) UDP port 53, TCP for large responses/zone transfer."
+     "q": "Practice (GATE-style): Which protocol would a live video stream prefer and why?",
+     "a": "UDP, because a late retransmitted frame is useless for live playback, so low delay matters more than perfect delivery."
     }
    },
    {
@@ -2465,38 +2669,40 @@ window.CCC_COURSE_GATE = [
    },
    {
     "title": "Revision and formula sheets",
-    "definition": "Revision converts learned material into exam recall through spaced repetition, formula sheets, error notebooks and active problem solving. One-page sheets per subject with conditions of formulas prevent misapplication. Final weeks shift from new topics to revision and mocks.",
+    "definition": "Revision turns studied topics into recallable knowledge through active practice rather than passive rereading. A formula sheet collects key results with the conditions for using them and one tiny worked example beside each formula. Short, repeated revision cycles, such as after one day, one week and one month, fight forgetting far better than one long session. An error notebook recording the trap and the correct method makes each mock test improve the next one.",
     "points": [
-     "Spaced revision: 1 day, 3 days, 1 week, 1 month",
-     "Formula sheet includes when formula applies and units",
-     "Error notebook records trap and correct method",
-     "Active recall: solve before reading notes"
+     "Active recall: solve or write from memory before checking notes",
+     "Each formula entry needs the formula, when it applies, units if any, and a mini example",
+     "Spaced revision at growing intervals beats one marathon reread",
+     "Error notebook: record the mistake type, the trap and the correct approach",
+     "Revise the sheet right before a topic mock, then update it with new mistakes after"
     ],
-    "code": "Cache formula sheet entry: AMAT=hit+miss rate x penalty; note penalty includes access time definition check.\nExample with numbers beside formula.\nRevise sheet before topic mock.",
-    "output": "Formula with condition and example prevents misuse.",
-    "exercise": "Make one-page formula sheet for OS scheduling and memory with two worked mini-examples.",
-    "mistake": "Copying entire notes as formula sheet; too long to revise quickly.",
+    "code": "Formula sheet entry example:\nAMAT = hit time + miss rate x miss penalty\nCondition: penalty measured as extra time beyond hit,\ncheck question wording. Example: 1 + 0.05 x 100 = 6 ns.\nRevise before cache mock test.",
+    "output": "A formula with its condition and example prevents misuse under exam pressure, unlike a bare formula copied from notes.",
+    "exercise": "Make a one-page formula sheet for OS scheduling and memory with two worked mini-examples and revise it after 1 day and 7 days.",
+    "mistake": "Copying entire notes into the sheet so it is too long to revise, or rereading passively without solving anything.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): Best revision method is? (A)Reread passively (B)Active recall solving (C)Highlight more (D)New topics only",
-     "a": "Answer (B) active recall."
+     "q": "Practice (GATE-style): Which revision method gives the strongest retention?",
+     "a": "Active recall with spaced repetition: retrieving answers from memory at growing intervals, checked against notes afterwards."
     }
    },
    {
     "title": "Accuracy and negative marking strategy",
-    "definition": "Accuracy strategy weighs expected value of guessing under negative marking: MCQ 1-mark penalty one-third, 2-mark penalty two-thirds in GATE pattern, NAT/MSQ no negative. Eliminating options raises expected value. Personal mock data should set attempt threshold.",
+    "definition": "Accuracy strategy decides which questions to attempt by weighing marks gained against negative marking risk. In the usual GATE pattern, a wrong 1-mark MCQ loses one-third mark and a wrong 2-mark MCQ loses two-thirds, while NAT and MSQ questions have no negative marking. The expected value of a guess is probability of being correct times marks, minus probability of being wrong times penalty. Eliminating options raises the probability and can turn a guess from break-even to profitable.",
     "points": [
-     "Expected value guess = p x marks - (1-p) x penalty",
-     "Random guess 4 options 1-mark: 0.25 -0.75/3=0 expected",
-     "Eliminate one option: p=1/3, EV positive for 1-mark",
-     "NAT/MSQ attempt all, no negative pattern"
+     "Expected value = p x marks - (1 - p) x penalty; attempt when it is clearly positive",
+     "Random guess among 4 options on 1-mark MCQ: 0.25 - 0.75/3 = 0, break-even on average",
+     "Eliminating one option makes p = 1/3 and expected value positive for a 1-mark MCQ",
+     "Attempt all NAT and MSQ questions since they carry no negative marking in the usual pattern",
+     "Track personal accuracy on confident versus guessed questions in mocks to set your threshold"
     ],
-    "code": "1-mark MCQ, eliminated 2 options, p=0.5.\nEV=0.5x1 -0.5x(1/3)=0.5-0.167=0.333 positive.\nAttempt worthwhile.",
-    "output": "Positive expected value 0.33, attempt the question.",
-    "exercise": "From last mock, compute accuracy on guessed vs confident questions and set personal threshold.",
-    "mistake": "Blind guessing all MCQ; expected value around zero with variance risk.",
+    "code": "1-mark MCQ, two options eliminated, p = 0.5:\nEV = 0.5 x 1 - 0.5 x (1/3) = 0.5 - 0.167 = 0.333\nPositive expected value, so attempting is worthwhile.\nRandom guess p = 0.25: EV = 0.25 - 0.25 = 0.",
+    "output": "After eliminating two options the expected gain is about +0.33 marks, while a blind guess averages zero with added variance.",
+    "exercise": "From your last mock, compute accuracy on guessed versus confident questions and set a personal attempt threshold for MCQs.",
+    "mistake": "Blindly guessing every MCQ for a zero expected gain with high variance, or leaving NAT questions blank despite no negative marking.",
     "interview": {
-     "q": "Practice (GATE-style MCQ): Random guess 1-mark MCQ expected value approx? (A)1 (B)0.5 (C)0 (D)-1",
-     "a": "Answer (C) about 0."
+     "q": "Practice (GATE-style): A 2-mark MCQ has penalty two-thirds. You eliminated two of four options. What is the expected value of guessing?",
+     "a": "p = 0.5, so EV = 0.5 x 2 - 0.5 x (2/3) = 1 - 1/3 = 2/3 mark, clearly positive."
     }
    }
   ]

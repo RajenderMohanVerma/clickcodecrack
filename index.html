@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ClickCodeCrack — Create a Website, Online Code Editor & Coding Courses in India</title>
-<meta name="description" content="Create a website directly in your browser with ClickCodeCrack: complete module-wise syllabus, tutorials and English notes with examples and exercises for HTML, CSS, JavaScript, Python, Java, React, Node.js, SQL, DSA and GATE CS (820 topics), plus an online code editor, live playground and beginner-friendly coding courses in India.">
+<meta name="description" content="Create a website directly in your browser with ClickCodeCrack: complete module-wise syllabus, tutorials and English notes with examples and exercises for HTML, CSS, JavaScript, Python, Java, React, Node.js, SQL, DSA and GATE CS (947 topics), plus an online code editor, live playground and beginner-friendly coding courses in India.">
 <meta name="keywords" content="free coding tutorials, coding notes, HTML syllabus, CSS notes, JavaScript tutorial, Python notes, Java tutorial, React notes, Node.js tutorial, SQL notes, DSA syllabus, GATE CS notes, create a website, online code editor, learn coding online, coding courses India, DSA course, web development course, placement preparation, GATE CS, full stack development, data science course, DevOps course, ClickCodeCrack">
 <meta name="author" content="ClickCodeCrack">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ClickCodeCrack">
-<link rel="stylesheet" href="/css/styles.css?v=12">
+<link rel="stylesheet" href="/css/styles.css?v=13">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"EducationalOrganization","name":"ClickCodeCrack","slogan":"Click Karo. Code Karo. Crack Karo.","url":"https://clickcodecrack.vercel.app/","logo":"https://clickcodecrack.vercel.app/public/icons/icon-512.png","description":"Live and self-paced coding courses: DSA, development, AI and data science, GATE, cloud and DevOps, placement preparation."}
 </script>
@@ -173,7 +173,7 @@
         <ul class="check-list"><li>Zero installation required</li><li>Beginner-friendly templates</li><li>CrackAI helps when you are stuck</li></ul></article>
       <article class="audience-card reveal"><span class="audience-icon">🎓</span><h3>Students &amp; Hobbyists</h3>
         <p>Course me seekha, playground me practice karo. Real projects banao aur portfolio strong karo.</p>
-        <ul class="check-list"><li>Daily LogicLagao practice</li><li>1,184 topics, 62 tutorial domains</li><li>Certificates for your resume</li></ul></article>
+        <ul class="check-list"><li>Daily LogicLagao practice</li><li>1,311 topics, 62 tutorial domains</li><li>Certificates for your resume</li></ul></article>
       <article class="audience-card reveal"><span class="audience-icon">🏫</span><h3>Teachers &amp; Schools</h3>
         <p>Har student ko ek jaisa coding environment — bina IT headache ke, kisi bhi device par.</p>
         <ul class="check-list"><li>Works on phone, tablet &amp; computer</li><li>Safe sandboxed playground</li><li>Ready templates for class projects</li></ul></article>
@@ -265,9 +265,16 @@
       <input type="search" id="tutorialSearch" placeholder="Search topics…" aria-label="Search Topics in This Domain" autocomplete="off">
       <button type="button" class="btn btn-outline" id="tutorialSearchClear">Clear</button>
     </div>
+    <div class="tutorial-toolbar reveal">
+      <button type="button" class="btn btn-primary syllabus-open-btn" id="syllabusOpenBtn" aria-haspopup="true" aria-expanded="false" aria-controls="tutorialSyllabus"><span aria-hidden="true">☰</span> Syllabus</button>
+      <span class="tutorial-current-label" id="tutorialCurrentLabel"></span>
+    </div>
+    <div class="tutorial-search-results" id="tutorialSearchResults" hidden></div>
     <div class="tutorial-layout reveal">
-      <aside class="tutorial-syllabus" aria-label="Syllabus">
+      <div class="syllabus-backdrop" id="syllabusBackdrop" hidden></div>
+      <aside class="tutorial-syllabus" id="tutorialSyllabus" aria-label="Syllabus" aria-hidden="true">
         <div class="tutorial-syllabus-head">
+          <button type="button" class="syllabus-close-btn" id="syllabusCloseBtn" aria-label="Close Syllabus">✕</button>
           <h3 id="tutorialDomainTitle">HTML Syllabus</h3>
           <p id="tutorialDomainDesc"></p>
           <div class="tutorial-progress" aria-label="Domain Progress">
@@ -397,7 +404,7 @@
   <div class="pg-hero-cta"><a class="btn btn-primary btn-lg" href="#/tutorials">🚀 Start Learning Free</a><a class="btn btn-ghost-light btn-lg" href="#/playground">💻 Try the Playground</a></div>
   <div class="pg-counters">
     <div><strong><span class="pg-counter" data-target="62">62</span></strong><span>Domains</span></div>
-    <div><strong><span class="pg-counter" data-target="1184">1,184</span></strong><span>Topics with Notes</span></div>
+    <div><strong><span class="pg-counter" data-target="1311">1,311</span></strong><span>Topics with Notes</span></div>
     <div><strong><span class="pg-counter" data-target="90">90</span></strong><span>Modules</span></div>
     <div><strong><span class="pg-counter" data-target="100">100</span>%</strong><span>Free Forever</span></div>
   </div>
@@ -414,7 +421,7 @@
 <div class="pg-sec-head"><span class="pg-eyebrow dark">📚 What You Can Learn</span><h3>62 domains, one clear path</h3>
 <p>Module-wise syllabus for the 10 main domains, plus 52 more tutorials — every topic has notes, an example with output, a practice exercise, a common mistake and an interview question.</p></div>
 <div class="pg-chips">
-  <a href="#/domain/html">🌐 HTML · 55 topics</a><a href="#/domain/css">🎨 CSS · 62 topics</a><a href="#/domain/javascript">⚡ JavaScript · 75 topics</a><a href="#/domain/python">🐍 Python · 82 topics</a><a href="#/domain/java">☕ Java · 85 topics</a><a href="#/domain/react">⚛️ React · 80 topics</a><a href="#/domain/node">🟢 Node.js · 84 topics</a><a href="#/domain/sql">🗄️ SQL &amp; DBMS · 86 topics</a><a href="#/domain/dsa">🧩 DSA · 91 topics</a><a href="#/domain/gate">🎯 GATE CS · 120 topics</a><a href="#/tutorials" class="pg-chip-all">View All 62 Domains →</a>
+  <a href="#/domain/html">🌐 HTML · 81 topics</a><a href="#/domain/css">🎨 CSS · 79 topics</a><a href="#/domain/javascript">⚡ JavaScript · 85 topics</a><a href="#/domain/python">🐍 Python · 98 topics</a><a href="#/domain/java">☕ Java · 97 topics</a><a href="#/domain/react">⚛️ React · 86 topics</a><a href="#/domain/node">🟢 Node.js · 88 topics</a><a href="#/domain/sql">🗄️ SQL &amp; DBMS · 103 topics</a><a href="#/domain/dsa">🧩 DSA · 100 topics</a><a href="#/domain/gate">🎯 GATE CS · 130 topics</a><a href="#/tutorials" class="pg-chip-all">View All 62 Domains →</a>
 </div>
 
 <div class="pg-sec-head"><span class="pg-eyebrow dark">🪜 How It Works</span><h3>From first click to confident coder</h3></div>
@@ -726,25 +733,25 @@
   </div>
 </noscript>
 
-<script src="/js/data.js?v=12"></script>
-<script src="/js/app.js?v=12"></script>
-<script src="/js/course-html.js?v=12"></script>
-<script src="/js/course-css.js?v=12"></script>
-<script src="/js/course-javascript.js?v=12"></script>
-<script src="/js/course-python.js?v=12"></script>
-<script src="/js/course-java.js?v=12"></script>
-<script src="/js/course-react.js?v=12"></script>
-<script src="/js/course-node.js?v=12"></script>
-<script src="/js/course-sql.js?v=12"></script>
-<script src="/js/course-dsa.js?v=12"></script>
-<script src="/js/course-gate.js?v=12"></script>
-<script src="/js/catalog-1.js?v=12"></script>
-<script src="/js/catalog-2.js?v=12"></script>
-<script src="/js/catalog-3.js?v=12"></script>
-<script src="/js/catalog-4.js?v=12"></script>
-<script src="/js/catalog-5.js?v=12"></script>
-<script src="/js/tutorials.js?v=12"></script>
-<script src="/js/features.js?v=12"></script>
-<script src="/js/pages.js?v=12"></script>
+<script src="/js/data.js?v=13"></script>
+<script src="/js/app.js?v=13"></script>
+<script src="/js/course-html.js?v=13"></script>
+<script src="/js/course-css.js?v=13"></script>
+<script src="/js/course-javascript.js?v=13"></script>
+<script src="/js/course-python.js?v=13"></script>
+<script src="/js/course-java.js?v=13"></script>
+<script src="/js/course-react.js?v=13"></script>
+<script src="/js/course-node.js?v=13"></script>
+<script src="/js/course-sql.js?v=13"></script>
+<script src="/js/course-dsa.js?v=13"></script>
+<script src="/js/course-gate.js?v=13"></script>
+<script src="/js/catalog-1.js?v=13"></script>
+<script src="/js/catalog-2.js?v=13"></script>
+<script src="/js/catalog-3.js?v=13"></script>
+<script src="/js/catalog-4.js?v=13"></script>
+<script src="/js/catalog-5.js?v=13"></script>
+<script src="/js/tutorials.js?v=13"></script>
+<script src="/js/features.js?v=13"></script>
+<script src="/js/pages.js?v=13"></script>
 </body>
 </html>

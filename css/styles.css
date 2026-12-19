@@ -1650,3 +1650,30 @@ html[data-theme="dark"] .pg-stat-card strong{color:#34d399}
 }
 @media(prefers-reduced-motion:reduce){.pg-hero{animation:none}.pg-card,.pg-chips a,.pg-counters div{transition:none}}
 @media print{.pg-hero{box-shadow:none}.pg-toc,.pg-hero-cta,.view-back{display:none!important}}
+
+/* Domain page: full-width notes + syllabus drawer */
+.tutorial-search{max-width:100%;margin-bottom:16px}
+.tutorial-toolbar{display:flex;align-items:center;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.syllabus-open-btn{min-height:48px;padding:10px 22px;font-size:1rem;display:inline-flex;align-items:center;gap:10px}
+.tutorial-current-label{font-weight:900;color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.tutorial-layout{display:block}
+.tutorial-notes{width:100%;max-width:980px;margin:0 auto;padding:40px 48px}
+.tutorial-definition{font-size:1.12rem}
+.syllabus-backdrop{position:fixed;inset:0;background:rgba(20,22,31,.55);z-index:1200;opacity:0;transition:opacity .25s}
+.syllabus-backdrop.open{opacity:1}
+.tutorial-syllabus{position:fixed;top:0;left:0;bottom:0;z-index:1201;width:min(400px,92vw);max-height:none;height:100dvh;overflow-y:auto;border-radius:0 18px 18px 0;box-shadow:24px 0 60px rgba(0,0,0,.28);transform:translateX(-106%);transition:transform .3s var(--ease);visibility:hidden}
+.tutorial-syllabus.open{transform:translateX(0);visibility:visible}
+.syllabus-close-btn{float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:#fff;color:#282A35;font-size:1.05rem;font-weight:900;cursor:pointer}
+html[data-theme="dark"] .syllabus-close-btn{background:#22242F;color:#F2F3F5}
+body.syllabus-open{overflow:hidden}
+.tutorial-search-results{max-width:980px;margin:0 auto 18px;background:#F7FAF7;border:1px solid #dfe7e1;border-radius:14px;padding:16px;display:grid;gap:8px}
+html[data-theme="dark"] .tutorial-search-results{background:#1E2029;border-color:#3A3C4A}
+.tutorial-search-results[hidden]{display:none}
+.tutorial-search-results h4{margin:2px 4px 6px}
+@media (max-width:680px){
+  .tutorial-notes{padding:24px 18px}
+  .tutorial-current-label{font-size:.92rem}
+  .syllabus-open-btn{padding:10px 18px}
+}
+.tutorial-syllabus-head{position:sticky;top:-22px;background:#F7FAF7;z-index:2;padding-top:6px;padding-bottom:4px}
+html[data-theme="dark"] .tutorial-syllabus-head{background:#1E2029}

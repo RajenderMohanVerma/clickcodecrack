@@ -56,7 +56,7 @@
   function topicsTotal() {
     var ui = window.CCC_TUTORIALS_UI;
     if (ui && ui.data) return ui.data.reduce(function (n, d) { return n + d.topics.length; }, 0);
-    return 1184;
+    return 1311;
   }
   function progress() {
     var read = store('ccc_tutorials_read', []);

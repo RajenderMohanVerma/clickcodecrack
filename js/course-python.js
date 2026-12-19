@@ -55,12 +55,13 @@ window.CCC_COURSE_PYTHON = [
       },
       {
         "title": "Installation and environment setup",
-        "definition": "Installing Python means adding the interpreter and pip to your system so .py files can run from any terminal. On Windows you must tick 'Add python.exe to PATH' during setup. An editor like VS Code with the Python extension gives highlighting and debugging.",
+        "definition": "Installing Python means adding the interpreter and pip to your system so .py files can run from any terminal. On Windows you must tick 'Add python.exe to PATH' during setup. An editor like VS Code with the Python extension gives highlighting and debugging. Getting PATH and the editor interpreter right at the start prevents most beginner \"module not found\" confusion.",
         "points": [
           "Download only from python.org; choose a stable 3.x version",
           "Verify with python --version and pip --version",
           "On some systems the command is python3, not python",
-          "Keep one editor and one terminal workflow to avoid confusion"
+          "Keep one editor and one terminal workflow to avoid confusion",
+          "A virtual environment per project keeps each project's packages separate from the system Python"
         ],
         "code": "import sys\nprint(sys.version)\nprint(sys.executable)",
         "output": "3.12.x (main, ...) [compiler info]\n/path/to/python",
@@ -90,39 +91,79 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Variables and data types",
-        "definition": "A variable is a name that refers to a value stored in memory; Python infers its type from the assigned value. Core types are int, float, str, bool, list, tuple, dict and set. Names should be meaningful, use snake_case, and cannot start with a digit.",
+        "title": "Variables",
+        "definition": "A variable is a name that refers to a value stored in memory, created simply by assigning with the equals sign. Python needs no declaration and no type keyword, so x = 10 creates the variable x in one step. Names should describe the data, use lowercase with underscores, and cannot start with a digit or be a keyword like class. Reassigning a name points it at a new value; the old value is forgotten if nothing else refers to it.",
         "points": [
-          "Assignment uses = ; comparison uses ==",
-          "type() tells the type; id() gives the object's identity",
-          "bool is a subclass of int: True behaves as 1",
-          "None represents 'no value' and is not 0 or empty string"
+          "Assignment creates a variable: name = \"Asha\", marks = 92",
+          "No type declaration: the type comes from the value assigned",
+          "Naming style is snake_case: total_marks, student_name",
+          "Names are case-sensitive: Marks and marks are different variables",
+          "Multiple assignment works: a, b = 1, 2 and x = y = 0"
         ],
-        "code": "age = 21\nmarks = 87.5\nname = \"Rahul\"\nis_student = True\nprint(name, age, marks, is_student)\nprint(type(marks))",
-        "output": "Rahul 21 87.5 True\n<class 'float'>",
-        "exercise": "Create variables for a book: title, pages, price and available (bool), then print them with their types.",
-        "mistake": "Using a keyword like class or for as a variable name, or starting a name with a number like 2marks.",
+        "code": "student_name = \"Asha\"\nmarks = 92\nmarks = marks + 3\na, b = 10, 20\na, b = b, a\nprint(student_name, marks)\nprint(a, b)",
+        "output": "Asha 95\n20 10",
+        "exercise": "Store your name, course and semester in variables, swap two number variables without a third variable, and print everything.",
+        "mistake": "Using a variable before assigning it, which raises NameError, or naming it 1marks, which is a syntax error.",
         "interview": {
-          "q": "Is Python statically or dynamically typed?",
-          "a": "Dynamically typed: a variable can hold an int now and a string later; the type belongs to the value, not the name."
+          "q": "Do you declare variable types in Python?",
+          "a": "No. Python is dynamically typed: the variable takes the type of the value assigned, and can later hold a value of another type."
         }
       },
       {
-        "title": "Input and output",
-        "definition": "input() reads a line from the user and always returns it as a string, while print() displays values on screen. f-strings embed variables inside text neatly. sep and end arguments control spacing and line endings in print().",
+        "title": "Data Types",
+        "definition": "A data type tells Python what kind of value something is and what operations make sense on it. The basic types are int for whole numbers, float for decimals, str for text, and bool for True or False. Collections include list, tuple, set and dict, and None means \"no value\". You can check any value with type(), and choosing the right type matters: \"5\" + \"5\" joins text, while 5 + 5 adds numbers.",
         "points": [
-          "input() result must be converted for arithmetic: int(input())",
-          "f-string: f'Total = {total}' formats values inline",
-          "print(a, b, sep='-') joins with a hyphen",
-          "input(prompt) shows a message before reading"
+          "int: whole numbers, unlimited size; float: decimals like 3.14",
+          "str: text in quotes; bool: True or False (note the capital letters)",
+          "list is ordered and changeable; tuple is ordered and fixed; set holds unique items; dict holds key-value pairs",
+          "None is the special \"nothing here\" value, checked with is None",
+          "type(value) reports the type; isinstance(value, int) checks it safely"
         ],
-        "code": "name = input(\"Enter name: \")\nage = int(input(\"Enter age: \"))\nprint(f\"{name} will be {age + 1} next year\")",
-        "output": "Enter name: Meera\nEnter age: 20\nMeera will be 21 next year",
-        "exercise": "Take length and breadth as input and print area and perimeter of a rectangle using an f-string.",
-        "mistake": "Adding input() strings directly: '5' + '3' gives '53', not 8, because input returns str.",
+        "code": "values = [42, 3.14, \"MCA\", True, None, [1, 2]]\nfor v in values:\n    print(v, type(v).__name__)\nprint(\"5\" + \"5\", 5 + 5)",
+        "output": "42 int\n3.14 float\nMCA str\nTrue bool\nNone NoneType\n[1, 2] list\n55 10",
+        "exercise": "Create one variable of each basic type and print its value with type(). Then show why \"10\" + 5 fails but int(\"10\") + 5 works.",
+        "mistake": "Expecting True to be written true like JavaScript, or adding a string and a number without converting first.",
+        "interview": {
+          "q": "What is the difference between int and float division results?",
+          "a": "In Python 3, / always gives a float (7 / 2 is 3.5), while // gives floor division (7 // 2 is 3)."
+        }
+      },
+      {
+        "title": "Input",
+        "definition": "The input() function pauses the program, shows an optional prompt message, and returns whatever the user types as a string. Because it always returns text, numeric input must be converted with int() or float() before maths. Real programs also guard against bad input, because int(\"abc\") raises ValueError and crashes the program. In automated tests and scripts, input may come from files or arguments instead, but the conversion rule stays the same.",
+        "points": [
+          "input(\"Enter name: \") shows a prompt and returns a string",
+          "Convert with int() or float() before arithmetic",
+          "input().strip() removes accidental spaces; .split() reads several values",
+          "map(int, input().split()) reads a line of numbers into values",
+          "Wrap conversion in try/except to handle invalid typing gracefully"
+        ],
+        "code": "name = input(\"Enter your name: \")\nmarks = int(input(\"Enter marks: \"))\nprint(name, \"scored\", marks, \"-> next year target\", marks + 5)",
+        "output": "If the user types Asha and 92: Asha scored 92 -> next year target 97",
+        "exercise": "Take price and quantity as input, convert both, and print the total bill with GST added.",
+        "mistake": "Forgetting int() conversion, so marks + 5 fails with TypeError because marks is still a string.",
         "interview": {
           "q": "What type does input() always return?",
-          "a": "str, even if the user types digits; convert with int() or float() before maths."
+          "a": "Always str, even if the user types digits. Convert explicitly with int() or float() when you need numbers."
+        }
+      },
+      {
+        "title": "Output",
+        "definition": "The print() function displays values on the screen, converting them to text automatically. It can print several values separated by commas, which inserts spaces between them. The sep argument changes that separator and end changes what comes after, instead of the default newline. F-strings are the modern, readable way to build messages with values inside, and formatting like {price:.2f} controls decimal places.",
+        "points": [
+          "print(a, b) prints values separated by a space",
+          "sep=\"-\" changes the separator; end=\"\" stays on the same line",
+          "F-strings: f\"{name} scored {marks}\" inserts values into text",
+          "Format numbers with {value:.2f} for two decimals, {value:,} for commas",
+          "print() with no argument prints a blank line"
+        ],
+        "code": "name, marks, price = \"Asha\", 92, 499.5\nprint(name, marks)\nprint(f\"{name} scored {marks} marks\")\nprint(f\"Price: Rs {price:.2f}\")\nprint(\"A\", \"B\", \"C\", sep=\"-\", end=\"!\\n\")",
+        "output": "Asha 92\nAsha scored 92 marks\nPrice: Rs 499.50\nA-B-C!",
+        "exercise": "Print a small bill using f-strings: item, quantity, price per item and total formatted to two decimals.",
+        "mistake": "Joining text and numbers with + without str() conversion, like \"Marks: \" + 92, which raises TypeError.",
+        "interview": {
+          "q": "Why are f-strings preferred over + joining and % formatting?",
+          "a": "They are readable, fast, and support inline formatting, and they convert values to text automatically."
         }
       },
       {
@@ -326,21 +367,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Indexing and slicing",
-        "definition": "Indexing picks one item by position starting at 0, with negative indexes counting from the end. Slicing [start:stop:step] extracts a sub-sequence, stop excluded. The same rules apply to strings, lists and tuples.",
+        "title": "Indexing",
+        "definition": "Indexing means picking one item from a sequence such as a string, list or tuple using its position in square brackets. Positions start at 0, so the first item is index 0 and the last is len(sequence) - 1. Negative indexes count from the end: -1 is the last item, which saves calculating the length. Asking for a position outside the range raises IndexError.",
         "points": [
-          "s[0] first, s[-1] last item",
-          "s[1:4] gives indexes 1,2,3",
-          "s[::-1] reverses a sequence",
-          "Out-of-range index raises IndexError, slice does not"
+          "First item is index 0, second is 1, and so on",
+          "Negative indexes: -1 last, -2 second last",
+          "Works the same for strings, lists and tuples",
+          "Out-of-range index raises IndexError",
+          "Strings and tuples are immutable: indexing reads, but assignment fails"
         ],
-        "code": "word = \"Programming\"\nprint(word[0], word[-1])\nprint(word[0:4], word[4:], word[::-1])\nnums = [10, 20, 30, 40, 50]\nprint(nums[::2])",
-        "output": "P g\nProg ramming gnimmargorP\n[10, 30, 50]",
-        "exercise": "From the list of months, print first quarter, last month, and months in reverse order using slices.",
-        "mistake": "Expecting s[1:4] to include index 4; the stop index is always excluded.",
+        "code": "subjects = [\"CN\", \"DBMS\", \"Java\", \"OS\"]\nprint(subjects[0], subjects[2])\nprint(subjects[-1], subjects[-2])\nword = \"Python\"\nprint(word[0], word[-1])",
+        "output": "CN Java\nOS Java\nP n",
+        "exercise": "Print the first, middle and last character of your name using positive and negative indexes.",
+        "mistake": "Using index len(subjects) for the last item; valid indexes stop at len(subjects) - 1.",
         "interview": {
-          "q": "What does s[::-1] do and why?",
-          "a": "It slices with step -1, walking backwards, so it returns the reversed sequence."
+          "q": "What does sequence[-1] give you?",
+          "a": "The last item. Negative indexes count backwards from the end, so -1 is last and -len(sequence) is first."
+        }
+      },
+      {
+        "title": "Slicing",
+        "definition": "Slicing extracts a part of a sequence using start, stop and step inside square brackets, written as sequence[start:stop:step]. The stop position is not included, which is the most important rule to remember. Leaving start or stop empty means \"from the beginning\" or \"to the end\", and a negative step walks backwards, which is how [::-1] reverses a sequence. Slicing never raises IndexError; out-of-range bounds are simply adjusted.",
+        "points": [
+          "seq[start:stop] includes start, excludes stop",
+          "seq[:3] first three items; seq[2:] from index 2 to the end",
+          "seq[::2] every second item; seq[::-1] reverses the sequence",
+          "Slicing a list returns a new list; the original is unchanged",
+          "Out-of-range slice bounds are clipped, no IndexError"
+        ],
+        "code": "nums = [10, 20, 30, 40, 50, 60]\nprint(nums[1:4])\nprint(nums[:3], nums[3:])\nprint(nums[::2])\nprint(nums[::-1])\nprint(\"Python\"[1:4])",
+        "output": "[20, 30, 40]\n[10, 20, 30] [40, 50, 60]\n[10, 30, 50]\n[60, 50, 40, 30, 20, 10]\nyth",
+        "exercise": "From the list of marks [55, 72, 88, 91, 64], print the first three, the last two, and the list reversed, using slices only.",
+        "mistake": "Expecting nums[1:4] to include index 4; the stop index is always excluded, giving indexes 1, 2 and 3.",
+        "interview": {
+          "q": "How do you reverse a string or list with slicing?",
+          "a": "Use [::-1]: empty start and stop with step -1 walks from the end to the beginning."
         }
       },
       {
@@ -362,21 +423,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "List and dictionary comprehensions",
-        "definition": "Comprehensions build a list, dict or set in one readable line using a for loop and optional if condition inside brackets. They replace multi-line append loops. Keep them simple; complex logic belongs in a normal loop.",
+        "title": "List Comprehensions",
+        "definition": "A list comprehension builds a new list in one readable line by describing what each item should be and where items come from. The pattern is [expression for item in iterable], with an optional if condition to filter items. It replaces a loop that creates an empty list and appends repeatedly. Comprehensions are faster and clearer for simple transforms, but if the logic needs several steps, a normal loop is better.",
         "points": [
           "Pattern: [expr for item in iterable if condition]",
-          "Dict: {k: v for k, v in pairs}",
-          "Set comprehension uses {} with one expression",
-          "Nested comprehensions flatten matrices"
+          "The if part filters; the expression part transforms",
+          "Nested loops work too: [x for row in grid for x in row]",
+          "Equivalent loop with append gives the same result, just longer",
+          "Keep it to one condition; complex logic belongs in a loop or function"
         ],
-        "code": "squares = [n * n for n in range(1, 6)]\nevens = [n for n in range(1, 11) if n % 2 == 0]\nmarks = {\"Asha\": 90, \"Ravi\": 72}\npassed = {k: v for k, v in marks.items() if v >= 75}\nprint(squares)\nprint(evens)\nprint(passed)",
-        "output": "[1, 4, 9, 16, 25]\n[2, 4, 6, 8, 10]\n{'Asha': 90}",
-        "exercise": "Using comprehensions, make a list of cubes 1-10, filter names longer than 4 letters, and build a dict of number to its square.",
-        "mistake": "Making comprehensions so long and nested that nobody can read them; readability beats one-liners.",
+        "code": "marks = [45, 82, 67, 91, 38]\npassed = [m for m in marks if m >= 40]\ndoubled = [m * 2 for m in marks]\nsquares = [n * n for n in range(1, 6)]\nprint(passed)\nprint(doubled)\nprint(squares)",
+        "output": "[45, 82, 67, 91]\n[90, 164, 134, 182, 76]\n[1, 4, 9, 16, 25]",
+        "exercise": "From a list of names, build a list of names longer than 4 letters, converted to uppercase, in one comprehension.",
+        "mistake": "Writing the condition before the for, or making a comprehension so nested that nobody can read it.",
         "interview": {
-          "q": "Comprehension vs loop: which is faster?",
-          "a": "Comprehensions are usually slightly faster because iteration happens in optimized bytecode, and they are shorter to read when simple."
+          "q": "When should you avoid a list comprehension?",
+          "a": "When the logic is complex, has side effects like printing, or needs multiple statements — a plain loop is clearer then."
+        }
+      },
+      {
+        "title": "Dictionary Comprehensions",
+        "definition": "A dictionary comprehension builds a dict in one line using the pattern {key_expr: value_expr for item in iterable}. It is ideal for turning two related lists into a mapping, transforming values, or inverting a dictionary. An optional if condition filters which pairs are included. If two items produce the same key, the later one overwrites the earlier, just like normal dict assignment.",
+        "points": [
+          "Pattern: {key: value for item in iterable if condition}",
+          "zip() pairs two lists so one becomes keys and the other values",
+          "Transform values: {k: v * 2 for k, v in prices.items()}",
+          "Invert a dict: {v: k for k, v in d.items()} if values are unique",
+          "Duplicate keys: the last value wins"
+        ],
+        "code": "subjects = [\"CN\", \"DBMS\", \"Java\"]\nmarks = [78, 88, 92]\nresult = {s: m for s, m in zip(subjects, marks)}\npassed = {s: m for s, m in result.items() if m >= 80}\nprint(result)\nprint(passed)\nprint({m: s for s, m in result.items()})",
+        "output": "{'CN': 78, 'DBMS': 88, 'Java': 92}\n{'DBMS': 88, 'Java': 92}\n{78: 'CN', 88: 'DBMS', 92: 'Java'}",
+        "exercise": "Given a price dict, build a new dict with 10% discount applied, keeping only items priced above 100 after discount.",
+        "mistake": "Forgetting the colon between key and value, which creates a set comprehension instead of a dict.",
+        "interview": {
+          "q": "List comprehension vs dictionary comprehension syntax difference?",
+          "a": "List uses [expr for ...]; dictionary uses {key: value for ...} with a colon separating key and value expressions."
         }
       }
     ]
@@ -419,12 +500,13 @@ window.CCC_COURSE_PYTHON = [
     "topics": [
       {
         "title": "Defining and calling functions",
-        "definition": "A function is a reusable block of code defined with def, a name, brackets and an indented body. Defining only registers it; calling by name with brackets executes it. Functions avoid repetition and make programs modular.",
+        "definition": "A function is a reusable block of code defined with def, a name, brackets and an indented body. Defining only registers it; calling by name with brackets executes it. Functions avoid repetition and make programs modular. Keeping definition and call separate lets you reuse the same logic many times with different arguments.",
         "points": [
           "def name(): defines; name() calls",
           "Docstring in triple quotes documents the function",
           "Function must be defined before it is called",
-          "Good names use verbs: calculate_total()"
+          "Good names use verbs: calculate_total()",
+          "Defining only registers the function; nothing inside runs until the function is called"
         ],
         "code": "def greet(name):\n    \"\"\"Print a greeting.\"\"\"\n    print(f\"Hello, {name}!\")\n\ngreet(\"Kiran\")\ngreet(\"MCA Student\")",
         "output": "Hello, Kiran!\nHello, MCA Student!",
@@ -436,21 +518,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Parameters and arguments",
-        "definition": "Parameters are variables listed in the function definition; arguments are actual values passed during the call. Positional arguments match by order. Python passes object references, so mutable arguments can be changed inside.",
+        "title": "Parameters",
+        "definition": "Parameters are the names listed in a function definition; they are placeholders that receive values when the function is called. Inside the function they behave like local variables, and they disappear when the function returns. Python lets you mix kinds: normal positional parameters, parameters with defaults, and keyword-only parameters after a bare *. Giving parameters clear names makes calls readable, especially when arguments are passed by keyword.",
         "points": [
-          "Parameter = placeholder in def; argument = real value",
-          "Order matters for positional arguments",
-          "Immutable args (int/str) cannot be changed inside",
-          "Mutable args (list/dict) changes reflect outside"
+          "Parameters live in the definition: def area(length, width):",
+          "They are local variables inside the function body",
+          "A parameter without a default must receive a value in every call",
+          "Parameters after * are keyword-only: def f(a, *, tax): needs tax=...",
+          "Type hints like def area(length: float) document expected types"
         ],
-        "code": "def add(a, b):\n    return a + b\n\nprint(add(10, 20))\nprint(add(b=5, a=7))",
-        "output": "30\n12",
-        "exercise": "Write power(base, exp) and call it positionally and with keyword arguments, showing both give same result.",
-        "mistake": "Passing fewer or more arguments than parameters, causing TypeError about missing or extra positional arguments.",
+        "code": "def area(length, width, unit=\"sq units\"):\n    return f\"{length * width} {unit}\"\n\nprint(area(5, 4))\nprint(area(5, 4, \"sq cm\"))",
+        "output": "20 sq units\n20 sq cm",
+        "exercise": "Define a function bill(price, qty, gst) with clear parameter names and call it twice with different values.",
+        "mistake": "Naming parameters vaguely like a, b, c in real code, making keyword calls unreadable and error-prone.",
         "interview": {
-          "q": "Parameter vs argument difference?",
-          "a": "Parameter is the name in the definition; argument is the value supplied in the call."
+          "q": "What is a keyword-only parameter?",
+          "a": "A parameter after a bare * in the definition; callers must pass it by name, which prevents positional mix-ups."
+        }
+      },
+      {
+        "title": "Arguments",
+        "definition": "Arguments are the actual values you pass in a function call, matched to parameters by position or by name. Positional arguments fill parameters in order, while keyword arguments use parameter names and can be given in any order. You can unpack a list into positional arguments with * and a dict into keyword arguments with **. Passing the wrong number of arguments, or the same parameter twice, raises TypeError immediately.",
+        "points": [
+          "Positional: area(5, 4) matches by order",
+          "Keyword: area(width=4, length=5) matches by name, any order",
+          "Mixing is allowed, but positional arguments must come first",
+          "*list unpacks into positional arguments; **dict into keyword arguments",
+          "Wrong count or duplicate value raises TypeError"
+        ],
+        "code": "def introduce(name, course, semester):\n    return f\"{name} - {course} Sem {semester}\"\n\nprint(introduce(\"Asha\", \"MCA\", 1))\nprint(introduce(semester=1, name=\"Ravi\", course=\"MCA\"))\ndata = [\"Meena\", \"MCA\", 2]\nprint(introduce(*data))\nprint(introduce(**{\"name\": \"Kiran\", \"course\": \"MCA\", \"semester\": 1}))",
+        "output": "Asha - MCA Sem 1\nRavi - MCA Sem 1\nMeena - MCA Sem 2\nKiran - MCA Sem 1",
+        "exercise": "Call a three-parameter function four ways: positional, keyword, unpacked list, and unpacked dict.",
+        "mistake": "Putting a keyword argument before a positional one, like f(name=\"Asha\", \"MCA\"), which is a syntax error.",
+        "interview": {
+          "q": "Parameters vs arguments: what is the difference?",
+          "a": "Parameters are the names in the function definition. Arguments are the actual values supplied in a call."
         }
       },
       {
@@ -472,39 +574,79 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Default and keyword arguments",
-        "definition": "Default arguments give a parameter a fallback value used when the caller omits it. Keyword arguments pass values by parameter name, making calls readable and order-free. Defaults must come after non-default parameters.",
+        "title": "Default Arguments",
+        "definition": "A default argument value is written in the function definition and is used when the caller does not pass that argument. Defaults make functions flexible: common cases need fewer arguments, special cases can override. Parameters with defaults must come after parameters without defaults. One famous trap: never use a mutable default like [] or {}, because the same object is shared across all calls; use None and create the object inside instead.",
         "points": [
-          "def greet(name, msg='Hello') has a default",
-          "Keyword call: greet(msg='Hi', name='Asha')",
-          "Never use mutable default like def f(items=[])",
-          "Defaults are evaluated once at definition time"
+          "def greet(name=\"Guest\"): works with or without an argument",
+          "Defaults are evaluated once, when the function is defined",
+          "Non-default parameters cannot follow default parameters",
+          "Mutable default trap: def add(item, box=[]) shares one list forever",
+          "Safe pattern: def add(item, box=None): create [] inside if box is None"
         ],
-        "code": "def bill(item, qty=1, tax=0.18):\n    return item * qty * (1 + tax)\n\nprint(bill(1000))\nprint(bill(1000, qty=2))\nprint(bill(500, tax=0))",
-        "output": "1180.0\n2360.0\n500",
-        "exercise": "Create book_ticket(name, seats=1, class_type='Sleeper') and call it three ways: minimal, positional, keyword.",
-        "mistake": "Using a list as default argument; it is shared across calls and keeps growing unexpectedly. Use None instead.",
+        "code": "def greet(name=\"Guest\", greeting=\"Hello\"):\n    return f\"{greeting}, {name}!\"\n\nprint(greet())\nprint(greet(\"Asha\"))\nprint(greet(\"Ravi\", \"Welcome\"))\n\ndef add_task(task, tasks=None):\n    if tasks is None:\n        tasks = []\n    tasks.append(task)\n    return tasks\n\nprint(add_task(\"Revise\"), add_task(\"Practice\"))",
+        "output": "Hello, Guest!\nHello, Asha!\nWelcome, Ravi!\n['Revise'] ['Practice']",
+        "exercise": "Write a discount(price, percent=10) function and call it with and without the percent argument.",
+        "mistake": "Using def f(items=[]) as a default; the list keeps growing across calls because it is created only once.",
         "interview": {
-          "q": "Why avoid mutable default arguments?",
-          "a": "The default object is created once and shared, so changes persist across calls causing surprising bugs."
+          "q": "Why is a mutable default argument dangerous?",
+          "a": "The default object is created once at definition time and shared by every call, so changes leak between calls."
         }
       },
       {
-        "title": "*args and **kwargs",
-        "definition": "*args collects extra positional arguments into a tuple, and **kwargs collects extra keyword arguments into a dict. They let functions accept any number of inputs. Order in definition: normal, *args, keyword-only, **kwargs.",
+        "title": "Keyword Arguments",
+        "definition": "Keyword arguments pass values by parameter name, written as name=value in the call. They make calls self-explanatory when a function has several options, and they let you skip defaulted parameters in the middle. Order does not matter for keyword arguments, but they must come after any positional arguments. Misspelling a parameter name raises TypeError, which actually helps catch mistakes early.",
         "points": [
-          "*args is a tuple; iterate or sum it",
-          "**kwargs is a dict; access kwargs['key']",
-          "Unpacking call: f(*[1,2]) and f(**{'a':1})",
-          "Names args/kwargs are convention, stars matter"
+          "Call by name: connect(host=\"localhost\", port=5432)",
+          "Order is free among keyword arguments",
+          "You can set only the options you care about; others keep defaults",
+          "Positional arguments must come before keyword arguments",
+          "Unknown or repeated keyword raises TypeError"
         ],
-        "code": "def total(*args, **kwargs):\n    print(\"Items:\", args)\n    print(\"Options:\", kwargs)\n    return sum(args)\n\nprint(total(10, 20, 30, discount=5))",
-        "output": "Items: (10, 20, 30)\nOptions: {'discount': 5}\n60",
-        "exercise": "Write average(*marks) returning mean of any count, and profile(**info) printing each key-value pair.",
-        "mistake": "Placing **kwargs before *args in definition, which is a syntax error; keep the standard order.",
+        "code": "def connect(host=\"localhost\", port=5432, timeout=30):\n    return f\"Connecting to {host}:{port} (timeout {timeout}s)\"\n\nprint(connect())\nprint(connect(port=3306))\nprint(connect(timeout=5, host=\"db.example.com\"))",
+        "output": "Connecting to localhost:5432 (timeout 30s)\nConnecting to localhost:3306 (timeout 30s)\nConnecting to db.example.com:5432 (timeout 5s)",
+        "exercise": "Define a send_email(to, subject=\"No subject\", priority=\"normal\") function and call it setting only priority by keyword.",
+        "mistake": "Passing the same parameter positionally and by keyword, like connect(\"h\", host=\"x\"), which raises TypeError.",
         "interview": {
-          "q": "What types are args and kwargs inside function?",
-          "a": "args is a tuple, kwargs is a dict."
+          "q": "Why use keyword arguments instead of positional?",
+          "a": "Readability and safety: names show what each value means, order mistakes disappear, and defaults can be skipped selectively."
+        }
+      },
+      {
+        "title": "*args",
+        "definition": "*args lets a function accept any number of positional arguments, collecting them into a tuple named args. It is used when you cannot know in advance how many values will come, such as a sum or average of any count of numbers. The name args is a convention; the star is what matters, and *numbers works too. Regular parameters can come before *args and receive the first values normally.",
+        "points": [
+          "def total(*args): args is a tuple of all positional arguments",
+          "Zero arguments is allowed: args is then an empty tuple",
+          "Named parameters before *args take the first values",
+          "Callers can unpack a list into it: total(*[1, 2, 3])",
+          "The name is convention; *values or *numbers mean the same"
+        ],
+        "code": "def total(*args):\n    return sum(args)\n\ndef describe(subject, *marks):\n    return f\"{subject}: {len(marks)} tests, best {max(marks)}\"\n\nprint(total(10, 20, 30))\nprint(total())\nprint(describe(\"Java\", 78, 92, 85))",
+        "output": "60\n0\nJava: 3 tests, best 92",
+        "exercise": "Write an average(*args) function that returns 0 for no arguments, and test it with 0, 2 and 5 numbers.",
+        "mistake": "Trying to modify args like a list; it is a tuple, so convert with list(args) if you must change it.",
+        "interview": {
+          "q": "What type is args inside the function?",
+          "a": "A tuple containing all extra positional arguments, in the order they were passed."
+        }
+      },
+      {
+        "title": "**kwargs",
+        "definition": "**kwargs lets a function accept any number of keyword arguments, collecting them into a dictionary named kwargs. It is perfect for flexible options, such as building a profile or configuring a connection where callers pass only the settings they need. Keys are always strings, matching the names used in the call. Combined with *args, a function can accept anything, which is how decorators forward arguments.",
+        "points": [
+          "def profile(**kwargs): kwargs is a dict of name=value pairs",
+          "Keys are strings; access with kwargs[\"city\"] or kwargs.get(\"city\")",
+          "Use .get(key, default) for optional settings",
+          "Callers can unpack a dict into it: profile(**{\"name\": \"Asha\"})",
+          "Order in a definition: normal params, *args, keyword-only, **kwargs"
+        ],
+        "code": "def profile(name, **kwargs):\n    details = \", \".join(f\"{k}={v}\" for k, v in kwargs.items())\n    return f\"{name} ({details})\" if details else name\n\nprint(profile(\"Asha\"))\nprint(profile(\"Ravi\", course=\"MCA\", semester=1, city=\"Delhi\"))",
+        "output": "Asha\nRavi (course=MCA, semester=1, city=Delhi)",
+        "exercise": "Write a build_url(base, **params) function that joins keyword arguments into a query string like ?page=2&sort=name.",
+        "mistake": "Expecting **kwargs to accept positional values; extra positional arguments without *args raise TypeError.",
+        "interview": {
+          "q": "*args vs **kwargs difference?",
+          "a": "*args collects extra positional arguments into a tuple. **kwargs collects extra keyword arguments into a dict."
         }
       },
       {
@@ -544,21 +686,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Modules and packages",
-        "definition": "A module is a .py file containing reusable code; a package is a folder of modules with __init__.py. import loads a module, from module import name brings specific items. The standard library provides math, random, os, datetime and many more.",
+        "title": "Modules",
+        "definition": "A module is a single Python file containing functions, classes and variables that other files can reuse through import. Python ships with a huge standard library of modules such as math, random, os and json, so you rarely start from zero. You can import the whole module, import specific names with from module import name, or give it a short alias with as. Code under if __name__ == \"__main__\": runs only when the file is executed directly, not when imported.",
         "points": [
-          "import math then math.sqrt(16)",
-          "from math import sqrt, pi imports directly",
-          "import module as alias shortens long names",
-          "if __name__ == '__main__' runs only when file is main"
+          "import math, then math.sqrt(16); or from math import sqrt",
+          "import numpy as np style alias keeps long names short",
+          "Your own .py file is a module: save helpers.py, then import helpers",
+          "if __name__ == \"__main__\": guards demo/test code from running on import",
+          "Avoid from module import * — it hides where names came from"
         ],
-        "code": "import math\nfrom random import randint\nprint(math.sqrt(144), round(math.pi, 2))\nprint(\"Dice:\", randint(1, 6))",
-        "output": "12.0 3.14\nDice: 4  (random 1-6)",
-        "exercise": "Create calc.py with add/subtract functions, import it in main.py, and also use math factorial and ceil.",
+        "code": "import math\nfrom random import randint\n\nprint(math.sqrt(144), math.pi)\nprint(randint(1, 6))  # a dice roll: 1 to 6",
+        "output": "12.0 3.141592653589793\n(any number from 1 to 6)",
+        "exercise": "Create a helpers.py module with a percentage function, import it in main.py, and use it. Add a __main__ guard demo in helpers.py.",
         "mistake": "Naming your file math.py or random.py, which shadows the standard library module and breaks imports.",
         "interview": {
+          "q": "What does if __name__ == \"__main__\": do?",
+          "a": "It runs the block only when the file is executed directly. When the file is imported as a module, __name__ is the module name, so the block is skipped."
+        }
+      },
+      {
+        "title": "Packages",
+        "definition": "A package is a folder of related modules grouped together, traditionally marked by an __init__.py file. Packages let large projects stay organised: for example, a shop package can contain products.py, orders.py and payments.py. You import from them with dotted paths like from shop.orders import create_order. Installed third-party libraries are packages too, which is why pip installs folders into site-packages.",
+        "points": [
+          "A package is a directory of modules, usually with __init__.py",
+          "Dotted imports: from package.module import name",
+          "Relative imports inside a package: from . import helpers",
+          "__init__.py can expose a clean public API for the package",
+          "pip-installed libraries like flask and requests are packages"
+        ],
+        "code": "# Project layout:\n# shop/\n#   __init__.py\n#   products.py   (defines list_products)\n#   orders.py     (defines create_order)\n#\n# Usage in main.py:\n# from shop.products import list_products\n# from shop import orders\nprint(\"Package = folder of modules, imported with dotted paths\")",
+        "output": "Package = folder of modules, imported with dotted paths",
+        "exercise": "Organise a student project into a package with students.py and marks.py modules, then import one function from each in main.py.",
+        "mistake": "Forgetting __init__.py in older setups, or running a module inside a package directly and breaking relative imports.",
+        "interview": {
           "q": "Module vs package difference?",
-          "a": "Module is a single .py file; package is a directory of modules containing __init__.py."
+          "a": "A module is one .py file. A package is a directory containing modules (and possibly sub-packages), imported with dotted names."
         }
       },
       {
@@ -618,21 +780,41 @@ window.CCC_COURSE_PYTHON = [
     ],
     "topics": [
       {
-        "title": "Classes and objects",
-        "definition": "A class is a blueprint defining attributes and methods; an object is a real instance created from it. For example Student is the class, and one particular student is an object. OOP models real-world entities and bundles data with behaviour.",
+        "title": "Classes",
+        "definition": "A class is a blueprint that defines what data and behaviour things of that kind will have. You define it once with the class keyword, describing attributes and methods, and then create as many objects from it as you need. The __init__ method runs automatically for each new object and sets up its starting data. Classes are how Python models real things like Student, Account or Product in object-oriented programs.",
         "points": [
-          "class keyword defines; ClassName() creates object",
-          "self refers to the current object",
-          "Attributes store data; methods define behaviour",
-          "Many objects can be made from one class"
+          "class Student: starts a blueprint; methods are functions inside it",
+          "__init__(self, ...) is the constructor, run for every new object",
+          "self refers to the particular object being created or used",
+          "Class names use PascalCase: Student, BankAccount",
+          "A class itself holds shared class attributes and method definitions"
         ],
-        "code": "class Student:\n    def introduce(self):\n        print(f\"I am {self.name}, roll {self.roll}\")\n\ns1 = Student()\ns1.name = \"Asha\"\ns1.roll = 12\ns1.introduce()",
-        "output": "I am Asha, roll 12",
-        "exercise": "Create a Car class with brand and speed attributes set after creation, and a drive() method printing both; make two cars.",
-        "mistake": "Forgetting self as first parameter of methods, causing TypeError when calling through an object.",
+        "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def grade(self):\n        return \"A\" if self.marks >= 90 else \"B\"\n\ns1 = Student(\"Asha\", 92)\nprint(s1.name, s1.grade())",
+        "output": "Asha A",
+        "exercise": "Define a Book class with title, author and price, plus a method that returns a formatted description.",
+        "mistake": "Forgetting self as the first parameter of methods, which raises TypeError when the method is called.",
+        "interview": {
+          "q": "What is a class in simple words?",
+          "a": "A blueprint or template. It defines the attributes and methods that objects created from it will have."
+        }
+      },
+      {
+        "title": "Objects",
+        "definition": "An object is a concrete instance created from a class, with its own copy of the instance data. Calling the class like Student(\"Asha\", 92) creates one object; calling it again creates a separate object that does not share instance attributes. You read data and call methods through dot notation, such as s1.marks and s1.grade(). In Python everything is an object, including numbers, strings and functions.",
+        "points": [
+          "Object = instance: s1 = Student(\"Asha\", 92)",
+          "Each object has its own instance attribute values",
+          "Dot notation accesses data and methods: s1.marks, s1.grade()",
+          "isinstance(s1, Student) checks an object's class",
+          "Changing one object never changes another object's instance data"
+        ],
+        "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\ns1 = Student(\"Asha\", 92)\ns2 = Student(\"Ravi\", 75)\ns1.marks = 95\nprint(s1.name, s1.marks)\nprint(s2.name, s2.marks)\nprint(isinstance(s1, Student))",
+        "output": "Asha 95\nRavi 75\nTrue",
+        "exercise": "Create three Student objects, store them in a list, and print the name of the student with the highest marks.",
+        "mistake": "Thinking objects share instance data, or calling methods on the class without an object when they need self.",
         "interview": {
           "q": "Class vs object difference?",
-          "a": "Class is the template/blueprint; object is an instance with actual data created from it."
+          "a": "The class is the blueprint defined once. Objects are the individual instances created from it, each with its own data."
         }
       },
       {
@@ -654,31 +836,52 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Instance and class variables",
-        "definition": "Instance variables belong to each object separately, defined with self.x in __init__. Class variables are shared by all objects, defined directly in the class body, useful for counts or common values. Changing class variable via class affects all who have not overridden it.",
+        "title": "Instance Variables",
+        "definition": "Instance variables belong to one particular object and are usually created inside __init__ using self, such as self.name and self.marks. Every object gets its own separate copy, so changing one student's marks never affects another student. They hold the data that makes each object different. You can also add a new instance variable later with obj.new_attr = value, though defining all of them in __init__ is cleaner.",
         "points": [
-          "self.name is per-object",
-          "ClassName.count is shared",
-          "Use class variable for object counter",
-          "Mutable class variables are shared dangerously"
+          "Created with self.x inside __init__ (or any method)",
+          "Each object has its own copy with its own value",
+          "Accessed through the object: s1.marks",
+          "Changing one object's variable does not affect others",
+          "Define them all in __init__ so every object has the same shape"
         ],
-        "code": "class Student:\n    college = \"ABC Institute\"\n    total = 0\n    def __init__(self, name):\n        self.name = name\n        Student.total += 1\n\ns1, s2 = Student(\"Asha\"), Student(\"Ravi\")\nprint(s1.name, s1.college)\nprint(\"Total students:\", Student.total)",
-        "output": "Asha ABC Institute\nTotal students: 2",
-        "exercise": "Create a Product class with class variable GST rate and instance price; print final price for two products.",
-        "mistake": "Using a shared list as class variable for each student's subjects; all students end up sharing one list.",
+        "code": "class Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\ns1 = Student(\"Asha\", 92)\ns2 = Student(\"Ravi\", 75)\ns1.marks += 3\nprint(s1.name, s1.marks)\nprint(s2.name, s2.marks)",
+        "output": "Asha 95\nRavi 75",
+        "exercise": "Create a BankAccount class with instance variables holder and balance; deposit into one account and show the other is unchanged.",
+        "mistake": "Forgetting self. when assigning in __init__, creating a local variable that vanishes instead of object data.",
         "interview": {
-          "q": "Instance vs class variable?",
-          "a": "Instance variable is unique per object; class variable is one shared value for the whole class."
+          "q": "Where are instance variables stored?",
+          "a": "In each object's own __dict__, separate from every other object of the same class."
+        }
+      },
+      {
+        "title": "Class Variables",
+        "definition": "Class variables are defined directly inside the class body, outside any method, and are shared by the class and all its objects. They suit data common to everyone, such as a college name, a tax rate, or a counter of how many objects were created. Reading through an object works, but assigning through an object creates a separate instance variable that shadows the class one. To change the shared value for everyone, assign through the class name.",
+        "points": [
+          "Defined in the class body: college = \"ABC Institute\"",
+          "One shared copy for the class and all objects",
+          "Read via object or class: s1.college, Student.college",
+          "Assign via the class to change it for all: Student.college = \"...\"",
+          "Assigning via an object shadows it with an instance variable instead"
+        ],
+        "code": "class Student:\n    college = \"ABC Institute\"\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        Student.count += 1\n\ns1 = Student(\"Asha\")\ns2 = Student(\"Ravi\")\nprint(s1.college, s2.college)\nprint(\"Total students:\", Student.count)\nStudent.college = \"XYZ Institute\"\nprint(s1.college, s2.college)",
+        "output": "ABC Institute ABC Institute\nTotal students: 2\nXYZ Institute XYZ Institute",
+        "exercise": "Add a class variable interest_rate to BankAccount, create two accounts, change the rate via the class, and show both see the new rate.",
+        "mistake": "Using a mutable class variable like students = [] and appending through objects, so all objects share one list unexpectedly.",
+        "interview": {
+          "q": "Instance variable vs class variable?",
+          "a": "Instance variables are per-object copies set with self. Class variables are one shared value defined in the class body."
         }
       },
       {
         "title": "Instance class and static methods",
-        "definition": "Instance methods take self and work on object data. Class methods take cls with @classmethod and work on class data, often as alternative constructors. Static methods with @staticmethod take neither and are utility functions grouped in the class.",
+        "definition": "Instance methods take self and work on object data. Class methods take cls with @classmethod and work on class data, often as alternative constructors. Static methods with @staticmethod take neither and are utility functions grouped in the class. The three kinds differ only in their first argument: self, cls, or nothing at all.",
         "points": [
           "Instance: def show(self)",
           "Class: @classmethod def from_string(cls, text)",
           "Static: @staticmethod def is_valid(x)",
-          "Call static/class methods via class name"
+          "Call static/class methods via class name",
+          "Choose by what data the method needs: instance data, class data, or neither"
         ],
         "code": "class Temperature:\n    def __init__(self, celsius):\n        self.celsius = celsius\n    @classmethod\n    def from_fahrenheit(cls, f):\n        return cls((f - 32) * 5 / 9)\n    @staticmethod\n    def is_boiling(c):\n        return c >= 100\n\nt = Temperature.from_fahrenheit(212)\nprint(t.celsius, Temperature.is_boiling(t.celsius))",
         "output": "100.0 True",
@@ -855,12 +1058,13 @@ window.CCC_COURSE_PYTHON = [
     "topics": [
       {
         "title": "Errors and exceptions",
-        "definition": "Syntax errors are caught before execution, while exceptions occur at runtime like dividing by zero or missing keys. Common exceptions: ValueError, TypeError, IndexError, KeyError, FileNotFoundError, ZeroDivisionError. The traceback shows where and why the program failed.",
+        "definition": "Syntax errors are caught before execution, while exceptions occur at runtime like dividing by zero or missing keys. Common exceptions: ValueError, TypeError, IndexError, KeyError, FileNotFoundError, ZeroDivisionError. The traceback shows where and why the program failed. That timing difference is why try/except can catch exceptions but never syntax errors in the same file.",
         "points": [
           "SyntaxError: code structure is wrong",
           "Runtime exception can be handled with try-except",
           "Exception hierarchy: most inherit from Exception",
-          "Read last traceback line first for error type"
+          "Read last traceback line first for error type",
+          "Syntax errors stop the program before it starts; exceptions happen while it runs and can be handled"
         ],
         "code": "nums = [10, 20, 30]\ntry:\n    print(nums[5])\nexcept IndexError as e:\n    print(\"Index problem:\", e)\nprint(\"Program continues\")",
         "output": "Index problem: list index out of range\nProgram continues",
@@ -873,12 +1077,13 @@ window.CCC_COURSE_PYTHON = [
       },
       {
         "title": "try except else finally",
-        "definition": "try holds risky code, except handles specific failures, else runs only if no exception occurred, and finally always runs for cleanup like closing files. Multiple except blocks handle different errors differently. Order matters: specific exceptions before general ones.",
+        "definition": "try holds risky code, except handles specific failures, else runs only if no exception occurred, and finally always runs for cleanup like closing files. Multiple except blocks handle different errors differently. Order matters: specific exceptions before general ones. Together the four blocks cover the full story: try the risky code, handle failures, run success code, and always clean up.",
         "points": [
           "try: risky code",
           "except ValueError: handle that type",
           "else: success-only code",
-          "finally: cleanup, runs even after return"
+          "finally: cleanup, runs even after return",
+          "Order matters: except blocks are checked top to bottom, so put specific exceptions before general ones"
         ],
         "code": "try:\n    n = int(\"25\")\n    result = 100 / n\nexcept ValueError:\n    print(\"Not a number\")\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\nelse:\n    print(\"Result:\", result)\nfinally:\n    print(\"Done\")",
         "output": "Result: 4.0\nDone",
@@ -908,21 +1113,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "File reading and writing",
-        "definition": "Files store data permanently; open() returns a file object, read/write methods transfer text, and close() releases it. Using with open(...) as f auto-closes even on error. read() gets all, readline() one line, readlines() list of lines.",
+        "title": "File Reading",
+        "definition": "File reading loads data saved in a file into your program. You open the file in read mode \"r\" and use read() for the whole content, readline() for one line, or simply loop over the file line by line, which is memory-friendly for big files. The with statement is the right way to open files because it closes them automatically, even if an error occurs. Text files need an encoding, usually utf-8.",
         "points": [
-          "open(path, mode) then read/write",
-          "with block is the safe modern way",
-          "write() does not add newline automatically",
-          "Iterating file gives lines one by one"
+          "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f: is the standard pattern",
+          "f.read() whole file, f.readlines() list of lines, or for line in f",
+          "line.strip() removes the trailing newline from each line",
+          "Opening a missing file in \"r\" mode raises FileNotFoundError",
+          "Mode \"rb\" reads bytes for images and other binary files"
         ],
-        "code": "with open(\"notes.txt\", \"w\") as f:\n    f.write(\"Python is fun\\n\")\n    f.write(\"Practice daily\\n\")\nwith open(\"notes.txt\") as f:\n    print(f.read())",
-        "output": "Python is fun\nPractice daily",
-        "exercise": "Write 5 favourite subjects to subjects.txt, then read back and print numbered lines stripping newline.",
-        "mistake": "Opening in 'w' mode to read, which truncates/erases the file content before you can read it.",
+        "code": "# First create a small file to read\nwith open(\"students.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"Asha,92\\nRavi,75\\nMeena,88\\n\")\n\nwith open(\"students.txt\", \"r\", encoding=\"utf-8\") as f:\n    for line in f:\n        name, marks = line.strip().split(\",\")\n        print(name, \"scored\", marks)",
+        "output": "Asha scored 92\nRavi scored 75\nMeena scored 88",
+        "exercise": "Read a marks file, convert marks to int, and print the average and the topper.",
+        "mistake": "Forgetting strip(), so values keep \"\\n\" and int conversion or comparisons behave strangely.",
         "interview": {
-          "q": "Why use with for files?",
-          "a": "It guarantees closing the file even if an exception occurs, preventing data loss and leaks."
+          "q": "Why use with open(...) instead of open() and close()?",
+          "a": "The with block guarantees the file is closed when the block ends, even if an exception happens inside."
+        }
+      },
+      {
+        "title": "File Writing",
+        "definition": "File writing saves program data into a file so it survives after the program ends. Mode \"w\" creates the file or erases its old content, while mode \"a\" appends to the end without deleting. You write text with write(), remembering to add your own newline characters, or writelines() for a list of strings. Always use the with statement so the file is flushed and closed properly.",
+        "points": [
+          "\"w\" overwrites from scratch; \"a\" appends; \"x\" fails if file exists",
+          "f.write(text) writes exactly what you give, no automatic newline",
+          "Add \"\\n\" yourself at the end of each line",
+          "writelines(list_of_strings) writes many lines at once",
+          "Writing numbers needs str() or an f-string first"
+        ],
+        "code": "students = [(\"Asha\", 92), (\"Ravi\", 75)]\nwith open(\"report.txt\", \"w\", encoding=\"utf-8\") as f:\n    for name, marks in students:\n        f.write(f\"{name}: {marks}\\n\")\n\nwith open(\"report.txt\", \"a\", encoding=\"utf-8\") as f:\n    f.write(\"Meena: 88\\n\")\n\nwith open(\"report.txt\", encoding=\"utf-8\") as f:\n    print(f.read(), end=\"\")",
+        "output": "Asha: 92\nRavi: 75\nMeena: 88",
+        "exercise": "Write your five subjects and marks to a file, then append a total line using append mode, and print the file.",
+        "mistake": "Opening with \"w\" when you meant to keep old data — \"w\" erases the file immediately, before you write anything.",
+        "interview": {
+          "q": "\"w\" vs \"a\" mode difference?",
+          "a": "\"w\" truncates the file to empty and writes fresh. \"a\" keeps existing content and writes at the end."
         }
       },
       {
@@ -962,21 +1187,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "CSV and JSON handling",
-        "definition": "CSV stores tabular rows separated by commas using csv module reader/writer and DictReader. JSON stores structured data like dicts/lists using json.dump to file and json.load from file; dumps/loads work with strings. Both are standard for data exchange.",
+        "title": "CSV Handling",
+        "definition": "CSV is a plain-text table format where each line is a row and commas separate the columns, used by Excel and data exports. Python's csv module reads and writes it correctly, handling quoted fields that themselves contain commas. csv.DictReader gives each row as a dictionary keyed by the header names, which is much easier than remembering column positions. Always open CSV files with newline=\"\" as the documentation requires.",
         "points": [
-          "csv.writer writes rows; DictReader gives dict rows",
-          "json.dump(obj, file), json.load(file)",
-          "JSON keys are strings; tuples become lists",
-          "indent=2 makes JSON file readable"
+          "import csv; csv.reader(f) gives rows as lists",
+          "csv.DictReader(f) gives rows as dicts using the header row",
+          "csv.writer(f).writerow([...]) writes one row; DictWriter writes dicts",
+          "Open with newline=\"\" and encoding=\"utf-8\"",
+          "All values read from CSV are strings; convert numbers yourself"
         ],
-        "code": "import json, csv\nstudent = {\"name\": \"Asha\", \"marks\": [90, 85]}\nwith open(\"student.json\", \"w\") as f:\n    json.dump(student, f, indent=2)\nwith open(\"student.json\") as f:\n    print(json.load(f))\nwith open(\"marks.csv\", \"w\", newline=\"\") as f:\n    csv.writer(f).writerows([[\"name\",\"marks\"],[\"Asha\",90]])\nprint(open(\"marks.csv\").read())",
-        "output": "{'name': 'Asha', 'marks': [90, 85]}\nname,marks\nAsha,90",
-        "exercise": "Save 3 students to CSV with DictWriter, read back with DictReader, and also dump same data to JSON.",
-        "mistake": "Opening CSV write file without newline='' on Windows, producing blank lines between rows.",
+        "code": "import csv, io\n\ndata = \"name,marks\\nAsha,92\\nRavi,75\\n\"\nrows = list(csv.DictReader(io.StringIO(data)))\nfor row in rows:\n    print(row[\"name\"], int(row[\"marks\"]))\n\nout = io.StringIO()\nwriter = csv.writer(out)\nwriter.writerow([\"name\", \"marks\"])\nwriter.writerow([\"Meena\", 88])\nprint(out.getvalue(), end=\"\")",
+        "output": "Asha 92\nRavi 75\nname,marks\nMeena,88",
+        "exercise": "Write three students to a CSV file with DictWriter, read it back with DictReader, and print the average marks.",
+        "mistake": "Splitting lines on commas manually with split(\",\"), which breaks when a field contains a quoted comma.",
         "interview": {
-          "q": "json.load vs json.loads?",
-          "a": "load reads JSON from file object; loads parses JSON from a string."
+          "q": "Why use csv.DictReader instead of csv.reader?",
+          "a": "Rows become dictionaries keyed by header names, so code reads row[\"marks\"] instead of fragile numeric indexes."
+        }
+      },
+      {
+        "title": "JSON Handling",
+        "definition": "JSON is a text format for structured data — objects, arrays, strings, numbers, booleans and null — used by almost every web API. Python's json module converts between JSON text and Python objects: json.loads() parses text into dicts and lists, and json.dumps() turns Python data back into JSON text. For files, json.load() and json.dump() do the same with file objects. Python dicts, lists, strings, numbers, True/False and None map neatly to JSON types.",
+        "points": [
+          "json.loads(text) parses JSON text into Python objects",
+          "json.dumps(obj) creates JSON text; indent=2 makes it readable",
+          "json.load(f) and json.dump(obj, f) work directly with files",
+          "True/False/None become true/false/null in JSON",
+          "Tuples become arrays; dict keys must be strings in JSON"
+        ],
+        "code": "import json\n\nstudent = {\"name\": \"Asha\", \"marks\": [92, 88], \"passed\": True}\ntext = json.dumps(student, indent=2)\nprint(text)\n\ndata = json.loads('{\"city\": \"Delhi\", \"temp\": 41}')\nprint(data[\"city\"], data[\"temp\"])",
+        "output": "{\n  \"name\": \"Asha\",\n  \"marks\": [\n    92,\n    88\n  ],\n  \"passed\": true\n}\nDelhi 41",
+        "exercise": "Save a student dict to a JSON file with json.dump, load it back, add a new subject mark, and save again.",
+        "mistake": "Using single quotes in JSON text; JSON requires double quotes, so json.loads fails on Python-style dict text.",
+        "interview": {
+          "q": "json.load vs json.loads difference?",
+          "a": "json.load reads from a file object. json.loads (load string) parses JSON text already in a string."
         }
       },
       {
@@ -1036,21 +1281,41 @@ window.CCC_COURSE_PYTHON = [
     ],
     "topics": [
       {
-        "title": "Iterators and generators",
-        "definition": "An iterator returns items one by one with __next__ and raises StopIteration at end; iter() creates it from iterable. A generator is a simpler iterator using yield, producing values lazily without storing all in memory. Ideal for large files and infinite sequences.",
+        "title": "Iterators",
+        "definition": "An iterator is an object that gives values one at a time when you ask with next(), remembering where it stopped. Lists, strings and dicts are iterable, and iter() turns them into an iterator; a for loop does this automatically behind the scenes. When no values remain, next() raises StopIteration, which is how loops know to finish. Iterators are lazy and one-way: once consumed, they cannot restart.",
         "points": [
-          "iter([1,2]) then next() steps through",
-          "yield pauses function, resumes next call",
-          "Generator is exhausted after one full pass",
-          "Memory efficient for big data streams"
+          "iter(iterable) creates an iterator; next(it) gets each value",
+          "StopIteration signals the end; for loops catch it silently",
+          "next(it, default) returns default instead of raising at the end",
+          "An iterator can be consumed only once",
+          "Iterable vs iterator: a list is iterable; iter(list) is the iterator"
         ],
-        "code": "def count_up(n):\n    i = 1\n    while i <= n:\n        yield i\n        i += 1\n\ngen = count_up(3)\nprint(next(gen), next(gen))\nprint(list(gen))",
-        "output": "1 2\n[3]",
-        "exercise": "Write a generator for even numbers up to 20 and another reading lines of a file yielding stripped non-empty lines.",
-        "mistake": "Calling list(gen) twice expecting same values; second time generator is exhausted and gives empty list.",
+        "code": "subjects = [\"CN\", \"DBMS\", \"Java\"]\nit = iter(subjects)\nprint(next(it))\nprint(next(it))\nprint(next(it))\nprint(next(it, \"Done\"))",
+        "output": "CN\nDBMS\nJava\nDone",
+        "exercise": "Create an iterator over your subjects, pull two values with next(), then loop over the rest and observe only the remaining items print.",
+        "mistake": "Trying to loop over an iterator a second time and getting nothing, because it was already exhausted.",
         "interview": {
-          "q": "Iterator vs iterable difference?",
-          "a": "Iterable can be looped (list); iterator is the object producing items one by one via next()."
+          "q": "Iterable vs iterator difference?",
+          "a": "An iterable can produce an iterator (list, str, dict). An iterator is the object that actually yields values one by one via next()."
+        }
+      },
+      {
+        "title": "Generators",
+        "definition": "A generator is a function that uses yield instead of return, producing values one at a time and pausing between them. Each next() call resumes the function exactly where it paused, with all local variables intact. Because values are made on demand, generators can represent huge or even infinite sequences without using much memory. Generator expressions like (n*n for n in range(10)) are the one-line version.",
+        "points": [
+          "yield pauses the function and sends out one value",
+          "State is preserved between next() calls",
+          "Lazy: values are computed only when requested, saving memory",
+          "Generator expression: (expr for item in iterable) with round brackets",
+          "A generator is an iterator: it works in for loops and next()"
+        ],
+        "code": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(list(countdown(5)))\n\nsquares = (n * n for n in range(1, 6))\nprint(sum(squares))",
+        "output": "[5, 4, 3, 2, 1]\n55",
+        "exercise": "Write a generator that yields even numbers up to a limit, and another that yields Fibonacci numbers; print the first 8 of each.",
+        "mistake": "Using return inside a generator expecting it to yield a final value; return simply ends the generator.",
+        "interview": {
+          "q": "Why use a generator instead of returning a list?",
+          "a": "Memory and speed: values are produced lazily one at a time, so huge or infinite sequences work without building a big list."
         }
       },
       {
@@ -1180,21 +1445,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "itertools and functools",
-        "definition": "itertools provides fast iterator tools: chain, combinations, permutations, product, groupby, islice. functools provides reduce, lru_cache for memoization, partial for preset arguments, and wraps for decorators. Both are standard library power tools.",
+        "title": "itertools",
+        "definition": "The itertools module provides fast, memory-efficient building blocks for working with iterators. count() makes an endless counter, cycle() repeats a sequence, and chain() joins several iterables into one stream. Combinations and permutations generate selections and orderings, which is useful in testing and maths problems. Because everything is lazy, you combine these tools and only pull the values you actually need, often with islice().",
         "points": [
-          "combinations: unordered selections",
-          "permutations: ordered arrangements",
-          "@lru_cache caches function results",
-          "partial fixes some arguments in advance"
+          "count(start, step) counts forever; pair with islice to stop",
+          "cycle(iterable) repeats it endlessly",
+          "chain(a, b) streams items from several iterables in order",
+          "combinations(items, r) and permutations(items, r) generate selections",
+          "groupby() groups consecutive items sharing a key (sort first)"
         ],
-        "code": "from itertools import combinations\nfrom functools import lru_cache\nprint(list(combinations([\"A\",\"B\",\"C\"], 2)))\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n-1) + fib(n-2)\nprint(fib(20))",
-        "output": "[('A', 'B'), ('A', 'C'), ('B', 'C')]\n6765",
-        "exercise": "Generate all 2-member teams from 5 students with combinations, and speed up factorial recursion with lru_cache.",
-        "mistake": "Converting huge combinations to list causing memory blow-up; iterate lazily instead.",
+        "code": "from itertools import count, islice, chain, combinations\n\nprint(list(islice(count(10, 5), 4)))\nprint(list(chain([1, 2], \"ab\", (9,))))\nprint(list(combinations([\"A\", \"B\", \"C\"], 2)))",
+        "output": "[10, 15, 20, 25]\n[1, 2, 'a', 'b', 9]\n[('A', 'B'), ('A', 'C'), ('B', 'C')]",
+        "exercise": "Use combinations to list all pairs of your five subjects, and chain to merge three mark lists into one stream.",
+        "mistake": "Converting an infinite iterator like count() directly to a list, which never finishes and hangs the program.",
+        "interview": {
+          "q": "What does itertools.chain do?",
+          "a": "It treats several iterables as one continuous stream, yielding items from each in turn without building a combined list."
+        }
+      },
+      {
+        "title": "functools",
+        "definition": "The functools module provides tools for working with functions themselves. reduce() folds a sequence into one value by repeatedly applying a two-argument function. lru_cache() memoizes function results, which makes recursive functions like Fibonacci dramatically faster. partial() creates a new function with some arguments pre-filled, and wraps() preserves a wrapped function's name and docstring inside decorators.",
+        "points": [
+          "reduce(func, iterable) folds values into a single result",
+          "@lru_cache remembers results for repeated arguments",
+          "partial(func, arg) pre-fills arguments to make a specialised function",
+          "@wraps(original) keeps name/docstring in decorators",
+          "total_ordering fills in comparison methods from __eq__ and __lt__"
+        ],
+        "code": "from functools import reduce, lru_cache, partial\n\nprint(reduce(lambda a, b: a * b, [1, 2, 3, 4]))\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(30))\n\npower_of_two = partial(pow, 2)\nprint(power_of_two(10))",
+        "output": "24\n832040\n1024",
+        "exercise": "Use reduce to find the product of marks, lru_cache to speed a recursive factorial, and partial to make a gst18(price) helper.",
+        "mistake": "Using reduce for simple sums where sum() is clearer, or caching a function whose result depends on changing external state.",
         "interview": {
           "q": "What does lru_cache do?",
-          "a": "Memoizes function results for same arguments, returning cached value and avoiding recomputation."
+          "a": "It stores results for arguments already seen and returns them instantly on repeat calls, trading memory for speed."
         }
       }
     ]
@@ -1255,12 +1540,13 @@ window.CCC_COURSE_PYTHON = [
       },
       {
         "title": "SQLite and Python connectivity",
-        "definition": "sqlite3 module in standard library connects Python to SQLite file database without server setup. Steps: connect, create cursor, execute SQL, commit changes, close. Parameterized queries with ? placeholders prevent SQL injection.",
+        "definition": "sqlite3 module in standard library connects Python to SQLite file database without server setup. Steps: connect, create cursor, execute SQL, commit changes, close. Parameterized queries with ? placeholders prevent SQL injection. SQLite needs no server, which makes it perfect for learning and small applications before moving to bigger databases.",
         "points": [
           "sqlite3.connect('app.db') creates file if missing",
           "cursor.execute(sql, params) runs query",
           "commit() saves INSERT/UPDATE/DELETE",
-          "Use ? placeholders, never f-string SQL with user input"
+          "Use ? placeholders, never f-string SQL with user input",
+          "Always use parameterised queries with ? placeholders instead of formatting SQL strings"
         ],
         "code": "import sqlite3\nconn = sqlite3.connect(\":memory:\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE students (id INTEGER PRIMARY KEY, name TEXT, marks INTEGER)\")\ncur.execute(\"INSERT INTO students (name, marks) VALUES (?, ?)\", (\"Asha\", 92))\nconn.commit()\nprint(cur.execute(\"SELECT * FROM students\").fetchall())\nconn.close()",
         "output": "[(1, 'Asha', 92)]",
@@ -1326,21 +1612,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Routing and templates",
-        "definition": "Routing maps URLs to view functions, with variable parts like /student/<int:id> captured as arguments. Templates using Jinja2 (render_template) separate HTML from Python, with {{ variable }} and {% for %} syntax. Static files go in static folder.",
+        "title": "Flask Routing",
+        "definition": "Routing in Flask connects a URL path to the Python function that should handle it, using the @app.route decorator. When a browser requests that URL, Flask calls the matching function and sends back its return value as the response. Routes can capture parts of the URL, like /student/<name>, and pass them as arguments, with converters such as <int:id> to enforce types. The methods argument controls which HTTP methods, such as GET or POST, a route accepts.",
         "points": [
-          "<name> captures string, <int:id> converts int",
-          "methods=['GET','POST'] allows form submit",
-          "render_template('page.html', data=data)",
-          "Jinja loops/conditions inside HTML"
+          "@app.route(\"/\") maps the home URL to the function below it",
+          "Dynamic parts: @app.route(\"/student/<name>\") passes name as an argument",
+          "Converters: <int:id>, <float:price>, <path:rest>",
+          "methods=[\"GET\", \"POST\"] allows form submissions to the same route",
+          "url_for(\"function_name\") builds URLs safely instead of hardcoding"
         ],
-        "code": "from flask import Flask, render_template_string\napp = Flask(__name__)\n\n@app.route(\"/student/<name>\")\ndef student(name):\n    return render_template_string(\"<h1>Hello {{n}}</h1>\", n=name)\n\n# Visit /student/Asha -> Hello Asha\nprint(\"Route defined: /student/<name>\")",
-        "output": "Route defined: /student/<name>\nBrowser /student/Asha shows heading Hello Asha",
-        "exercise": "Create templates/students.html listing students with Jinja for loop passed from a Flask route.",
-        "mistake": "Building HTML with string concatenation in Python instead of templates, making code messy and unsafe.",
+        "code": "from flask import Flask\n\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef home():\n    return \"Welcome to MCA Study Wala\"\n\n@app.route(\"/student/<name>\")\ndef student(name):\n    return f\"Profile of {name}\"\n\n@app.route(\"/marks/<int:score>\")\ndef marks(score):\n    return \"Pass\" if score >= 40 else \"Fail\"\n\nif __name__ == \"__main__\":\n    app.run(debug=True)",
+        "output": "Visiting / shows \"Welcome to MCA Study Wala\", /student/Asha shows \"Profile of Asha\", and /marks/92 shows \"Pass\".",
+        "exercise": "Create routes for /, /about and /subject/<name> in a small Flask app and test each URL in the browser.",
+        "mistake": "Forgetting the leading slash in a route, or naming two view functions the same, which Flask rejects.",
         "interview": {
-          "q": "What is Jinja2?",
-          "a": "Flask's template engine that embeds variables, loops and conditions inside HTML files."
+          "q": "What does <int:id> in a route do?",
+          "a": "It captures that URL part, converts it to an int, and only matches if the text is a valid integer; otherwise Flask returns 404."
+        }
+      },
+      {
+        "title": "Flask Templates",
+        "definition": "Templates are HTML files with placeholders that Flask fills with data using the Jinja2 engine, keeping design separate from Python logic. render_template(\"index.html\", name=name) loads a file from the templates folder and passes variables into it. Inside the template, {{ name }} prints a value, and {% for %} and {% if %} provide loops and conditions. Template inheritance with {% extends \"base.html\" %} lets every page share one common layout.",
+        "points": [
+          "Templates live in a templates/ folder next to your app",
+          "render_template(\"page.html\", key=value) passes data in",
+          "{{ variable }} prints; {% if %} / {% for %} control flow",
+          "{% extends \"base.html\" %} plus {% block %} shares layout across pages",
+          "Jinja auto-escapes HTML in variables, protecting against XSS"
+        ],
+        "code": "# app.py\nfrom flask import Flask, render_template\n\napp = Flask(__name__)\n\n@app.route(\"/result\")\ndef result():\n    student = {\"name\": \"Asha\", \"marks\": 92}\n    return render_template(\"result.html\", student=student)\n\n# templates/result.html\n# <h1>{{ student.name }}</h1>\n# <p>Marks: {{ student.marks }}</p>\n# {% if student.marks >= 40 %}<p>Pass</p>{% endif %}",
+        "output": "Visiting /result shows a page with heading \"Asha\", \"Marks: 92\" and \"Pass\".",
+        "exercise": "Build a subjects page: pass a list of subjects from the route and loop over it in the template with {% for %}.",
+        "mistake": "Putting templates in the project root instead of a templates/ folder, so Flask raises TemplateNotFound.",
+        "interview": {
+          "q": "Why use templates instead of returning HTML strings from routes?",
+          "a": "Separation of concerns: designers edit HTML, logic stays in Python, layouts are shared, and escaping is handled automatically."
         }
       },
       {
@@ -1455,12 +1761,13 @@ window.CCC_COURSE_PYTHON = [
       },
       {
         "title": "pip and package management",
-        "definition": "pip installs packages from PyPI: pip install flask, pip list shows installed, pip freeze > requirements.txt records versions for reproducibility. Pin versions for stable deployment. Use pip install -r requirements.txt to recreate environment elsewhere.",
+        "definition": "pip installs packages from PyPI: pip install flask, pip list shows installed, pip freeze > requirements.txt records versions for reproducibility. Pin versions for stable deployment. Use pip install -r requirements.txt to recreate environment elsewhere. pip is the installer; package management is the wider discipline of versions, environments and reproducibility.",
         "points": [
           "pip install package==version pins version",
           "requirements.txt lists dependencies",
           "pip uninstall removes package",
-          "Upgrade carefully: pip install --upgrade pkg"
+          "Upgrade carefully: pip install --upgrade pkg",
+          "requirements.txt records exact versions so the same environment can be recreated anywhere"
         ],
         "code": "# pip install requests\n# pip freeze > requirements.txt\n# pip install -r requirements.txt\nimport importlib.metadata as md\nprint(\"pip version check via terminal: pip --version\")\ntry:\n    print(\"requests:\", md.version(\"requests\"))\nexcept Exception:\n    print(\"requests not installed\")",
         "output": "pip version check via terminal: pip --version\nrequests: 2.x (or not installed message)",
@@ -1508,21 +1815,41 @@ window.CCC_COURSE_PYTHON = [
         }
       },
       {
-        "title": "Unit testing with unittest and pytest",
-        "definition": "Unit tests verify small functions automatically with assert statements, catching regressions when code changes. unittest is built-in with TestCase classes; pytest is popular external tool with simple test_ functions and rich output. Name files test_*.py.",
+        "title": "Unit Testing with unittest",
+        "definition": "unittest is Python's built-in testing framework, inspired by Java's JUnit. Tests are written as methods inside a class that inherits from unittest.TestCase, using assertion methods like assertEqual and assertRaises. setUp() runs before each test to prepare fresh data, and tearDown() cleans up after. You run everything with python -m unittest, and no installation is needed because it ships with Python.",
         "points": [
-          "Arrange, Act, Assert pattern",
-          "pytest discovers test_ functions automatically",
-          "unittest: self.assertEqual(result, expected)",
-          "Test edge cases: empty, zero, negative"
+          "Class inherits unittest.TestCase; test methods start with test_",
+          "Assertions: assertEqual, assertTrue, assertIn, assertRaises",
+          "setUp() prepares state before each test; tearDown() cleans up",
+          "Run with: python -m unittest test_module.py",
+          "Built into Python: nothing to install"
         ],
-        "code": "# Save as test_calc.py and run: pytest test_calc.py\ndef add(a, b):\n    return a + b\n\ndef test_add():\n    assert add(2, 3) == 5\n    assert add(-1, 1) == 0\n\nif __name__ == \"__main__\":\n    test_add()\n    print(\"All tests passed\")",
-        "output": "All tests passed",
-        "exercise": "Write pytest tests for is_prime and factorial including edge cases 0, 1 and negative input handling.",
-        "mistake": "Testing only happy path values and missing edge cases where bugs actually hide.",
+        "code": "import unittest\n\ndef add(a, b):\n    return a + b\n\nclass TestAdd(unittest.TestCase):\n    def test_positive(self):\n        self.assertEqual(add(2, 3), 5)\n\n    def test_negative(self):\n        self.assertEqual(add(-1, 1), 0)\n\nif __name__ == \"__main__\":\n    unittest.main(verbosity=2)",
+        "output": "test_negative ... ok\ntest_positive ... ok\nRan 2 tests in 0.001s\nOK",
+        "exercise": "Write unittest tests for a percentage(marks, total) function, including the zero-total edge case with assertRaises.",
+        "mistake": "Naming test methods without the test_ prefix, so unittest silently never runs them.",
         "interview": {
-          "q": "unittest vs pytest difference?",
-          "a": "unittest is built-in class-based; pytest is external, simpler function-based with fixtures and plugins."
+          "q": "What is setUp() in unittest?",
+          "a": "A method run before every test method, used to create fresh objects or data so tests do not affect each other."
+        }
+      },
+      {
+        "title": "Unit Testing with pytest",
+        "definition": "pytest is the most popular external testing framework for Python, loved for its simplicity. Tests are plain functions starting with test_, and you check results with the normal assert statement instead of special assertion methods. When an assert fails, pytest shows the actual values involved, making debugging fast. Fixtures provide shared setup, parametrize runs one test with many inputs, and it can also run existing unittest tests unchanged.",
+        "points": [
+          "Plain functions: def test_add(): assert add(2, 3) == 5",
+          "Install with pip install pytest; run with the pytest command",
+          "Rich failure output shows the values inside failed asserts",
+          "@pytest.mark.parametrize runs one test over many input rows",
+          "Fixtures (@pytest.fixture) provide reusable setup and teardown"
+        ],
+        "code": "# Save as test_calc.py and run: pytest test_calc.py\nimport pytest\n\ndef divide(a, b):\n    return a / b\n\ndef test_divide():\n    assert divide(10, 2) == 5\n\ndef test_divide_by_zero():\n    with pytest.raises(ZeroDivisionError):\n        divide(10, 0)\n\n@pytest.mark.parametrize(\"a,b,expected\", [(2, 3, 5), (-1, 1, 0)])\ndef test_add(a, b, expected):\n    assert a + b == expected",
+        "output": "pytest reports: 4 passed (test_divide, test_divide_by_zero, and test_add run twice via parametrize).",
+        "exercise": "Write pytest tests for is_prime using parametrize with primes, non-primes, 0, 1 and a negative number.",
+        "mistake": "Naming the file or function without the test_ prefix, so pytest collects zero tests and reports success misleadingly.",
+        "interview": {
+          "q": "unittest vs pytest: which should a beginner choose?",
+          "a": "pytest for new projects: simpler syntax and better failure messages. unittest needs no install and is common in older codebases."
         }
       },
       {
@@ -1617,12 +1944,13 @@ window.CCC_COURSE_PYTHON = [
       },
       {
         "title": "Git and GitHub workflow",
-        "definition": "Git tracks code versions locally; GitHub hosts repositories for collaboration and portfolio. Workflow: git init, add, commit with clear message, branch for features, push to GitHub, pull request for review. .gitignore excludes venv, __pycache__, secrets.",
+        "definition": "Git tracks code versions locally; GitHub hosts repositories for collaboration and portfolio. Workflow: git init, add, commit with clear message, branch for features, push to GitHub, pull request for review. .gitignore excludes venv, __pycache__, secrets. Git works fully offline on your machine, while GitHub adds hosting, collaboration and portfolio visibility.",
         "points": [
           "git status, add, commit, push, pull",
           "Branch: git checkout -b feature-name",
           "Commit messages: short imperative summary",
-          "Never commit passwords or .env secrets"
+          "Never commit passwords or .env secrets",
+          "Pull requests on GitHub are where code review and discussion happen before merging"
         ],
         "code": "# Terminal workflow\n# git init\n# git add .\n# git commit -m \"Add student CRUD module\"\n# git branch feature-login\n# git push origin main\nprint(\"Workflow: init -> add -> commit -> push\")",
         "output": "Workflow: init -> add -> commit -> push",

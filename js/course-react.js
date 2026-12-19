@@ -74,34 +74,68 @@ exercise:"Write a small page in plain JavaScript that updates a counter, then re
 mistake:"Trying to use document.getElementById and innerHTML inside React components, which fights React instead of letting state drive the UI.",
 interview:{q:"How is React different from plain JavaScript DOM code?",a:"Plain JavaScript imperatively manipulates DOM nodes, while React declaratively renders UI from state and updates the DOM for you."}},
 
-{title:"SPA and component-based architecture",
-definition:"A Single Page Application loads one HTML page and then swaps views in the browser without full page reloads, which makes navigation feel fast like a mobile app. Component-based architecture supports this by building every screen from nested components, each owning its markup, logic and styling. Data flows down from parent to child through props, while events flow back up through callback functions.",
-points:["An SPA loads once and updates views in the browser","Screens are trees of nested components","Props carry data down; callbacks send events up","Small components are easier to reuse and debug"],
+{title:"Single Page Application (SPA)",
+definition:"A Single Page Application loads one HTML page once, and then updates only the parts of the screen that change instead of reloading the whole page. Navigation feels fast and app-like because the browser does not fetch a fresh page for every click. React Router changes the URL and swaps components on the client side to imitate separate pages. Data is usually fetched from APIs as JSON and rendered by JavaScript in the browser.",
+points:["One HTML page loads first; views update without reload","Navigation is handled in the browser by a router","Data comes from APIs as JSON","Feels fast, like a mobile app","First load can be heavier; SEO needs extra care"],
 code:`import { useState } from "react";
 
-function Header() {
-  return <header><h1>My App</h1></header>;
+function Home() {
+  return <h2>Home Page</h2>;
 }
 
-function Page({ name }) {
-  return <main><p>Showing the {name} page.</p></main>;
+function About() {
+  return <h2>About Page</h2>;
 }
 
 export default function App() {
-  const [page, setPage] = useState("Home");
+  const [page, setPage] = useState("home");
+
   return (
     <div>
-      <Header />
-      <button onClick={() => setPage("Home")}>Home</button>
-      <button onClick={() => setPage("About")}>About</button>
-      <Page name={page} />
+      <nav>
+        <button onClick={() => setPage("home")}>Home</button>
+        <button onClick={() => setPage("about")}>About</button>
+      </nav>
+      {page === "home" ? <Home /> : <About />}
+      <p>Notice: the page never reloads.</p>
     </div>
   );
 }`,
-output:"Clicking Home or About changes the page text instantly with no reload.",
-exercise:"Build an SPA shell with Header, Sidebar and Content components and switch the content with two buttons.",
-mistake:"Building one giant App component containing the whole page instead of splitting it into focused components.",
-interview:{q:"What is a Single Page Application?",a:"An SPA is a web app that loads a single HTML page and updates views dynamically in the browser without full reloads."}},
+output:"Clicking Home or About swaps the heading instantly with no browser page reload.",
+exercise:"Build a small SPA with three views (Home, Courses, Contact) switched by state, without using anchor page reloads.",
+mistake:"Using plain <a href> links that reload the full page, which destroys SPA state. Use router Link components instead.",
+interview:{q:"What makes an app a Single Page Application?",a:"Only one HTML page is loaded from the server; JavaScript updates the view and URL on the client without full page reloads."}},
+
+{title:"Component-Based Architecture",
+definition:"Component-based architecture means building the interface from small, independent and reusable pieces called components. Each component manages its own markup and logic, and components are composed together like building blocks to form full pages. Data flows down through props, while events flow up through callback functions. This structure makes large applications easier to understand, test, reuse and maintain as a team.",
+points:["UI is split into small reusable components","Components compose together to build pages","Props pass data down from parent to child","Callbacks pass events up from child to parent","Each component can be tested and reused separately"],
+code:`function Header({ title }) {
+  return <header><h1>{title}</h1></header>;
+}
+
+function CourseCard({ name, lessons }) {
+  return (
+    <article>
+      <h3>{name}</h3>
+      <p>{lessons} lessons</p>
+    </article>
+  );
+}
+
+export default function App() {
+  return (
+    <div>
+      <Header title="ClickCodeCrack Courses" />
+      <CourseCard name="React" lessons={80} />
+      <CourseCard name="Java" lessons={85} />
+      <CourseCard name="Python" lessons={82} />
+    </div>
+  );
+}`,
+output:"A header followed by three course cards, all rendered by reusing the same CourseCard component.",
+exercise:"Break a profile page into Avatar, Bio and Stats components and compose them inside App.",
+mistake:"Putting the entire page in one giant component, which becomes hard to reuse, test and debug.",
+interview:{q:"Why is component-based architecture useful?",a:"Small reusable components with clear props make the UI easier to build, test, maintain and scale across a team."}},
 
 {title:"Setting up React with Vite",
 definition:"Vite is a modern build tool that creates a React project with a fast development server and instant hot module replacement, so edits appear in the browser almost immediately. You scaffold the project from the terminal, install dependencies, and start the dev server. Vite also bundles the final production build when you are ready to deploy.",
@@ -184,30 +218,60 @@ exercise:"Change the root element id in index.html and main.jsx together and con
 mistake:"Calling root.render again and again to update the screen instead of changing state inside components.",
 interview:{q:"What triggers a re-render in React?",a:"A change in a component's state or in the props it receives from its parent."}},
 
-{title:"Virtual DOM and reconciliation",
-definition:"The Virtual DOM is a lightweight JavaScript copy of the UI tree that React keeps in memory. When state changes, React builds a new virtual tree and compares it with the previous one in a process called reconciliation, then applies only the real DOM changes that are actually needed. Keys help React match list items between renders so it can reuse existing DOM nodes correctly.",
-points:["The Virtual DOM is an in-memory UI description","Reconciliation diffs the old and new trees","Only necessary real DOM updates are applied","Keys identify list items across renders"],
+{title:"Virtual DOM",
+definition:"The Virtual DOM is a lightweight JavaScript representation of the real DOM tree kept in memory by React. When state or props change, React builds a new Virtual DOM tree describing how the UI should look now. Working with this plain JavaScript tree is much faster than touching the real DOM, which is slow because the browser recalculates layout and painting. React then compares the new tree with the previous one to find the smallest set of real changes needed.",
+points:["A lightweight in-memory copy of the UI structure","Created again on every render from state and props","Plain JavaScript objects, so very fast to build","Avoids slow direct manipulation of the real DOM","Compared with the previous tree to find changes"],
 code:`import { useState } from "react";
 
 export default function App() {
-  const [items, setItems] = useState(["Apple", "Banana"]);
+  const [count, setCount] = useState(0);
+
+  // Every render, React builds a Virtual DOM tree like:
+  // div -> h1 ("Count: 0"), button ("Increase")
+  // Only the changed text node is updated in the real DOM.
   return (
     <div>
-      <ul>
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-      <button onClick={() => setItems([...items, "Mango"])}>
-        Add Mango
-      </button>
+      <h1>Count: {count}</h1>
+      <button onClick={() => setCount(count + 1)}>Increase</button>
     </div>
   );
 }`,
-output:"Clicking the button adds one list item; existing items are reused, not rebuilt.",
-exercise:"Add a remove button for each list item and observe that only the removed row disappears.",
-mistake:"Using the array index as key for lists that can be reordered or filtered, which can mix up item state.",
-interview:{q:"What is reconciliation?",a:"Reconciliation is React's process of comparing the previous and new element trees to decide the minimal DOM updates."}}
+output:"Each click updates only the number text in the real DOM; the rest of the page is untouched.",
+exercise:"Add a second counter and observe in React DevTools that only the changed component re-renders.",
+mistake:"Directly editing the real DOM with document.querySelector inside React, which fights with the Virtual DOM and causes bugs.",
+interview:{q:"What is the Virtual DOM?",a:"A lightweight JavaScript representation of the UI that React compares between renders to compute minimal real DOM updates."}},
+
+{title:"Reconciliation",
+definition:"Reconciliation is the process where React compares the new Virtual DOM tree with the previous one and decides what to change in the real DOM. If an element keeps the same type, React updates only its changed props and reuses the existing DOM node. If the type changes, React removes the old subtree and builds a fresh one. Keys help React match list items correctly across renders, so state stays attached to the right item.",
+points:["Diffing compares new and old Virtual DOM trees","Same element type: update props, reuse DOM node","Different type: destroy old subtree, create new one","Keys identify list items across renders","Only the minimum changes reach the real DOM"],
+code:`import { useState } from "react";
+
+export default function App() {
+  const [students, setStudents] = useState([
+    { id: 1, name: "Asha" },
+    { id: 2, name: "Rohan" },
+    { id: 3, name: "Meera" },
+  ]);
+
+  function removeFirst() {
+    setStudents(students.slice(1));
+  }
+
+  return (
+    <div>
+      <ul>
+        {students.map((s) => (
+          <li key={s.id}>{s.name}</li>
+        ))}
+      </ul>
+      <button onClick={removeFirst}>Remove first</button>
+    </div>
+  );
+}`,
+output:"Removing the first student deletes only that list item; keys let React match the remaining items correctly.",
+exercise:"Create a todo list with stable id keys, delete items from the middle and verify the remaining items keep their state.",
+mistake:"Using the array index as key in a list that can be reordered or filtered, which attaches state to the wrong item.",
+interview:{q:"Why are keys important in reconciliation?",a:"Keys give list items a stable identity so React can match old and new items correctly and preserve their state and DOM nodes."}}
 ]},
 {title:"Module 2: Components and Props",
 assignment:"Build a student directory page: a reusable StudentCard component receiving name, course and marks as props, rendered from a list of at least five students with a pass or fail badge shown conditionally.",
@@ -1173,34 +1237,80 @@ exercise:"Fetch posts from jsonplaceholder and display the first ten titles.",
 mistake:"Hard-coding sample data in components instead of designing around the real API response shape.",
 interview:{q:"What is a REST API?",a:"An HTTP interface where resources are addressed by URLs and manipulated with standard methods, usually returning JSON."}},
 
-{title:"Fetch API and Axios",
-definition:"The Fetch API is built into browsers and returns promises, but it does not reject on HTTP error statuses and needs manual JSON parsing. Axios is a popular library that adds automatic JSON handling, interceptors for auth headers, request cancellation and clearer errors. Either works; choose Axios when an app makes many authenticated calls.",
-points:["Fetch is built in; Axios is installed","Fetch needs res.json() and manual error checks","Axios supports interceptors and defaults","Both return promises"],
+{title:"Fetch API",
+definition:"The Fetch API is the browser built-in way to make HTTP requests and receive responses as promises. You call fetch with a URL, then convert the response body using methods like response.json. Fetch does not reject its promise for HTTP error statuses like 404 or 500, so you must check response.ok yourself. It needs no installation, which makes it a good default for simple API calls.",
+points:["Built into the browser; nothing to install","Returns a promise that resolves to a Response","Check response.ok because HTTP errors do not reject","Parse the body with response.json() or response.text()","Supports AbortController to cancel requests"],
 code:`import { useEffect, useState } from "react";
-// With Axios: import axios from "axios";
-// const res = await axios.get(url); setPosts(res.data);
+
+export default function App() {
+  const [users, setUsers] = useState([]);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    async function loadUsers() {
+      try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        if (!response.ok) {
+          throw new Error("Request failed: " + response.status);
+        }
+        const data = await response.json();
+        setUsers(data.slice(0, 3));
+      } catch (err) {
+        setError(err.message);
+      }
+    }
+    loadUsers();
+  }, []);
+
+  if (error) return <p>Error: {error}</p>;
+  return (
+    <ul>
+      {users.map((user) => (
+        <li key={user.id}>{user.name}</li>
+      ))}
+    </ul>
+  );
+}`,
+output:"A list of the first three user names from the API, or an error message if the request fails.",
+exercise:"Fetch posts from JSONPlaceholder and display the first five titles; then break the URL and confirm your error handling works.",
+mistake:"Assuming fetch throws on a 404 response. It resolves normally, so forgetting the response.ok check hides real errors.",
+interview:{q:"Does fetch reject on HTTP 404?",a:"No. Fetch only rejects on network failure, so you must check response.ok or response.status yourself."}},
+
+{title:"Axios",
+definition:"Axios is a popular promise-based HTTP client library that you install with npm. It automatically converts JSON responses into JavaScript objects, so there is no extra parsing step. Unlike fetch, Axios rejects its promise for HTTP error statuses, which makes error handling simpler and more consistent. It also offers interceptors, request timeouts and easy default headers through a configured instance.",
+points:["Install with: npm install axios","JSON responses are parsed automatically","Rejects on HTTP error statuses like 404 and 500","Interceptors can add auth tokens to every request","axios.create makes a reusable configured instance"],
+code:`import { useEffect, useState } from "react";
+import axios from "axios";
+
+const api = axios.create({
+  baseURL: "https://jsonplaceholder.typicode.com",
+  timeout: 5000,
+});
 
 export default function App() {
   const [posts, setPosts] = useState([]);
+  const [error, setError] = useState("");
+
   useEffect(() => {
-    const load = async () => {
-      const res = await fetch("https://jsonplaceholder.typicode.com/posts");
-      if (!res.ok) throw new Error("Request failed");
-      const data = await res.json();
-      setPosts(data.slice(0, 3));
-    };
-    load();
+    api
+      .get("/posts", { params: { _limit: 3 } })
+      .then((response) => setPosts(response.data))
+      .catch((err) => setError(err.message));
   }, []);
+
+  if (error) return <p>Error: {error}</p>;
   return (
-    <ol>
-      {posts.map((post) => <li key={post.id}>{post.title}</li>)}
-    </ol>
+    <ul>
+      {posts.map((post) => (
+        <li key={post.id}>{post.title}</li>
+      ))}
+    </ul>
   );
 }`,
-output:"The first three post titles from the API.",
-exercise:"Rewrite this fetch using Axios and compare the error handling code.",
-mistake:"Assuming fetch rejects on a 404 or 500 response; it only rejects on network failure, so check res.ok.",
-interview:{q:"Fetch vs Axios: one key difference?",a:"Axios rejects on HTTP error statuses and parses JSON automatically; fetch requires manual checks."}},
+output:"A list of three post titles loaded through the configured Axios instance.",
+exercise:"Create an Axios instance for JSONPlaceholder and fetch one user by id, showing the name and email.",
+mistake:"Reading response instead of response.data, which gives the full Axios response object rather than the API payload.",
+interview:{q:"How is Axios different from fetch?",a:"Axios auto-parses JSON, rejects on HTTP error statuses, and supports interceptors, timeouts and configured instances."}},
 
 {title:"GET POST PUT PATCH DELETE",
 definition:"HTTP methods describe the operation: GET reads data, POST creates a new resource, PUT replaces a resource completely, PATCH updates part of it, and DELETE removes it. In React you call these from effects or event handlers and then update local state to match the server result. Sending JSON requires the Content-Type header and a stringified body.",
@@ -1235,37 +1345,83 @@ exercise:"Send a PATCH request updating only a post title and display the respon
 mistake:"Forgetting the Content-Type application/json header, so the server cannot parse the request body.",
 interview:{q:"PUT vs PATCH: what is the difference?",a:"PUT replaces the whole resource; PATCH applies a partial update to selected fields."}},
 
-{title:"Loading and error states",
-definition:"Every API call has three UI states: loading while waiting, success with data, and error when something fails. Tracking these with state lets you show a spinner or skeleton, then content, or a friendly error with a retry button. Handling all three is what separates a demo from a professional app.",
-points:["Track loading, data and error in state","Show a spinner or skeleton while loading","Show a clear message and retry on error","Always clear loading in a finally step"],
+{title:"Loading States",
+definition:"A loading state tells the user that data is on its way, so the screen never looks broken or frozen. You typically keep a boolean loading flag that starts as true, shows a spinner or skeleton, and turns false when the request finishes. The finally block is the safest place to switch loading off because it runs on both success and failure. Good loading UI also disables buttons to prevent duplicate submissions.",
+points:["Show a spinner or skeleton while data loads","Start loading as true for the first fetch","Turn loading off in finally so it always resets","Disable submit buttons while a request is running","Skeleton screens feel faster than blank pages"],
 code:`import { useEffect, useState } from "react";
 
 export default function App() {
-  const [users, setUsers] = useState([]);
+  const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+
   useEffect(() => {
-    fetch("https://jsonplaceholder.typicode.com/users")
-      .then((res) => {
-        if (!res.ok) throw new Error("Could not load users");
-        return res.json();
-      })
-      .then((data) => setUsers(data.slice(0, 3)))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+    async function load() {
+      try {
+        const response = await fetch("https://jsonplaceholder.typicode.com/posts?_limit=3");
+        const data = await response.json();
+        setCourses(data);
+      } catch (err) {
+        console.error(err);
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
   }, []);
-  if (loading) return <p>Loading users...</p>;
-  if (error) return <p>Error: {error}</p>;
+
+  if (loading) return <p>Loading courses, please wait...</p>;
   return (
     <ul>
-      {users.map((u) => <li key={u.id}>{u.name}</li>)}
+      {courses.map((course) => (
+        <li key={course.id}>{course.title}</li>
+      ))}
     </ul>
   );
 }`,
-output:"A loading message, then the user list, or an error message if the request fails.",
-exercise:"Add a retry button that re-runs the fetch after an error.",
-mistake:"Showing a blank screen during loading and silently swallowing errors in an empty catch block.",
-interview:{q:"What three states should API UI handle?",a:"Loading, success with data, and error with a recovery option."}},
+output:"A loading message appears first, then it is replaced by the list of three titles.",
+exercise:"Add a loading spinner to an API page and delay the response with browser throttling to see it clearly.",
+mistake:"Forgetting to set loading back to false when the request fails, leaving the spinner running forever.",
+interview:{q:"Why should loading be reset in a finally block?",a:"Finally runs whether the request succeeds or fails, so the loading indicator never gets stuck."}},
+
+{title:"Error States",
+definition:"An error state stores what went wrong during a request so the UI can show a helpful message instead of crashing or staying blank. Good error UI explains the problem in simple words and offers a retry button that runs the request again. Errors should be cleared before a new attempt so old messages do not linger. Never show raw technical errors or stack traces directly to end users.",
+points:["Store the error message in state when a request fails","Show a friendly message, not a stack trace","Provide a retry button to run the request again","Clear the old error before each new attempt","Handle empty results separately from real errors"],
+code:`import { useCallback, useEffect, useState } from "react";
+
+export default function App() {
+  const [user, setUser] = useState(null);
+  const [error, setError] = useState("");
+
+  const loadUser = useCallback(async () => {
+    setError("");
+    try {
+      const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+      if (!response.ok) throw new Error("Server returned " + response.status);
+      setUser(await response.json());
+    } catch (err) {
+      setError("Could not load the user. Please check your connection.");
+    }
+  }, []);
+
+  useEffect(() => {
+    loadUser();
+  }, [loadUser]);
+
+  if (error) {
+    return (
+      <div>
+        <p>{error}</p>
+        <button onClick={loadUser}>Retry</button>
+      </div>
+    );
+  }
+  if (!user) return <p>Loading...</p>;
+  return <h2>{user.name} ({user.email})</h2>;
+}`,
+output:"The user name and email appear, or a friendly error message with a working Retry button if loading fails.",
+exercise:"Disconnect your network, load an API page, and verify a clear error with retry appears instead of a blank screen.",
+mistake:"Only logging errors to the console and showing nothing, leaving users staring at an empty page with no explanation.",
+interview:{q:"What should a good error state contain?",a:"A clear human-readable message, a way to retry, and no raw technical details exposed to the user."}},
 
 {title:"API response handling",
 definition:"API responses need shaping before display: check the status, parse JSON, handle empty results, and map fields to what your components expect. Centralising calls in a small api module keeps components clean and makes base URLs, headers and error formats consistent. Always guard against unexpected shapes so a bad response cannot crash the page.",
@@ -1382,39 +1538,84 @@ exercise:"Move your API base URL into .env and restart the dev server to verify 
 mistake:"Expecting .env changes to apply without restarting the Vite dev server.",
 interview:{q:"Why use environment variables in React?",a:"To configure values like API URLs per environment without changing code, keeping secrets off the frontend."}},
 
-{title:"Pagination and search",
-definition:"Pagination loads data in pages instead of all at once, using page and limit parameters, while search filters results by a query the user types. Debouncing search input avoids firing a request on every keystroke, and resetting to page one when the query changes prevents empty results. The UI shows page controls and a result count so users know where they are.",
-points:["Request one page at a time with limit and offset","Debounce search input before fetching","Reset to page 1 when the query changes","Show total results and page controls"],
-code:`import { useEffect, useState } from "react";
+{title:"Pagination",
+definition:"Pagination splits a long list into smaller pages so users see a manageable number of items at a time. On the client side you calculate the start index from the current page and slice the array to get only that page items. For very large data, the server should return one page at a time using page and limit parameters. Previous and Next buttons must be disabled at the first and last page to prevent invalid navigation.",
+points:["Show a fixed number of items per page","totalPages = Math.ceil(items.length / perPage)","slice(start, start + perPage) gives page items","Disable Previous on page 1 and Next on last page","Use server-side paging for very large datasets"],
+code:`import { useState } from "react";
+
+const allCourses = [
+  "HTML", "CSS", "JavaScript", "React", "Node",
+  "Java", "Python", "SQL", "DSA", "GATE CS",
+];
+const PER_PAGE = 4;
 
 export default function App() {
-  const [posts, setPosts] = useState([]);
   const [page, setPage] = useState(1);
-  const [query, setQuery] = useState("");
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      fetch("https://jsonplaceholder.typicode.com/posts?_page=" + page + "&_limit=5&q=" + query)
-        .then((res) => res.json())
-        .then(setPosts);
-    }, 400);
-    return () => clearTimeout(timer);
-  }, [page, query]);
+  const totalPages = Math.ceil(allCourses.length / PER_PAGE);
+  const start = (page - 1) * PER_PAGE;
+  const pageItems = allCourses.slice(start, start + PER_PAGE);
+
   return (
     <div>
-      <input value={query} onChange={(e) => { setQuery(e.target.value); setPage(1); }} placeholder="Search posts" />
       <ul>
-        {posts.map((p) => <li key={p.id}>{p.title}</li>)}
+        {pageItems.map((course) => (
+          <li key={course}>{course}</li>
+        ))}
       </ul>
-      <button disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button>
-      <span> Page {page} </span>
-      <button onClick={() => setPage(page + 1)}>Next</button>
+      <button disabled={page === 1} onClick={() => setPage(page - 1)}>
+        Previous
+      </button>
+      <span> Page {page} of {totalPages} </span>
+      <button disabled={page === totalPages} onClick={() => setPage(page + 1)}>
+        Next
+      </button>
     </div>
   );
 }`,
-output:"Five posts per page with debounced search and working page buttons.",
-exercise:"Add a page-size selector offering 5, 10 or 20 results per page.",
-mistake:"Fetching the entire dataset and paginating in the browser when the API supports server-side paging.",
-interview:{q:"What is debouncing in search?",a:"Waiting briefly after typing stops before sending the request, reducing unnecessary API calls."}}
+output:"Four courses per page across three pages, with Previous and Next buttons disabling at the ends.",
+exercise:"Paginate a list of 25 students showing 5 per page, and add numbered page buttons.",
+mistake:"Forgetting to reset to page 1 after filtering, so the user lands on an empty page beyond the results.",
+interview:{q:"How do you calculate the items for the current page?",a:"Start index is (page - 1) multiplied by items per page, then slice the array from start to start plus items per page."}},
+
+{title:"Search",
+definition:"Search lets users type a query and instantly see only the items that match. The input value is stored in state, and the visible list is derived by filtering the original data, usually with a case-insensitive includes check. The original data must never be mutated, because clearing the search should bring back the full list. For API search, debouncing waits briefly after typing stops so the server is not flooded with requests.",
+points:["Store the query text in state from the input","Filter with toLowerCase and includes for matching","Derive the filtered list; never mutate original data","Show a no results message when nothing matches","Debounce API searches to reduce requests"],
+code:`import { useMemo, useState } from "react";
+
+const courses = ["HTML", "CSS", "JavaScript", "React", "Java", "Python", "SQL"];
+
+export default function App() {
+  const [query, setQuery] = useState("");
+
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return courses;
+    return courses.filter((course) => course.toLowerCase().includes(q));
+  }, [query]);
+
+  return (
+    <div>
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Search courses..."
+      />
+      {results.length === 0 ? (
+        <p>No courses found for "{query}"</p>
+      ) : (
+        <ul>
+          {results.map((course) => (
+            <li key={course}>{course}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}`,
+output:"Typing filters the course list instantly, and a clear message appears when nothing matches.",
+exercise:"Add search to a student list that matches by name or city, ignoring letter case.",
+mistake:"Filtering the state array itself and overwriting it, so deleted items never come back when the search is cleared.",
+interview:{q:"Why should search results be derived instead of stored?",a:"Deriving from the original data and query keeps a single source of truth and avoids stale or lost items."}}
 ]},
 {title:"Module 7: Advanced React",
 assignment:"Take a small shop app and upgrade it: cart state with Redux Toolkit or Zustand, a lazily loaded checkout page with Suspense, an error boundary, and one memoised expensive list.",
@@ -1942,21 +2143,54 @@ exercise:"Find any dangerouslySetInnerHTML usage in a project and replace it wit
 mistake:"Hiding an admin button in the UI and assuming the admin API is therefore protected.",
 interview:{q:"How does React help prevent XSS?",a:"It escapes values interpolated in JSX so user input is rendered as text, not markup."}},
 
-{title:"Production build and deployment",
-definition:"A production build bundles and minifies your code into optimised static files in the dist folder, removing development warnings and shrinking downloads. You deploy that folder to hosts like Vercel, Netlify or any static server, with a rewrite rule sending unknown paths to index.html so client-side routes work on refresh. Environment variables for the live API are configured in the hosting dashboard.",
-points:["npm run build creates the dist folder","Deploy dist to Vercel, Netlify or similar","Add SPA fallback rewrites for routing","Set production env variables on the host"],
-code:`// Terminal workflow:
-// npm run build        -> creates dist/
-// npm run preview      -> test the production build locally
-// Deploy the dist folder, or connect the repo to Vercel/Netlify.
+{title:"Production Build",
+definition:"A production build converts your development code into optimised files that are ready for real users. Running npm run build with Vite bundles and minifies JavaScript and CSS, removes unused code through tree shaking, and adds hashed file names for safe caching. The output goes into the dist folder as plain static files. You should preview this build locally with npm run preview to catch problems before deploying.",
+points:["Command: npm run build creates the dist folder","Code is minified and unused parts are removed","Hashed asset names allow long-term browser caching","Environment variables must start with VITE_ in Vite","Test the build locally with npm run preview"],
+code:`// Terminal commands for a Vite React app:
+//   npm run build      -> creates optimised dist/ folder
+//   npm run preview    -> serves the production build locally
+//
+// dist/
+//   index.html
+//   assets/index-a1b2c3.js    (minified, hashed name)
+//   assets/index-d4e5f6.css
+//
+// .env file example (only VITE_ variables reach the browser):
+//   VITE_API_URL=https://api.example.com
 
 export default function App() {
-  return <h1>Ready for production</h1>;
+  return <h1>API: {import.meta.env.VITE_API_URL}</h1>;
 }`,
-output:"The build finishes with chunk sizes listed and dist ready to deploy.",
-exercise:"Build your app, preview it locally, then deploy it and test refreshing on a nested route.",
-mistake:"Deploying without an SPA fallback, so refreshing on /dashboard returns a 404 from the host.",
-interview:{q:"What does a production build do?",a:"It bundles, minifies and optimises the app into static files ready for fast hosting."}}
+output:"The build finishes with a dist folder of minified hashed files, and the preview serves the production version locally.",
+exercise:"Run npm run build on your project, compare the dist file sizes with your source, and preview the build.",
+mistake:"Deploying the development server or committing the dist folder to Git, instead of letting the host build from source.",
+interview:{q:"What does a production build do?",a:"It bundles, minifies and optimises the code into static files in dist that load fast and cache safely in browsers."}},
+
+{title:"Deployment",
+definition:"Deployment means publishing your built application on a hosting platform so anyone can open it through a public URL. Platforms like Vercel and Netlify connect to your GitHub repository, run the build automatically on every push, and serve the dist folder over HTTPS. For React Router apps, a rewrite rule must send all routes to index.html, otherwise refreshing a sub-page returns a 404 error. Environment variables are set in the platform dashboard, never committed to the repository.",
+points:["Connect the GitHub repo to Vercel or Netlify","Build command: npm run build, output: dist","SPA rewrite sends all routes to index.html","Set environment variables in the host dashboard","Every git push triggers an automatic redeploy"],
+code:`// vercel.json in the project root (fixes React Router refresh 404):
+// {
+//   "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+// }
+//
+// Netlify alternative: create public/_redirects with one line:
+//   /*  /index.html  200
+//
+// Deployment steps:
+// 1. Push code to GitHub
+// 2. Import the repo in Vercel or Netlify
+// 3. Build command: npm run build   Output folder: dist
+// 4. Add environment variables in the dashboard
+// 5. Deploy and open the live URL
+
+export default function App() {
+  return <h1>Live on the internet</h1>;
+}`,
+output:"The site opens on a public HTTPS URL, and refreshing any route loads correctly instead of showing 404.",
+exercise:"Deploy one of your React projects to Vercel, open a sub-route directly, refresh it and confirm it still loads.",
+mistake:"Forgetting the SPA rewrite rule, so the home page works but refreshing /dashboard gives a 404 error.",
+interview:{q:"Why do deployed React Router apps need a rewrite rule?",a:"The server has no real file for client routes, so all paths must be rewritten to index.html where React Router takes over."}}
 ]},
 {title:"Module 9: Industry-Level Projects",
 assignment:"Choose one project from this module, build it end to end with routing, API or local data, responsive design and a README, then deploy it and share the live link.",

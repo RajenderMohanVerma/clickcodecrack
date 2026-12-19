@@ -1360,6 +1360,11 @@ window.CCC_TUTORIALS = [
         t.points.join(' ') + ' ' + (t.exercise || '')).toLowerCase();
       if (hay.indexOf(q) > -1) out.push({ di: state.domain, ti: ti });
     });
+    out.sort(function (a, b) {
+      var at = d.topics[a.ti].title.toLowerCase().indexOf(q) > -1 ? 0 : 1;
+      var bt = d.topics[b.ti].title.toLowerCase().indexOf(q) > -1 ? 0 : 1;
+      return at - bt || a.ti - b.ti;
+    });
     return out.slice(0, 80);
   }
 
@@ -1409,11 +1414,9 @@ window.CCC_TUTORIALS = [
     }
     $$('#tutorialTopicList [data-open-domain]').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        closeSyllabus();
         openDomain(btn.dataset.openDomain, Number(btn.dataset.openTopic), false);
-        if (window.innerWidth < 920) {
-          var notes = $('#tutorialNotes');
-          if (notes) notes.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
     var done = readCount(d), total = d.topics.length;
@@ -1601,7 +1604,7 @@ window.CCC_TUTORIALS = [
   }
 
   var CATALOG_DESC = {
-    html: 'Structure every web page — 9 modules, 55 topics with projects.',
+    html: 'Structure every web page — 9 modules, 81 topics with projects.',
     css: 'Design and layout — Flexbox, Grid, responsive design and animation.',
     javascript: 'Make websites interactive — DOM, async, APIs and projects.',
     python: 'Programming, OOP, Flask, databases and automation.',
@@ -1610,7 +1613,7 @@ window.CCC_TUTORIALS = [
     node: 'Backend JavaScript — Express, REST APIs, auth and deployment.',
     sql: 'SQL & DBMS — queries, joins, normalization and transactions.',
     dsa: 'Data structures and algorithms with Java, placement ready.',
-    gate: 'Complete GATE CS preparation — 120 topics with practice questions.'
+    gate: 'Complete GATE CS preparation — 130 topics with practice questions.'
   };
   var CATALOG_BADGE = { html: 'H5', css: 'C3', javascript: 'JS', python: 'Py', java: 'Ja',
     react: 'Re', node: 'Nd', sql: 'SQL', dsa: 'DSA', gate: 'GATE' };
@@ -1656,7 +1659,54 @@ window.CCC_TUTORIALS = [
     });
   }
 
-  function renderAll() { renderSyllabus(); renderNotes(); }
+  function openSyllabus() {
+    var dr = $('#tutorialSyllabus'), bd = $('#syllabusBackdrop'), btn = $('#syllabusOpenBtn');
+    if (!dr) return;
+    dr.classList.add('open'); dr.setAttribute('aria-hidden', 'false');
+    if (bd) { bd.hidden = false; requestAnimationFrame(function () { bd.classList.add('open'); }); }
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('syllabus-open');
+    var active = dr.querySelector('.tutorial-topic-btn.active');
+    if (active) setTimeout(function () { active.scrollIntoView({ block: 'center' }); }, 320);
+    var close = $('#syllabusCloseBtn'); if (close) close.focus({ preventScroll: true });
+  }
+  function closeSyllabus() {
+    var dr = $('#tutorialSyllabus'), bd = $('#syllabusBackdrop'), btn = $('#syllabusOpenBtn');
+    if (!dr || !dr.classList.contains('open')) return;
+    dr.classList.remove('open'); dr.setAttribute('aria-hidden', 'true');
+    if (bd) { bd.classList.remove('open'); setTimeout(function () { bd.hidden = true; }, 260); }
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('syllabus-open');
+  }
+  function renderSearchResults() {
+    var box = $('#tutorialSearchResults'); if (!box) return;
+    var found = matches();
+    if (!found) { box.hidden = true; box.innerHTML = ''; return; }
+    var d = domain();
+    box.hidden = false;
+    box.innerHTML = '<h4>' + found.length + ' ' + esc(d.name) + ' topic' + (found.length === 1 ? '' : 's') +
+      ' found for \u201c' + esc(state.query.trim()) + '\u201d</h4>' +
+      (found.length ? found.map(function (m) {
+        var mt = d.topics[m.ti];
+        return '<button type="button" class="tutorial-topic-btn' + (m.ti === state.topic ? ' active' : '') +
+          '" data-search-topic="' + m.ti + '"><span class="tutorial-topic-name">' + esc(mt.title) +
+          (mt.moduleTitle ? '<small>' + esc(mt.moduleTitle) + '</small>' : '') + '</span></button>';
+      }).join('') : '<p class="tutorial-empty">No ' + esc(d.name) + ' topic found. Try another word.</p>');
+    $$('#tutorialSearchResults [data-search-topic]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.query = '';
+        var inp = $('#tutorialSearch'); if (inp) inp.value = '';
+        openDomain(domain().id, Number(btn.dataset.searchTopic), false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+  function renderAll() { renderSyllabus(); renderSearchResults(); renderNotes(); updateCurrentLabel(); }
+  function updateCurrentLabel() {
+    var el = $('#tutorialCurrentLabel'); if (!el) return;
+    var d = domain(), t = topic();
+    el.textContent = d.icon + ' ' + d.name + ' \u203a ' + t.title + ' \u00b7 Topic ' + (state.topic + 1) + ' of ' + d.topics.length;
+  }
   function slugify(title) {
     return String(title).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   }
@@ -1726,6 +1776,17 @@ window.CCC_TUTORIALS = [
         var ti = 0;
         if (m[2]) {
           var found = DATA[di].topics.findIndex(function (t) { return slugify(t.title) === m[2]; });
+          if (found < 0) {
+            /* Old combined-topic links (pre-split) map to the first split topic. */
+            var oldWords = m[2].split('-').filter(function (w) { return w && w !== 'and'; });
+            var best = -1, bestScore = 0;
+            DATA[di].topics.forEach(function (t, idx) {
+              var words = slugify(t.title).split('-');
+              var score = words.filter(function (w) { return oldWords.indexOf(w) > -1; }).length;
+              if (score > bestScore) { bestScore = score; best = idx; }
+            });
+            if (bestScore >= 1) found = best;
+          }
           if (found > -1) ti = found;
         }
         selectDomain(m[1], ti);
@@ -1771,10 +1832,19 @@ window.CCC_TUTORIALS = [
     var cf = $('#catalogFilter');
     if (cf) cf.addEventListener('input', function () { renderCatalog(cf.value); });
     var search = $('#tutorialSearch');
-    if (search) search.addEventListener('input', function () { state.query = search.value; renderSyllabus(); });
+    if (search) search.addEventListener('input', function () { state.query = search.value; renderSyllabus(); renderSearchResults(); });
+    var openBtn = $('#syllabusOpenBtn');
+    if (openBtn) openBtn.addEventListener('click', openSyllabus);
+    var closeBtn = $('#syllabusCloseBtn');
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeSyllabus(); if (openBtn) openBtn.focus(); });
+    var backdrop = $('#syllabusBackdrop');
+    if (backdrop) backdrop.addEventListener('click', closeSyllabus);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSyllabus();
+    });
     var clear = $('#tutorialSearchClear');
     if (clear) clear.addEventListener('click', function () {
-      state.query = ''; if (search) { search.value = ''; search.focus(); } renderSyllabus();
+      state.query = ''; if (search) { search.value = ''; search.focus(); } renderSyllabus(); renderSearchResults();
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
